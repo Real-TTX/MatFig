@@ -1,0 +1,68 @@
+@page "/Projects/Gallery"
+@model MatFig.Pages.Projects.GalleryModel
+@{
+    ViewData["Title"] = Model.Head.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (Model.Head.Name, $"/Projects/Overview?id={Model.Id}"), (L["Projects.Tab.Gallery"].Value, null) };
+    ViewData["ActiveProject"] = Model.Id;
+}
+
+<partial name="_ProjectHead" model='(Model.Head, "gallery")' />
+
+<div class="mat-list">
+    <div class="mat-toolbar" role="toolbar" aria-label="@L["Gallery.Kind"]">
+        <div class="mat-seg" role="group" aria-label="@L["Gallery.Kind"]">
+            <a class="mat-seg__btn" href="/Projects/Gallery?id=@Model.Id" aria-pressed="@(Model.Kind == "render" ? "true" : "false")">@Ui.Icon("camera")<span>@L["Gallery.Renders"]</span></a>
+            <a class="mat-seg__btn" href="/Projects/Gallery?id=@Model.Id&amp;kind=sketch" aria-pressed="@(Model.Kind == "sketch" ? "true" : "false")">@Ui.Icon("scan")<span>@L["Gallery.Sketches"]</span></a>
+        </div>
+        <span class="mat-toolbar__count">@L["Gallery.Count", Model.Images.Count]</span>
+    </div>
+
+    @if (Model.Images.Count == 0)
+    {
+        <div class="mat-empty">
+            <span class="mat-empty__icon">@Ui.Icon(Model.Kind == "render" ? "camera" : "scan")</span>
+            <div class="mat-empty__title">@L[Model.Kind == "render" ? "Gallery.Empty.Renders" : "Gallery.Empty.Sketches"]</div>
+            <p>@L[Model.Kind == "render" ? "Gallery.Empty.Renders.Text" : "Gallery.Empty.Sketches.Text"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="mat-gallery mr-gallery">
+            @foreach (var i in Model.Images)
+            {
+                var cover = Model.CoverId == i.Id;
+                <figure class="mat-tile mr-gallery__tile @(cover ? "is-selected" : "")">
+                    <a class="mat-tile__media" href="/img/@i.Id" target="_blank" rel="noopener"><img src="/img/@i.Id" alt="@i.Name" loading="lazy" /></a>
+                    <figcaption class="mat-tile__body">
+                        <span class="mat-tile__title">@i.Name</span>
+                        <span class="mat-tile__meta">@i.Width × @i.Height · @Dates.Stamp(i.CreateDate, Model.Zone)@(cover ? " · " + L["Gallery.IsCover"].Value : "")</span>
+                        <span class="mr-gallery__actions">
+                            @if (i.Kind == ProjectImageKind.Render && !cover)
+                            {
+                                <form method="post" asp-page-handler="Cover" asp-route-id="@Model.Id" asp-route-image="@i.Id">
+                                    <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" aria-label="@L["Gallery.SetCover"]" data-tip="@L["Gallery.SetCover"]">@Ui.Icon("star")</button>
+                                </form>
+                            }
+                            <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/img/@i.Id" download="@(i.Name).@(i.ContentType.Split('/')[1])" aria-label="@L["Gallery.Download"]" data-tip="@L["Gallery.Download"]">@Ui.Icon("download")</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id" asp-route-image="@i.Id" class="mr-gallery__delete">
+                                <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" aria-label="@L["Common.Delete"]" data-tip="@L["Common.Delete"]" data-confirm="@L["Gallery.DeleteConfirm", i.Name]" data-confirm-ok="@L["Common.Delete"]">@Ui.Icon("trash")</button>
+                            </form>
+                        </span>
+                    </figcaption>
+                </figure>
+            }
+        </div>
+    }
+
+    <form class="mat-actions mr-upload-row" method="post" asp-page-handler="Upload" asp-route-id="@Model.Id" enctype="multipart/form-data">
+        <a class="mat-btn mat-btn--primary" href="/Plan/@Model.Id?view=3d">@Ui.Icon("camera")<span>@L["Gallery.TakePicture"]</span></a>
+        <label class="mat-btn mat-btn--secondary mr-file-btn">
+            @Ui.Icon("image-up")<span>@L["Gallery.UploadSketch"]</span>
+            <input type="file" name="file" accept="image/png,image/jpeg,image/webp" data-auto-submit hidden />
+        </label>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js" asp-append-version="true"></script>
+}

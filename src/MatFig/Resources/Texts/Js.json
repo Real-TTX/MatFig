@@ -1,0 +1,10 @@
+{
+  "Js.Offline.Badge": { "en": "Offline", "de": "Offline" },
+  "Js.Offline.Now": { "en": "You are offline. Click to try again.", "de": "Du bist offline. Klicke, um es erneut zu versuchen." },
+
+  "Js.Ai.Free": { "en": "free", "de": "kostenlos" },
+  "Js.Ai.ModelsAsking": { "en": "Asking the provider …", "de": "Frage den Anbieter …" },
+  "Js.Ai.ModelsFound": { "en": "{0} models, {1} of them free according to the provider. A click takes one.", "de": "{0} Modelle, davon {1} laut Anbieter kostenlos. Ein Klick wählt eines." },
+  "Js.Ai.ModelsMore": { "en": "({0} more: narrow the list with the filter)", "de": "({0} weitere: mit dem Filter eingrenzen)" },
+  "Js.Ai.ModelsFailed": { "en": "The models could not be loaded.", "de": "Die Modelle konnten nicht geladen werden." }
+}

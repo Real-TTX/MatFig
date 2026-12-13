@@ -1,0 +1,52 @@
+using System.Text.RegularExpressions;
+using MatFig.Data;
+using MatFig.Services.Plans;
+
+namespace MatFig.Tests;
+
+/// <summary>Every icon the code names is in one of the two sprites (the toolkit's and the app's own): a missing name draws nothing and is a bug.</summary>
+public sealed partial class IconTests
+{
+    private static readonly string Web = Path.Combine(PlatformTests.Root(), "src", "MatFig");
+
+    private static HashSet<string> Sprite()
+    {
+        var text = File.ReadAllText(Path.Combine(Web, "wwwroot", "matui", "matui-icons.svg")) + File.ReadAllText(Path.Combine(Web, "wwwroot", "img", "app-icons.svg"));
+        return SymbolRegex().Matches(text).Select(m => m.Groups["name"].Value).ToHashSet(StringComparer.Ordinal);
+    }
+
+    [Fact]
+    public void Every_icon_of_the_pages_and_the_code_is_in_a_sprite()
+    {
+        var sprite = Sprite();
+        var used = Directory.EnumerateFiles(Web, "*.*", SearchOption.AllDirectories)
+            .Where(f => (f.EndsWith(".cs", StringComparison.Ordinal) || f.EndsWith(".cshtml", StringComparison.Ordinal))
+                        && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
+                        && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .SelectMany(f => IconRegex().Matches(File.ReadAllText(f)).Select(m => (File: Path.GetFileName(f), Name: m.Groups["name"].Value)))
+            .ToList();
+        Assert.NotEmpty(used);
+        Assert.Empty(used.Where(u => !sprite.Contains(u.Name)).Select(u => $"{u.File}: {u.Name}"));
+    }
+
+    [Fact]
+    public void The_icons_the_scripts_and_the_template_choices_name_are_in_the_sprite()
+    {
+        var sprite = Sprite();
+        var scripts = Directory.EnumerateFiles(Path.Combine(PlatformTests.Root(), "src", "MatFig", "wwwroot", "js"), "*.js", SearchOption.AllDirectories).Select(File.ReadAllText);
+        var named = scripts.SelectMany(s => ScriptIconRegex().Matches(s).Select(m => m.Groups["name"].Value)).Concat(["compass", "room-rect", "house", "sparkles"]).Distinct().ToList();
+        Assert.NotEmpty(named);
+        Assert.Empty(named.Where(n => !sprite.Contains(n)));
+    }
+
+    // icon('name') in the scripts
+    [GeneratedRegex(@"icon\('(?<name>[a-z0-9-]+)'\)")]
+    private static partial Regex ScriptIconRegex();
+
+    [GeneratedRegex("id=\"mat-i-(?<name>[a-z0-9-]+)\"")]
+    private static partial Regex SymbolRegex();
+
+    // Ui.Icon("name" ...)
+    [GeneratedRegex("Ui\\.Icon\\(\"(?<name>[a-z0-9-]+)\"")]
+    private static partial Regex IconRegex();
+}

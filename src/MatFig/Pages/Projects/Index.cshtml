@@ -1,0 +1,93 @@
+@page "/Projects"
+@model MatFig.Pages.Projects.IndexModel
+@{
+    ViewData["Title"] = L["Projects.Title"].Value;
+    ViewData["PageSub"] = L["Projects.Sub"].Value;
+}
+
+<div class="mat-list" data-view-scope>
+    <partial name="_Toolbar" model="Model.Toolbar" />
+
+    @if (Model.Listing.Rows.Count == 0)
+    {
+        <partial name="_Empty" model="@(new EmptyStateModel("home", L[Model.Toolbar.Total == 0 ? "Projects.Empty.Title" : "Projects.NoMatch"].Value, L[Model.Toolbar.Total == 0 ? "Projects.Empty.Text" : "Lists.ChangeTools"].Value, Model.Toolbar.Total == 0, "/Projects/New", L["Projects.New"].Value, Model.Toolbar.UrlReset()))" />
+    }
+    else
+    {
+        @* the gallery (the default): the cover of a project or the plan of its first floor *@
+        <div class="mat-gallery mr-projects" data-view="gallery" hidden="@(Model.View != "gallery")">
+            @foreach (var p in Model.Listing.Rows)
+            {
+                <a class="mat-tile mr-project" href="/Projects/Overview?id=@p.Id">
+                    <span class="mat-tile__media mr-project__media">
+                        @if (p.CoverImageId is { } cover)
+                        {
+                            <img src="/img/@cover" alt="" loading="lazy" />
+                        }
+                        else
+                        {
+                            <img class="mr-project__plan" src="/p/@p.Id/thumb.svg?v=@p.Revision" alt="" loading="lazy" />
+                        }
+                        @if (p.ShareEnabled)
+                        {
+                            <span class="mr-project__badge" title="@L["Projects.Shared"]">@Ui.Icon("share")</span>
+                        }
+                    </span>
+                    <span class="mat-tile__body">
+                        <span class="mat-tile__title">@p.Name</span>
+                        <span class="mat-tile__meta">@Model.Meta(p)</span>
+                    </span>
+                </a>
+            }
+        </div>
+
+        <div data-view="list" hidden="@(Model.View != "list")">
+            <mr-table caption="@L["Projects.Title"]">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["Common.Name"]</th>
+                        <th scope="col" class="mat-num">@L["Projects.Col.Floors"]</th>
+                        <th scope="col" class="mat-num mat-hide-sm">@L["Projects.Col.Rooms"]</th>
+                        <th scope="col" class="mat-num">@L["Projects.Col.Area"]</th>
+                        <th scope="col" class="mat-hide-md">@L["Projects.Col.Changed"]</th>
+                        <th scope="col"><span class="mat-sr-only">@L["Common.Actions"]</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Listing.Rows)
+                    {
+                        <tr>
+                            <td data-label="@L["Common.Name"]" class="mat-table__primary">
+                                <a class="mr-name" href="/Projects/Overview?id=@p.Id">@Ui.Icon("layout")<span>@p.Name</span></a>
+                                @if (p.ShareEnabled)
+                                {
+                                    <span class="mat-pill mat-pill--info mr-pill-sm">@Ui.Icon("share")@L["Projects.Shared"]</span>
+                                }
+                            </td>
+                            <td data-label="@L["Projects.Col.Floors"]" class="mat-num mat-mono mat-table__keep-label">@p.Floors</td>
+                            <td data-label="@L["Projects.Col.Rooms"]" class="mat-num mat-mono mat-hide-sm">@p.Rooms</td>
+                            <td data-label="@L["Projects.Col.Area"]" class="mat-num mat-mono mat-table__keep-label">@Ui.Area(p.AreaM2)</td>
+                            <td data-label="@L["Projects.Col.Changed"]" class="mat-mono mat-hide-md">@Dates.Stamp(p.UpdateDate, Model.Zone)</td>
+                            <td class="mat-table__cell-actions">
+                                <div class="mat-table__actions">
+                                    <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Plan/@p.Id" aria-label="@L["Projects.PlanNamed", p.Name]" data-tip="@L["Projects.Plan"]">@Ui.Icon("pen-tool")</a>
+                                    <form method="post" asp-page-handler="Duplicate" asp-route-id="@p.Id">
+                                        <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" aria-label="@L["Projects.DuplicateNamed", p.Name]" data-tip="@L["Projects.Duplicate"]">@Ui.Icon("copy")</button>
+                                    </form>
+                                    <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Projects/Edit?id=@p.Id" aria-label="@L["Common.EditNamed", p.Name]" data-tip="@L["Common.Edit"]">@Ui.Icon("edit")</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </mr-table>
+        </div>
+    }
+
+    <partial name="_Pager" model="Model.Pager" />
+
+    <div class="mat-actions">
+        <a class="mat-btn mat-btn--primary" href="/Projects/New">@Ui.Icon("plus")<span>@L["Projects.New"]</span></a>
+        <a class="mat-btn mat-btn--secondary" href="/Projects/New?template=sketch">@Ui.Icon("sparkles")<span>@L["Projects.FromSketch"]</span></a>
+    </div>
+</div>

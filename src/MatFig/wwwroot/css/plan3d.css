@@ -1,0 +1,96 @@
+/* The 3D stage of the editor and the viewer (js/plan/view3d.js): the canvas over a soft sky, the empty state, the joystick of walk mode on touch.
+   The sky colours are read by view3d.js for pictures (snapshot): --mr3d-sky-top / --mr3d-sky-bottom. */
+
+.mr3d {
+  --mr3d-sky-top: #f6f6f8;
+  --mr3d-sky-bottom: #e6e3de;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--mr3d-sky-top) 0%, var(--mr3d-sky-bottom) 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-theme="dark"] .mr3d {
+  --mr3d-sky-top: #2a2b2f;
+  --mr3d-sky-bottom: #17181a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .mr3d {
+    --mr3d-sky-top: #2a2b2f;
+    --mr3d-sky-bottom: #17181a;
+  }
+}
+
+.mr3d__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+
+.mr3d__canvas:active { cursor: grabbing; }
+.mr3d[data-mode="top"] .mr3d__canvas { cursor: move; }
+.mr3d[data-mode="walk"] .mr3d__canvas { cursor: crosshair; }
+
+.mr3d__canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--mat-focus-ring, var(--mat-accent)); }
+
+.mr3d__empty,
+.mr3d__message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--mat-space-6, 24px);
+  color: var(--mat-text-muted);
+  font-size: var(--mat-fs-md, 15px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.mr3d__empty[hidden] { display: none; }
+
+/* The joystick of walk mode (touch only): bottom left, out of the way of the home indicator. */
+.mr3d__joystick {
+  position: absolute;
+  left: calc(20px + env(safe-area-inset-left, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mat-surface, #fff) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mat-text, #000) 12%, transparent);
+  box-shadow: var(--mat-shadow-2);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.mr3d__joystick[hidden] { display: none; }
+
+.mr3d__knob {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--mat-surface, #fff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+  transition: transform var(--mat-dur-fast, 120ms) var(--mat-ease, ease);
+  pointer-events: none;
+}
+
+.mr3d__joystick[data-active] .mr3d__knob {
+  transition: none;
+  background: var(--mat-app-accent, var(--mat-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr3d__knob { transition: none; }
+}

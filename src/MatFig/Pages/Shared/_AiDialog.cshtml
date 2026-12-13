@@ -1,0 +1,83 @@
+@model MatFig.Pages.Plan.IndexModel
+@*
+    The AI of the planner (a dialog of the toolkit): turn a sketch into a plan, furnish a room, change the plan by a request. The scripts fill the room list and run it;
+    "Show the full instruction" shows exactly what goes to the model. The journal undoes a run, the newest first.
+*@
+<dialog class="mat-dialog mat-dialog--lg mr-ai" id="ai-dialog" aria-labelledby="ai-title">
+    <div class="mat-dialog__head">
+        <h2 class="mat-dialog__title" id="ai-title">@Ui.Icon("sparkles")<span>@L["Ai.Editor.Title"]</span></h2>
+        <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon" data-ai-close aria-label="@L["Common.Dialog.Close"]">@Ui.Icon("x")</button>
+    </div>
+    <div class="mat-dialog__body">
+        <div class="mat-seg mr-ai__tabs" role="tablist" aria-label="@L["Ai.Editor.Title"]">
+            <button type="button" class="mat-seg__btn" role="tab" data-ai-tab="sketch" aria-pressed="true">@Ui.Icon("scan")<span>@L["Ai.Editor.Sketch"]</span></button>
+            <button type="button" class="mat-seg__btn" role="tab" data-ai-tab="furnish" aria-pressed="false">@Ui.Icon("sofa")<span>@L["Ai.Editor.Furnish"]</span></button>
+            <button type="button" class="mat-seg__btn" role="tab" data-ai-tab="edit" aria-pressed="false">@Ui.Icon("wand")<span>@L["Ai.Editor.Edit"]</span></button>
+        </div>
+
+        <section class="mr-ai__panel" data-ai-panel="sketch">
+            <p class="mr-ai__lead">@L["Ai.Editor.Sketch.Lead"]</p>
+            <label class="mr-drop" data-ai-drop>
+                <input type="file" accept="image/*" data-ai-file hidden />
+                <span class="mr-drop__empty">@Ui.Icon("image-up")<strong>@L["Ai.Editor.Sketch.Choose"]</strong><small>@L["Ai.Editor.Sketch.Types"]</small></span>
+                <img class="mr-drop__preview" alt="" data-ai-preview hidden />
+            </label>
+            <mr-field name="aiSketchHint" kind="textarea" label="@L["Ai.Editor.Hint"]" rows="2" optional placeholder="@L["Ai.Editor.Sketch.Placeholder"]" />
+        </section>
+
+        <section class="mr-ai__panel" data-ai-panel="furnish" hidden>
+            <p class="mr-ai__lead">@L["Ai.Editor.Furnish.Lead"]</p>
+            <div class="mat-field">
+                <label class="mat-label" for="aiRoom">@L["Ai.Editor.Room"]</label>
+                <select class="mat-select" id="aiRoom" data-ai-room></select>
+            </div>
+            <div class="mr-chips" data-ai-styles>
+                <button type="button" class="mat-chip" data-style="@L["Ai.Style.Scandi"]">@L["Ai.Style.Scandi"]</button>
+                <button type="button" class="mat-chip" data-style="@L["Ai.Style.Modern"]">@L["Ai.Style.Modern"]</button>
+                <button type="button" class="mat-chip" data-style="@L["Ai.Style.Cosy"]">@L["Ai.Style.Cosy"]</button>
+                <button type="button" class="mat-chip" data-style="@L["Ai.Style.Industrial"]">@L["Ai.Style.Industrial"]</button>
+                <button type="button" class="mat-chip" data-style="@L["Ai.Style.Minimal"]">@L["Ai.Style.Minimal"]</button>
+                <button type="button" class="mat-chip" data-style="@L["Ai.Style.Family"]">@L["Ai.Style.Family"]</button>
+            </div>
+            <mr-field name="aiFurnishPrompt" kind="textarea" label="@L["Ai.Editor.Wishes"]" rows="2" optional placeholder="@L["Ai.Editor.Furnish.Placeholder"]" />
+            <mr-field name="aiKeep" kind="switch" label="@L["Ai.Editor.Keep"]" value="false" />
+        </section>
+
+        <section class="mr-ai__panel" data-ai-panel="edit" hidden>
+            <p class="mr-ai__lead">@L["Ai.Editor.Edit.Lead"]</p>
+            <mr-field name="aiEditPrompt" kind="textarea" label="@L["Ai.Editor.Request"]" rows="3" placeholder="@L["Ai.Editor.Edit.Placeholder"]" />
+        </section>
+
+        <div class="mr-ai__run" data-ai-run hidden>
+            <span class="mat-spinner" aria-hidden="true"></span>
+            <div><strong data-ai-run-title></strong><small data-ai-run-text></small></div>
+        </div>
+        <div class="mat-alert" data-ai-result hidden role="status">
+            <div class="mat-alert__body"><p data-ai-result-text></p><p class="mr-muted" data-ai-result-meta></p></div>
+        </div>
+        <button type="button" class="mat-btn mat-btn--ghost mat-btn--sm mr-ai__preview" data-ai-preview-instruction>@Ui.Icon("eye")<span>@L["Ai.ShowInstruction"]</span></button>
+        <details class="mr-ai__instruction" data-ai-instruction-box hidden>
+            <summary>@L["Ai.ShowInstruction"]</summary>
+            <pre class="mat-code" data-ai-instruction></pre>
+        </details>
+    </div>
+    <div class="mat-dialog__foot">
+        <div class="mat-btn-row">
+            <button type="button" class="mat-btn mat-btn--primary" data-ai-start>@Ui.Icon("sparkles")<span>@L["Ai.Editor.Start"]</span></button>
+            <button type="button" class="mat-btn mat-btn--secondary" data-ai-undo hidden>@Ui.Icon("undo")<span>@L["Ai.Editor.Undo"]</span></button>
+            <span class="mat-btn-row__spacer"></span>
+            <button type="button" class="mat-btn mat-btn--secondary" data-ai-close>@L["Common.Dialog.Close"]</button>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="mat-dialog mr-journal" id="journal-dialog" aria-labelledby="journal-title">
+    <div class="mat-dialog__head">
+        <h2 class="mat-dialog__title" id="journal-title">@Ui.Icon("restore")<span>@L["Editor.Journal"]</span></h2>
+        <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon" data-journal-close aria-label="@L["Common.Dialog.Close"]">@Ui.Icon("x")</button>
+    </div>
+    <div class="mat-dialog__body">
+        <p class="mat-hint">@L["Journal.Hint"]</p>
+        <ul class="mat-itemlist mr-journal__list" data-journal-list></ul>
+    </div>
+</dialog>

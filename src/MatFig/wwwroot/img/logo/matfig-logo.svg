@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 40" width="170" height="40" role="img" aria-label="MatFig">
+  <rect x="2" y="2" width="36" height="36" rx="8" fill="#8B5E3C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.6 31H10.4a1.4 1.4 0 0 1-1.4-1.4V10.4A1.4 1.4 0 0 1 10.4 9h19.2a1.4 1.4 0 0 1 1.4 1.4v19.2a1.4 1.4 0 0 1-1.4 1.4h-3.8" stroke-width="3.2"/>
+    <path d="M21.2 9v9.6H31" stroke-width="2.3"/>
+    <path d="M25.6 31v-8" stroke-width="1.8"/>
+  </g>
+  <text x="46" y="28.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#1F1E1B">Mat<tspan fill="#8B5E3C">Room</tspan></text>
+</svg>

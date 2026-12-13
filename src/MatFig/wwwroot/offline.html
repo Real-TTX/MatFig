@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-app="matfig" data-look="airy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+  <meta name="robots" content="noindex" />
+  <title>MatFig · Offline</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/matui/matui.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <!-- Shown by the service worker when a page cannot be loaded. It tries again by itself as soon as the network is back (offline.js), and by the button.
+       The texts are in English and German; offline.js shows the language the app had. -->
+  <main class="mat-auth mr-offline-page" id="mr-offline-page">
+    <div class="mat-auth__card">
+      <div class="mat-auth__brand">
+        <img class="mr-brandmark mr-brandmark--light" src="/img/logo/matfig-logo.svg" alt="MatFig" width="170" height="40" />
+        <img class="mr-brandmark mr-brandmark--dark" src="/img/logo/matfig-logo-dark.svg" alt="MatFig" width="170" height="40" />
+        <h1>Offline</h1>
+        <p class="mat-muted" lang="en">No connection. A plan you opened before still opens in the planner – your changes stay on this device and are saved when the network is back. This page tries again by itself as soon as the network is back.</p>
+        <p class="mat-muted" lang="de">Keine Verbindung. Ein Plan, den du schon geöffnet hattest, öffnet sich weiter im Planer – deine Änderungen bleiben auf diesem Gerät und werden gespeichert, sobald das Netz zurück ist. Diese Seite versucht es von selbst erneut, sobald das Netz zurück ist.</p>
+      </div>
+      <p class="mat-muted mr-center" id="mr-retry-status" role="status" hidden><span lang="en">Still no connection.</span><span lang="de">Noch keine Verbindung.</span></p>
+      <div class="mat-btn-row mat-btn-row--plain mr-center">
+        <button type="button" class="mat-btn mat-btn--primary" id="mr-retry"><span lang="en">Try again</span><span lang="de">Erneut versuchen</span></button>
+      </div>
+    </div>
+  </main>
+  <script src="/js/offline.js"></script>
+</body>
+</html>

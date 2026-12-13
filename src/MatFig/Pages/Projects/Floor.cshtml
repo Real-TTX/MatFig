@@ -1,0 +1,31 @@
+@page "/Projects/Floor"
+@model MatFig.Pages.Projects.FloorModel
+@{
+    var title = Model.IsNew ? L["Floors.New"].Value : Model.Name;
+    ViewData["Title"] = title;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (Model.Head.Name, $"/Projects/Overview?id={Model.Id}"), (L["Projects.Tab.Floors"].Value, $"/Projects/Floors?id={Model.Id}"), (title, null) };
+    ViewData["Width"] = "narrow";
+    ViewData["ActiveProject"] = Model.Id;
+}
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("layers")@L["Floors.Section"]</h2></div>
+        <div class="mat-card__body mat-form">
+            <mr-field name="Name" label="@L["Common.Name"]" required value="@Model.Name" maxlength="80" autofocus="@Model.IsNew" placeholder="@L["Floors.Name.Placeholder"]" />
+            <div class="mr-two">
+                <mr-field name="Level" kind="stepper" label="@L["Floors.Field.Level"]" value="@Model.Level" min="-5" max="50" hint="@L["Floors.Field.Level.Hint"]" />
+                <mr-field name="CeilingHeight" kind="stepper" label="@L["Projects.Field.Ceiling"]" value="@Model.CeilingHeight" min="180" max="600" step="5" />
+            </div>
+            <mr-field name="WallThickness" kind="stepper" label="@L["Floors.Field.Thickness"]" value="@Model.WallThickness" min="5" max="60" hint="@L["Floors.Field.Thickness.Hint"]" />
+            @if (Model.IsNew && Model.CopyChoices.Count > 1)
+            {
+                <mr-field name="CopyWallsFrom" kind="select" label="@L["Floors.Field.CopyWalls"]" value="@Model.CopyWallsFrom" options="Model.CopyChoices" hint="@L["Floors.Field.CopyWalls.Hint"]" />
+            }
+        </div>
+    </div>
+
+    <mr-buttons save="@L[Model.IsNew ? "Common.Create" : "Common.Save"]" save-icon="@(Model.IsNew ? "plus" : "save")" back="@($"/Projects/Floors?id={Model.Id}")"
+                delete-handler="@(Model.IsNew ? null : "Delete")" delete-label="@L["Floors.Delete"]" delete-confirm="@L["Floors.DeleteConfirm", Model.Name]" />
+</form>

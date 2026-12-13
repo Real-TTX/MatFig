@@ -1,0 +1,56 @@
+# MatFig - Release (branch main, image :latest)
+#   docker compose up -d        ->  http://localhost:7053
+# The first account that registers is the administrator. No variable is needed: MatFig does its whole job without them.
+# Mattiverse connects the rest by itself (see README); Administration -> Connections shows what is connected.
+name: matfig
+
+services:
+  web:
+    image: ghcr.io/real-ttx/matfig:latest
+    restart: unless-stopped
+    ports:
+      - "7053:7053"
+    volumes:
+      - web-data:/data
+    # Optional, none of them is needed; Mattiverse sets them when it installs MatFig:
+    # environment:
+    #   MAT_API_KEY: ""                    # the key of /api/* (platform contract)
+    #   MAT_PUBLIC_URL: ""                 # https://room.example.com: public address (links, mails); fixed on Administration -> System while set
+    #   MAT_FRAME_ANCESTORS: ""            # origins that may show MatFig in a frame (Mattiverse)
+    #   MATIDENTITY_AUTHORITY: ""          # https://id.example.com: sign-in through MatIdentity (identity.oidc)
+    #   MATIDENTITY_CLIENT_ID: "matfig"
+    #   MATIDENTITY_CLIENT_SECRET: ""
+    #   MATIDENTITY_INTERNAL_URL: ""       # http://matidentity:2300 inside Docker
+    #   MATSMTP_HOST: ""                   # a project sent by mail through MatSMTP (mail.smtp)
+    #   MATSMTP_PORT: "2025"
+    #   MATSMTP_USERNAME: "matfig"
+    #   MATSMTP_PASSWORD: ""
+    #   MATSMTP_FROM: ""
+    #   MATSMTP_TLS: "none"
+    #   MATAI_URL: ""                      # http://matai:2310/v1: the AI through MatAi (ai.openai) when no own profile is set up
+    #   MATAI_KEY: ""
+    #   MATAI_MODEL: "default"
+    #   MATFIG_AI_OPERATOR: ""            # the operator's instruction to the AI (the outermost layer)
+    #   MATFIG_ADMIN_PASSWORD: ""         # a headless install: the administrator admin@matfig.local is created with it
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: matfig
+      POSTGRES_USER: matfig
+      POSTGRES_PASSWORD: matfig
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matfig -d matfig"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  web-data:
+  db-data:

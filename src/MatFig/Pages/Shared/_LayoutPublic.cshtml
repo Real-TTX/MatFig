@@ -1,0 +1,66 @@
+@inject Assets Toolkit
+@{
+    // The page of a shared project (/s/<token>): no menu, the language switch at the foot. Width "wide" for the viewer.
+    // The visitor is anonymous: nothing on these pages names an account.
+    var title = ViewData["Title"] as string ?? Ui.AppName;
+    var wide = ViewData["Width"] as string == "wide";
+}
+<!DOCTYPE html>
+<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-look="airy">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>@title · @Ui.AppName</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="@Ui.AppName" />
+    <script src="~/matui/matui.boot.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/matui/matui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body class="mr-public-body">
+    <a class="mat-skip" href="#main">@L["Shell.SkipToContent"]</a>
+    @Html.Raw(Toolkit.Sprite)
+    @* the network: shown only while the device is offline (offline.js), in the corner; a click tries again *@
+    <button type="button" class="mr-offline mr-offline--corner" id="mr-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
+    @if (IsSectionDefined("TopActions"))
+    {
+        <header class="mr-public-top">@await RenderSectionAsync("TopActions")</header>
+    }
+    <main class="mr-public @(wide ? "mr-public--wide" : "")" id="main">
+        @RenderBody()
+    </main>
+    @* MatFig stays in the background on these pages: its mark at the foot, next to the language and the theme *@
+    <footer class="mat-footer mat-footer--plain mr-auth-foot mr-public-foot">
+        <span class="mr-public-brand">@Ui.Logo("sm")<span>@Ui.AppName</span></span>
+        <partial name="_Prefs" />
+        <p class="mat-footer__text">@L["Share.Footer"] · @AppInfo.Version</p>
+    </footer>
+
+    @if (TempData["Flash"] is string flash)
+    {
+        <div data-toast="@flash" data-tone="success" hidden></div>
+    }
+
+    @if (TempData["FlashError"] is string flashError)
+    {
+        <div data-toast="@flashError" data-tone="danger" hidden></div>
+    }
+
+    @ClientTexts.Script()
+    <script src="~/matui/matui.js" asp-append-version="true"></script>
+    <script src="~/js/offline.js" asp-append-version="true"></script>
+    <script src="~/js/pwa.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

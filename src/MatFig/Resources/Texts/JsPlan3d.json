@@ -1,0 +1,10 @@
+{
+  "Js.Plan3d.Canvas": { "en": "3D view of the plan", "de": "3D-Ansicht des Plans" },
+  "Js.Plan3d.Empty": { "en": "Draw walls and rooms in the 2D plan – they appear here in 3D.", "de": "Zeichne Wände und Räume im 2D-Plan – hier erscheinen sie in 3D." },
+  "Js.Plan3d.NoWebgl": { "en": "This device cannot show 3D (WebGL is not available). The 2D plan works as usual.", "de": "Dieses Gerät kann kein 3D anzeigen (WebGL fehlt). Der 2D-Plan funktioniert wie gewohnt." },
+  "Js.Plan3d.Joystick": { "en": "Walk: drag to move", "de": "Gehen: ziehen zum Bewegen" },
+  "Js.Plan3d.Hint.Orbit": { "en": "Drag to turn, right-drag or two fingers to move, scroll or pinch to zoom. Double-click to centre on a spot.", "de": "Ziehen zum Drehen, mit rechter Maustaste oder zwei Fingern verschieben, scrollen oder zwei Finger zum Zoomen. Doppelklick zentriert auf eine Stelle." },
+  "Js.Plan3d.Hint.Top": { "en": "View from above: drag to move, scroll or pinch to zoom.", "de": "Ansicht von oben: ziehen zum Verschieben, scrollen oder zwei Finger zum Zoomen." },
+  "Js.Plan3d.Hint.Walk": { "en": "Walk with W A S D or the arrow keys (Shift = faster), drag to look around, double-click the floor to go there.", "de": "Gehe mit W A S D oder den Pfeiltasten (Umschalt = schneller), ziehe zum Umsehen, Doppelklick auf den Boden bringt dich dorthin." },
+  "Js.Plan3d.Hint.WalkTouch": { "en": "Walk with the stick at the bottom left, drag elsewhere to look around.", "de": "Gehe mit dem Stick unten links, ziehe woanders zum Umsehen." }
+}

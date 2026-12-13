@@ -1,0 +1,25 @@
+@model (ProjectHeader Head, string Tab)
+@*
+    The head of every page of a project: the tabs (Overview, General, Floors, Gallery, Link: pages of their own) and the bar with the main action, the planner.
+*@
+@{
+    var h = Model.Head;
+}
+<mr-tabs label="@L["Projects.One"]">
+    <mr-tab href="/Projects/Overview?id=@h.Id" active="@(Model.Tab == "overview")">@Ui.Icon("layout")<span>@L["Projects.Tab.Overview"]</span></mr-tab>
+    <mr-tab href="/Projects/Edit?id=@h.Id" active="@(Model.Tab == "general")">@Ui.Icon("settings")<span>@L["Projects.Tab.General"]</span></mr-tab>
+    <mr-tab href="/Projects/Floors?id=@h.Id" active="@(Model.Tab == "floors")">@Ui.Icon("layers")<span>@L["Projects.Tab.Floors"]</span><span class="mr-tab-count">@h.Floors</span></mr-tab>
+    <mr-tab href="/Projects/Gallery?id=@h.Id" active="@(Model.Tab == "gallery")">@Ui.Icon("image")<span>@L["Projects.Tab.Gallery"]</span><span class="mr-tab-count">@h.Renders</span></mr-tab>
+    <mr-tab href="/Projects/Share?id=@h.Id" active="@(Model.Tab == "share")">@Ui.Icon("share")<span>@L["Projects.Tab.Share"]</span></mr-tab>
+</mr-tabs>
+
+<div class="mr-statebar">
+    @if (h.ShareEnabled)
+    {
+        <span class="mat-pill mat-pill--info">@Ui.Icon("share")@L["Projects.Shared"]</span>
+    }
+    <span class="mr-statebar__text">@L["Projects.PlanHint"]</span>
+    <div class="mr-statebar__action">
+        <a class="mat-btn mat-btn--primary mat-btn--sm" href="/Plan/@h.Id">@Ui.Icon("pen-tool")<span>@L["Projects.OpenPlanner"]</span></a>
+    </div>
+</div>

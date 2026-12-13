@@ -1,0 +1,215 @@
+/* ==========================================================================
+   MatFig: the colour of the app, and the few styles that only this app has (prefix mr-).
+   Everything else is the toolkit (matui.css). No literal colours here except the accent: the rest are --mat-* tokens.
+   The look is flat on purpose (MatDesign): lines instead of shadows, tints for what is chosen, nothing lifts on hover.
+   ========================================================================== */
+
+/* The accent: walnut (white text on it reaches 5.6:1). Links on dark surfaces use a lighter, warm oak. */
+[data-app="matfig"] { --mat-app-accent: #8b5e3c; }
+:root[data-theme="dark"][data-app="matfig"] { --mat-app-accent-text: #e0b48c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"])[data-app="matfig"] { --mat-app-accent-text: #e0b48c; } }
+
+.mr-muted { color: var(--mat-text-muted); }
+.mr-danger { color: var(--mat-danger-text); }
+.mr-sep { margin-left: var(--mat-space-3); }
+.mr-name { display: inline-flex; align-items: center; gap: var(--mat-space-2); font-weight: 560; }
+.mr-block-line { display: block; }
+.mr-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--mat-space-2) var(--mat-space-4); margin: var(--mat-space-4) 0 0; }
+.mr-dl dt { color: var(--mat-text-muted); }
+.mr-dl dd { margin: 0; display: flex; flex-wrap: wrap; gap: var(--mat-space-1); }
+.mr-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--mat-space-4); }
+.mr-kind-icon { color: var(--mat-accent-text); }
+/* the icon before the title of a card: a little room and the accent */
+.mat-card__title > .mat-icon:first-child { margin-right: var(--mat-space-2); vertical-align: -3px; color: var(--mat-accent-text); }
+/* cards stacked in a column of a grid keep their distance */
+.mr-stack { display: grid; gap: var(--mat-space-4); align-content: start; }
+.mr-center { justify-content: center; }
+
+/* the version in the menu is a link to the About page: it looks like the text it was */
+.mat-nav__version a { color: inherit; text-decoration: none; }
+.mat-nav__version a:hover, .mat-nav__version a:focus-visible { color: var(--mat-accent-text); text-decoration: underline; }
+
+
+/* the About page */
+.mr-about { display: grid; gap: var(--mat-space-4); }
+.mr-about__head { display: flex; align-items: center; gap: var(--mat-space-4); }
+.mr-about__head h2 { margin: 0; }
+.mr-about__head p { margin: 0; color: var(--mat-text-muted); }
+.mr-kinds { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--mat-space-3); }
+.mr-kinds li { display: flex; gap: var(--mat-space-3); align-items: flex-start; }
+.mr-kinds .mat-icon { color: var(--mat-accent-text); flex: none; margin-top: 2px; }
+
+/* ---- The start page for visitors ----------------------------------------------------------------------------------- */
+.mr-landing { max-width: 960px; margin-inline: auto; }
+.mr-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--mat-space-3); padding: var(--mat-space-8) var(--mat-space-4) var(--mat-space-6); }
+.mr-hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+.mr-hero__lead { max-width: 60ch; margin: 0; color: var(--mat-text-muted); font-size: var(--mat-fs-lg); }
+.mr-hero__actions { justify-content: center; }
+.mr-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--mat-space-4); width: 100%; padding: 0 var(--mat-space-4) var(--mat-space-6); }
+.mr-features h2 { display: flex; align-items: center; gap: var(--mat-space-2); margin: 0 0 var(--mat-space-2); font-size: var(--mat-fs-md); }
+.mr-features h2 .mat-icon { color: var(--mat-accent-text); }
+.mr-features p { margin: 0; color: var(--mat-text-muted); }
+
+/* the language switch (EN / DE) under the card of the pages without a menu */
+.mr-auth-foot { display: flex; flex-direction: column; align-items: center; gap: var(--mat-space-2); }
+.mr-lang { margin: 0; }
+/* language and theme side by side */
+.mr-prefs { display: flex; align-items: center; justify-content: center; gap: var(--mat-space-2); }
+.mr-lang .mat-seg__btn { min-width: 44px; }
+
+/* the word mark at the top of the menu: the light one on light surfaces, the dark one in dark mode (explicit, or the system's while the theme is "system") */
+.mr-brandmark { display: block; height: 40px; width: auto; }
+.mr-brandmark--dark { display: none; }
+:root[data-theme="dark"] .mr-brandmark--light { display: none; }
+:root[data-theme="dark"] .mr-brandmark--dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .mr-brandmark--light { display: none; }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .mr-brandmark--dark { display: block; }
+}
+
+/* ---- The head of a project: tabs with counts, the state bar ---------------------------------------------------------- */
+.mr-tab-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.25rem; padding: 0 var(--mat-space-1);
+  border-radius: var(--mat-radius-pill); background: var(--mat-surface-3); color: var(--mat-text-muted); font-size: var(--mat-fs-xs); font-variant-numeric: tabular-nums;
+}
+.mat-tab.is-active .mr-tab-count { background: var(--mat-accent-soft); color: var(--mat-accent-text); }
+.mr-statebar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--mat-space-3); margin: var(--mat-space-4) 0;
+  padding: var(--mat-space-3) var(--mat-space-4); border: 1px solid var(--mat-border); border-radius: var(--mat-radius); background: var(--mat-surface);
+}
+.mr-statebar .mat-pill { display: inline-flex; align-items: center; gap: var(--mat-space-1); }
+.mr-statebar .mat-pill .mat-icon, td .mat-pill .mat-icon { width: 14px; height: 14px; }
+td .mat-pill { display: inline-flex; align-items: center; gap: var(--mat-space-1); }
+.mr-statebar__text { flex: 1 1 16rem; color: var(--mat-text-muted); }
+.mr-statebar__action { margin-left: auto; }
+
+/* ---- The link of a poll ------------------------------------------------------------------------------------------- */
+.mr-copyrow { display: flex; gap: var(--mat-space-2); align-items: stretch; }
+.mr-copyrow .mat-input { flex: 1 1 auto; min-width: 0; }
+.mr-qr { display: flex; flex-direction: column; align-items: center; gap: var(--mat-space-3); text-align: center; }
+.mr-qr__img { width: min(240px, 100%); height: auto; padding: var(--mat-space-3); background: #ffffff; border: 1px solid var(--mat-border); border-radius: var(--mat-radius); }
+
+
+/* ---- The page of a shared project: no menu -------------------------------------------------------------------- */
+body.mr-public-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--mat-bg); }
+.mr-public-top {
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--mat-space-2); padding: var(--mat-space-3) var(--mat-space-4);
+  padding-top: max(var(--mat-space-3), env(safe-area-inset-top)); padding-left: max(var(--mat-space-4), env(safe-area-inset-left)); padding-right: max(var(--mat-space-4), env(safe-area-inset-right));
+}
+.mr-public-brand { display: inline-flex; align-items: center; gap: var(--mat-space-2); font-weight: 700; color: var(--mat-text-muted); }
+.mr-public { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; padding: max(var(--mat-space-6), calc(env(safe-area-inset-top) + var(--mat-space-4))) var(--mat-space-4) var(--mat-space-8); }
+.mr-public-top + .mr-public { padding-top: var(--mat-space-2); }
+.mr-public--wide { max-width: 1400px; }
+.mr-public-foot { padding-bottom: max(var(--mat-space-4), env(safe-area-inset-bottom)); }
+
+/* ---- Phones --------------------------------------------------------------------------------------------------------- */
+@media (max-width: 599px) {
+  .mr-btn-row { flex-wrap: nowrap; }
+  .mat-page__head { flex-wrap: wrap; }
+  .mat-topbar .mat-crumbs { display: none; }
+  .mat-topbar .mat-topbar__actions { margin-left: auto; }
+  .mr-btn-collapse > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mr-statebar__action { margin-left: 0; width: 100%; }
+  .mr-statebar__action .mat-btn { width: 100%; justify-content: center; }
+}
+
+/* ---- Offline ------------------------------------------------------------------------------------------------------- */
+/* the state in the top bar: "Offline" (a click tries again) */
+.mr-offline {
+  display: inline-flex; align-items: center; gap: var(--mat-space-1); height: 32px; padding: 0 var(--mat-space-3);
+  border: 1px solid var(--mat-warning); border-radius: 999px; background: var(--mat-warning-bg); color: var(--mat-warning-text); font: inherit; font-size: var(--mat-fs-xs); cursor: pointer; white-space: nowrap;
+}
+.mr-offline[hidden] { display: none; }
+/* on the pages of the link (no top bar): in the top corner, clear of the notch */
+.mr-offline--corner { position: fixed; z-index: var(--mat-z-topbar); top: max(var(--mat-space-3), env(safe-area-inset-top)); right: max(var(--mat-space-3), env(safe-area-inset-right)); }
+.mr-offline .mat-icon { width: 14px; height: 14px; }
+@media (max-width: 599px) { .mr-offline [data-offline-text] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .mr-offline { padding: 0; width: 32px; justify-content: center; } }
+.mr-offline-page .mr-offline-icon { width: 40px; height: 40px; color: var(--mat-text-muted); }
+
+/* ---- No zoom on a phone (PWA) -------------------------------------------------------------------------------------- */
+/* iOS zooms into a field whose text is smaller than 16 px as soon as it gets the focus, and a double tap zooms the page:
+   on a touch screen every field has 16 px, a tap is a tap (the pinch zoom of the page stays, for those who need it), and iOS does not enlarge text on its own. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (pointer: coarse) {
+  html, body { touch-action: manipulation; }
+  input, textarea, select, .mat-input, .mat-select, .mat-textarea { font-size: max(16px, 1em); }
+}
+
+/* the installed app on iOS: the page reaches under the status bar and the home indicator, the content keeps clear of them */
+@media (display-mode: standalone) {
+  .mat-topbar { padding-top: env(safe-area-inset-top); }
+  .mat-nav { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .mat-page { padding-bottom: calc(var(--mat-space-5, 1.5rem) + env(safe-area-inset-bottom)); }
+}
+
+/* ---- Projects: the gallery of the list ----------------------------------------------------------------------------------- */
+.mr-projects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.mr-project__media { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(180deg, var(--mat-surface-2), var(--mat-surface-3)); }
+.mr-project__media img { object-fit: cover; }
+.mr-project__media img.mr-project__plan { object-fit: contain; padding: var(--mat-space-3); background: #ffffff; }
+:root[data-theme="dark"] .mr-project__media img.mr-project__plan { background: #f4f2ee; }
+.mr-project__badge {
+  position: absolute; top: var(--mat-space-2); right: var(--mat-space-2); display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--mat-surface); color: var(--mat-accent-text); box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+}
+.mr-project__badge .mat-icon { width: 14px; height: 14px; }
+.mr-pill-sm { margin-left: var(--mat-space-2); font-size: var(--mat-fs-xs); }
+.mr-aside-actions { margin-top: var(--mat-space-3); display: flex; justify-content: flex-start; }
+.mr-section-title { display: flex; align-items: center; gap: var(--mat-space-2); margin: 0; font-size: var(--mat-fs-lg); }
+.mr-section-title .mat-icon { color: var(--mat-accent-text); }
+.mr-swatch { margin-right: var(--mat-space-2); vertical-align: middle; }
+
+/* ---- The overview of a project (exposé) ------------------------------------------------------------------------------------- */
+.mr-expose { display: grid; gap: var(--mat-space-6); }
+.mr-expose__hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); overflow: hidden; padding: 0; }
+.mr-expose__picture { background: #ffffff; min-height: 260px; display: grid; place-items: center; }
+.mr-expose__picture img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: cover; }
+.mr-expose__picture img.mr-expose__plan { object-fit: contain; padding: var(--mat-space-5); }
+.mr-expose__facts { display: flex; flex-direction: column; gap: var(--mat-space-4); padding: var(--mat-space-6); }
+.mr-expose__title { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: var(--mat-lh-tight); }
+.mr-expose__desc { margin: 0; color: var(--mat-text-muted); white-space: pre-line; }
+.mr-expose__address { display: flex; align-items: center; gap: var(--mat-space-2); margin: 0; color: var(--mat-text-muted); }
+.mr-expose__facts .mat-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-expose__section { display: grid; gap: var(--mat-space-3); }
+.mr-floor__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mat-space-2) var(--mat-space-4); }
+.mr-floor__head .mat-btn { margin-left: auto; }
+.mr-floor__body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--mat-space-4); align-items: start; }
+.mr-floor__plan { padding: var(--mat-space-4); background: #ffffff; }
+.mr-floor__plan img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain; }
+.mr-floor__rooms { display: grid; gap: var(--mat-space-2); }
+.mr-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--mat-space-3); }
+.mr-shot { display: block; border-radius: var(--mat-radius-lg); overflow: hidden; border: 1px solid var(--mat-border); aspect-ratio: 16 / 10; background: var(--mat-surface-2); }
+.mr-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.mr-shot:hover img { transform: scale(1.03); }
+@media (max-width: 900px) {
+  .mr-expose__hero, .mr-floor__body { grid-template-columns: minmax(0, 1fr); }
+  .mr-expose__facts { padding: var(--mat-space-4); }
+}
+@media print {
+  .mat-nav, .mat-topbar, .mat-tabs, .mr-statebar, .mr-no-print, .mat-footer { display: none !important; }
+  .mat-main, .mat-page { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .mr-expose__section { break-inside: avoid; }
+  .mr-expose__hero, .mr-floor__plan, .mat-card { box-shadow: none !important; border-color: #ddd !important; }
+}
+
+/* ---- The gallery tab ----------------------------------------------------------------------------------------------------- */
+.mr-gallery__tile { margin: 0; }
+.mr-gallery__actions { display: flex; align-items: center; gap: 2px; margin-top: var(--mat-space-2); }
+.mr-gallery__actions form { margin: 0; }
+.mr-gallery__delete { margin-left: auto !important; }
+.mr-upload-row { align-items: center; }
+.mr-file-btn { cursor: pointer; }
+
+/* ---- The start page: the sample flat under the hero ------------------------------------------------------------------------- */
+.mr-hero__plan { margin: var(--mat-space-6) 0 0; width: 100%; max-width: 760px; padding: var(--mat-space-5); border-radius: 22px; background: #ffffff; border: 1px solid var(--mat-border); box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 24px 60px rgb(60 40 20 / 12%); }
+.mr-hero__plan img { display: block; width: 100%; height: auto; }
+
+/* ---- The page of a shared project ---------------------------------------------------------------------------------------- */
+.mr-shared { display: grid; gap: var(--mat-space-6); }
+.mr-shared__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--mat-space-4); }
+.mr-shared__head h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: var(--mat-lh-tight); }
+.mr-shared__kicker { display: flex; align-items: center; gap: var(--mat-space-2); margin: 0 0 var(--mat-space-2); color: var(--mat-accent-text); font-weight: 600; font-size: var(--mat-fs-sm); }
+.mr-shared__desc { margin: var(--mat-space-2) 0 0; color: var(--mat-text-muted); max-width: 70ch; white-space: pre-line; }
+.mr-shared__stats { min-width: min(100%, 420px); }
+.mr-shared__cover { margin: 0; border-radius: var(--mat-radius-lg); overflow: hidden; border: 1px solid var(--mat-border); }
+.mr-shared__cover img { display: block; width: 100%; max-height: 560px; object-fit: cover; }

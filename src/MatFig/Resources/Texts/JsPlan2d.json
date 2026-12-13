@@ -1,0 +1,29 @@
+{
+  "Js.Plan2d.Aria": { "en": "Floor plan", "de": "Grundriss" },
+
+  "Js.Plan2d.Hint.Select": { "en": "Tap an element to select it. Drag to move, double-tap to edit. Pinch or scroll to zoom.", "de": "Tippe auf ein Element, um es auszuwählen. Ziehen verschiebt, Doppeltippen bearbeitet. Mit zwei Fingern oder dem Mausrad zoomst du." },
+  "Js.Plan2d.Hint.Selected": { "en": "Drag to move · handles change the shape · Delete removes · Ctrl+D duplicates · R rotates", "de": "Ziehen verschiebt · Griffe ändern die Form · Entf löscht · Strg+D dupliziert · R dreht" },
+  "Js.Plan2d.Hint.Readonly": { "en": "Drag to look around, pinch or scroll to zoom.", "de": "Ziehen verschiebt die Ansicht, mit zwei Fingern oder dem Mausrad zoomst du." },
+  "Js.Plan2d.Hint.Wall": { "en": "Click where the wall starts – or drag to draw it.", "de": "Klicke, wo die Wand beginnt – oder zieh sie direkt auf." },
+  "Js.Plan2d.Hint.WallNext": { "en": "Click for the next corner. Type a length in cm and press Enter for an exact wall. Click the last point again or press Esc to finish.", "de": "Klicke für die nächste Ecke. Tipp eine Länge in cm und drück Enter für eine exakte Wand. Klick noch einmal auf den letzten Punkt oder drück Esc zum Beenden." },
+  "Js.Plan2d.Hint.WallTyped": { "en": "Length {0} cm – press Enter to set the wall.", "de": "Länge {0} cm – Enter setzt die Wand." },
+  "Js.Plan2d.Hint.RoomRect": { "en": "Drag a rectangle – the room gets its walls right away.", "de": "Zieh ein Rechteck auf – der Raum bekommt gleich seine Wände." },
+  "Js.Plan2d.Hint.RoomPoly": { "en": "Click the corners of the room one by one.", "de": "Klicke die Ecken des Raums nacheinander an." },
+  "Js.Plan2d.Hint.RoomPolyNext": { "en": "Next corner – click the first corner or press Enter to close the room, Backspace removes the last one.", "de": "Nächste Ecke – Klick auf die erste Ecke oder Enter schließt den Raum, die Rücktaste nimmt die letzte zurück." },
+  "Js.Plan2d.Hint.Opening": { "en": "Move along a wall and click to place the {0}.", "de": "Fahr an einer Wand entlang und klicke, um „{0}“ zu setzen." },
+  "Js.Plan2d.Hint.Item": { "en": "Click in the plan to place the {0}. Near a wall it turns its back to it.", "de": "Klicke in den Plan, um „{0}“ zu stellen. An einer Wand dreht es sich mit dem Rücken zu ihr." },
+  "Js.Plan2d.Hint.Measure": { "en": "Drag from one point to another to measure.", "de": "Zieh von einem Punkt zum anderen, um zu messen." },
+  "Js.Plan2d.Hint.Pan": { "en": "Drag to move the view.", "de": "Ziehen verschiebt die Ansicht." },
+
+  "Js.Plan2d.Action.Wall": { "en": "Draw wall", "de": "Wand zeichnen" },
+  "Js.Plan2d.Action.Room": { "en": "Add room", "de": "Raum anlegen" },
+  "Js.Plan2d.Action.Opening": { "en": "Place opening", "de": "Öffnung setzen" },
+  "Js.Plan2d.Action.Item": { "en": "Place furniture", "de": "Möbel stellen" },
+  "Js.Plan2d.Action.Move": { "en": "Move", "de": "Verschieben" },
+  "Js.Plan2d.Action.Rotate": { "en": "Rotate", "de": "Drehen" },
+  "Js.Plan2d.Action.Resize": { "en": "Resize", "de": "Größe ändern" },
+  "Js.Plan2d.Action.Corner": { "en": "Change corners", "de": "Ecken ändern" },
+  "Js.Plan2d.Action.Duplicate": { "en": "Duplicate", "de": "Duplizieren" },
+
+  "Js.Plan2d.Export.Areas": { "en": "Living area {0} · total floor area {1}", "de": "Wohnfläche {0} · Grundfläche gesamt {1}" }
+}

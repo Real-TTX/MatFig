@@ -1,0 +1,20 @@
+# MatFig
+
+> MatFig is a self-hosted room planner in the browser: floor plans in 2D and 3D, furniture from a catalog, pictures in high resolution and a read-only link to share a project. An AI (optional) turns a sketch or a photo of a plan into walls, doors, windows and rooms, furnishes a room, or changes the plan by a request in words. It is a Progressive Web App (installable; the planner keeps working offline and saves when the network is back).
+
+Everything except the start page needs an account or the secret link of a shared project; the pages of a link are not indexed. There is no public API for third parties beyond the platform contract of the Mat family (`/api`, for Mattiverse). The interface is available in English and German.
+
+## What a person can do
+
+- Create a project (empty, a single room, a furnished sample flat, or from a sketch with the AI) with one or more floors.
+- Draw: rooms with their walls in one stroke, single walls (chained, exact lengths), doors and windows that slide along a wall, furniture from a catalog of about 50 pieces, floorings and wall colours; snapping, undo and redo, touch and pen.
+- Switch to 3D: a dollhouse view with daylight and shadows (time of day), a view from above, walking through at eye height, lowered walls.
+- Take pictures of the 3D view into the gallery, export the plan as PNG or SVG, print an exposé with the room schedule (areas, perimeters, living area).
+- Share a project by a read-only link (2D, 3D, room schedule, optionally the pictures; never the address of the project), by QR code or by mail.
+- Let the AI read a sketch, furnish a room or change the plan; every change of the AI can be undone, the newest first.
+
+## Links
+
+- [Start page](/)
+- [Sign in](/Account/Login)
+- [Register](/Account/Register)

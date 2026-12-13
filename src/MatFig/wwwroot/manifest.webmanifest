@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "MatFig",
+  "short_name": "MatFig",
+  "description": "Room planner in 2D and 3D – draw floor plans, furnish them, turn sketches into plans with AI. Raumplaner in 2D und 3D – Grundrisse zeichnen, einrichten, Skizzen mit KI in Pläne verwandeln.",
+  "start_url": "/Projects",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f5f2",
+  "theme_color": "#8b5e3c",
+  "categories": ["productivity", "lifestyle", "design"],
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "New project / Neues Projekt", "short_name": "New", "url": "/Projects/New", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "From a sketch / Aus einer Skizze", "short_name": "Sketch", "url": "/Projects/New?template=sketch", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

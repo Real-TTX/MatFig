@@ -1,0 +1,65 @@
+@model (MenuModel Menu, string Area)
+@inject CurrentUser Me
+@*
+    The menus (SHELL-01 .. SHELL-19): one panel per menu of the switcher at the foot (SHELL-15), the one of the page shown.
+    - projects: the main action first, all projects, the shared ones and the projects changed last
+    - settings: profile, password, my data
+    - admin:    users, AI, connections, system (administrators only)
+    A page names what it belongs to: ViewData["ActiveProject"] (the id of a project).
+*@
+@{
+    var m = Model.Menu;
+    var path = Context.Request.Path.Value ?? "/";
+    var filter = Context.Request.Query["filter"].ToString();
+    var active = ViewData["ActiveProject"] as long?;
+
+    bool Under(string prefix) => path.Equals(prefix, StringComparison.OrdinalIgnoreCase) || path.StartsWith(prefix + "/", StringComparison.OrdinalIgnoreCase);
+    string Cls(bool on) => "mat-nav__item" + (on ? " is-active" : string.Empty);
+    string Cur(bool on) => on ? "page" : null!;
+    string Badge(int n) => n > 99 ? "99+" : n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    var onList = path.Equals("/Projects", StringComparison.OrdinalIgnoreCase);
+}
+<nav class="mat-nav__scroll" aria-label="@L["Shell.Area.Projects"]" data-nav-panel="projects" hidden="@(Model.Area != "projects")">
+    <ul class="mat-nav__list">
+        <li>
+            <a class="mat-nav__item mat-nav__item--primary" href="/Projects/New">@Ui.Icon("plus")<span>@L["Projects.New"]</span></a>
+        </li>
+        <li>
+            @{ var all = onList && filter.Length == 0; }
+            <a class="@Cls(all)" href="/Projects" aria-current="@Cur(all)">@Ui.Icon("home")<span>@L["Projects.All"]</span>@if (m.Count > 0) { <span class="mat-nav__badge mat-nav__badge--plain">@Badge(m.Count)</span> }</a>
+        </li>
+        <li>
+            @{ var shared = onList && filter == "shared"; }
+            <a class="@Cls(shared)" href="/Projects?filter=shared" aria-current="@Cur(shared)">@Ui.Icon("share")<span>@L["Projects.Filter.Shared"]</span></a>
+        </li>
+
+        @if (m.Recent.Count > 0)
+        {
+            <li class="mat-nav__group" role="presentation">@L["Menu.Recent"]</li>
+            @foreach (var p in m.Recent)
+            {
+                <li><a class="@Cls(active == p.Id)" href="/Projects/Overview?id=@p.Id" aria-current="@Cur(active == p.Id)">@Ui.Icon("layout")<span>@p.Name</span></a></li>
+            }
+        }
+    </ul>
+</nav>
+
+<nav class="mat-nav__scroll" aria-label="@L["Settings.Title"]" data-nav-panel="settings" hidden="@(Model.Area != "settings")">
+    <ul class="mat-nav__list">
+        <li><a class="@Cls(path.Equals("/Account", StringComparison.OrdinalIgnoreCase))" href="/Account" aria-current="@Cur(path.Equals("/Account", StringComparison.OrdinalIgnoreCase))">@Ui.Icon("user")<span>@L["Settings.Profile"]</span></a></li>
+        <li><a class="@Cls(Under("/Account/Password"))" href="/Account/Password" aria-current="@Cur(Under("/Account/Password"))">@Ui.Icon("lock")<span>@L["Password.Title"]</span></a></li>
+        <li><a class="@Cls(Under("/Account/Data"))" href="/Account/Data" aria-current="@Cur(Under("/Account/Data"))">@Ui.Icon("database")<span>@L["Data.Title"]</span></a></li>
+    </ul>
+</nav>
+
+@if (Me.IsAdmin)
+{
+    <nav class="mat-nav__scroll" aria-label="@L["Admin.Title"]" data-nav-panel="admin" hidden="@(Model.Area != "admin")">
+        <ul class="mat-nav__list">
+            <li><a class="@Cls(Under("/Admin/Users"))" href="/Admin/Users" aria-current="@Cur(Under("/Admin/Users"))">@Ui.Icon("user-circle")<span>@L["Users.Title"]</span></a></li>
+            <li><a class="@Cls(Under("/Admin/Ai"))" href="/Admin/Ai" aria-current="@Cur(Under("/Admin/Ai"))">@Ui.Icon("sparkles")<span>@L["Ai.Title"]</span></a></li>
+            <li><a class="@Cls(Under("/Admin/Connections"))" href="/Admin/Connections" aria-current="@Cur(Under("/Admin/Connections"))">@Ui.Icon("plug")<span>@L["Connections.Title"]</span></a></li>
+            <li><a class="@Cls(Under("/Admin/System"))" href="/Admin/System" aria-current="@Cur(Under("/Admin/System"))">@Ui.Icon("server")<span>@L["System.Title"]</span></a></li>
+        </ul>
+    </nav>
+}

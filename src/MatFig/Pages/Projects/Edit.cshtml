@@ -1,0 +1,29 @@
+@page "/Projects/Edit"
+@model MatFig.Pages.Projects.EditModel
+@{
+    ViewData["Title"] = Model.Head.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (Model.Head.Name, $"/Projects/Overview?id={Model.Id}"), (L["Projects.Tab.General"].Value, null) };
+    ViewData["Width"] = "narrow";
+    ViewData["ActiveProject"] = Model.Id;
+}
+
+<partial name="_ProjectHead" model='(Model.Head, "general")' />
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("home")@L["Projects.Section.General"]</h2></div>
+        <div class="mat-card__body mat-form">
+            <mr-field name="Name" label="@L["Common.Name"]" required value="@Model.Name" maxlength="120" />
+            <mr-field name="Description" kind="textarea" label="@L["Projects.Field.Description"]" value="@Model.Description" maxlength="2000" rows="3" optional />
+            <mr-field name="Address" label="@L["Projects.Field.Address"]" value="@Model.Address" maxlength="300" optional hint="@L["Projects.Field.Address.Hint"]" autocomplete="street-address" />
+            <mr-field name="CeilingHeight" kind="stepper" label="@L["Projects.Field.Ceiling"]" value="@Model.CeilingHeight" min="180" max="600" step="5" hint="@L["Projects.Field.Ceiling.NewFloors"]" />
+        </div>
+    </div>
+
+    <mr-buttons save="@L["Common.Save"]" back="/Projects" delete-handler="Delete" delete-label="@L["Projects.Delete"]" delete-confirm="@L["Projects.DeleteConfirm", Model.Head.Name]" />
+</form>
+
+<form method="post" asp-page-handler="Duplicate" asp-route-id="@Model.Id" class="mr-aside-actions">
+    <button type="submit" class="mat-btn mat-btn--ghost mat-btn--sm">@Ui.Icon("copy")<span>@L["Projects.Duplicate"]</span></button>
+</form>

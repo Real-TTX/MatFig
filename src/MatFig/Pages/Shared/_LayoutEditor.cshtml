@@ -1,0 +1,48 @@
+@inject Assets Toolkit
+@inject CurrentUser Me
+@{
+    // The planner: the whole window, no menu (the designer is the special UI of this app, MatDesign: "a designer in designer software"), the toolkit's
+    // tokens, buttons, dialogs and toasts inside it. data-theme-color="own": the bar of the editor paints its own colour (MatUi 0.14).
+    var user = Me.Snapshot!;
+    var title = ViewData["Title"] as string ?? Ui.AppName;
+    var themeAttr = user.Theme is "light" or "dark" ? $" data-theme=\"{user.Theme}\"" : string.Empty;
+}
+<!DOCTYPE html>
+<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-look="airy" data-theme-color="own" data-user="@user.Id" data-scheme="@user.Scheme"@Html.Raw(themeAttr)>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex" />
+    <title>@title · @Ui.AppName</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="@Ui.AppName" />
+    <script src="~/matui/matui.boot.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/matui/matui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/editor.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/plan2d.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/plan3d.css" asp-append-version="true" />
+    <link rel="modulepreload" href="~/js/plan/editor.js" asp-append-version="true" />
+</head>
+<body class="mr-editor-body">
+    @Html.Raw(Toolkit.Sprite)
+    @RenderBody()
+
+    @* the anti-forgery token of the page: the scripts send it with their requests *@
+    <form hidden data-page-token>@Html.AntiForgeryToken()</form>
+
+    @ClientTexts.Script()
+    <script src="~/matui/matui.js" asp-append-version="true"></script>
+    <script src="~/js/pwa.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

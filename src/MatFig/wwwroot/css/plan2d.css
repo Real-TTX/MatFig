@@ -1,0 +1,172 @@
+/* The 2D plan (js/plan/view2d.js, symbols2d.js). Light paper by default, a dark drawing in dark mode; the accent of the app marks the selection.
+   Strokes never scale (vector-effect); text sizes are set by the script in plan units so they stay the same on screen. */
+
+.mr-plan2d {
+  --plan-bg: #f6f5f2;
+  --plan-grid: rgba(60, 60, 67, .055);
+  --plan-grid-major: rgba(60, 60, 67, .12);
+  --plan-wall: #2c2c2e;
+  --plan-wall-text: rgba(255, 255, 255, .78);
+  --plan-ink: #1d1d1f;
+  --plan-ink-2: #6e6e73;
+  --plan-halo: rgba(255, 255, 255, .9);
+  --plan-sym: #48484a;
+  --plan-sym-faint: rgba(72, 72, 74, .42);
+  --plan-sym-light: #c7c7cc;
+  --plan-threshold: #e9e6e0;
+  --plan-glass: #e3eef4;
+  --plan-leaf: #ffffff;
+  --plan-arc: #8e8e93;
+  --plan-accent: var(--mat-app-accent, #8b5e3c);
+  --plan-accent-soft: color-mix(in srgb, var(--plan-accent) 16%, transparent);
+  --plan-guide: #ff2d55;
+  --plan-pill-quiet: rgba(255, 255, 255, .94);
+  --plan-pill-quiet-line: rgba(60, 60, 67, .18);
+  --plan-pill-quiet-text: #3a3a3c;
+  --plan-handle: #ffffff;
+  --plan-room-opacity: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--plan-bg);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+:root[data-theme="dark"] .mr-plan2d {
+  --plan-bg: #1b1b1d;
+  --plan-grid: rgba(235, 235, 245, .045);
+  --plan-grid-major: rgba(235, 235, 245, .1);
+  --plan-wall: #e3e3e8;
+  --plan-wall-text: rgba(28, 28, 30, .78);
+  --plan-ink: #f2f2f7;
+  --plan-ink-2: #a1a1a6;
+  --plan-halo: rgba(27, 27, 29, .88);
+  --plan-sym: #d1d1d6;
+  --plan-sym-faint: rgba(209, 209, 214, .38);
+  --plan-sym-light: #8e8e93;
+  --plan-threshold: #3a3a3c;
+  --plan-glass: #33434d;
+  --plan-leaf: #2c2c2e;
+  --plan-arc: #8e8e93;
+  --plan-accent: var(--mat-app-accent-text, #d4a27a);
+  --plan-pill-quiet: rgba(44, 44, 46, .94);
+  --plan-pill-quiet-line: rgba(235, 235, 245, .16);
+  --plan-pill-quiet-text: #e5e5ea;
+  --plan-handle: #1c1c1e;
+  --plan-room-opacity: .2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .mr-plan2d {
+    --plan-bg: #1b1b1d;
+    --plan-grid: rgba(235, 235, 245, .045);
+    --plan-grid-major: rgba(235, 235, 245, .1);
+    --plan-wall: #e3e3e8;
+    --plan-wall-text: rgba(28, 28, 30, .78);
+    --plan-ink: #f2f2f7;
+    --plan-ink-2: #a1a1a6;
+    --plan-halo: rgba(27, 27, 29, .88);
+    --plan-sym: #d1d1d6;
+    --plan-sym-faint: rgba(209, 209, 214, .38);
+    --plan-sym-light: #8e8e93;
+    --plan-threshold: #3a3a3c;
+    --plan-glass: #33434d;
+    --plan-leaf: #2c2c2e;
+    --plan-arc: #8e8e93;
+    --plan-accent: var(--mat-app-accent-text, #d4a27a);
+    --plan-pill-quiet: rgba(44, 44, 46, .94);
+    --plan-pill-quiet-line: rgba(235, 235, 245, .16);
+    --plan-pill-quiet-text: #e5e5ea;
+    --plan-handle: #1c1c1e;
+    --plan-room-opacity: .2;
+  }
+}
+
+.mr-plan2d:focus-visible { box-shadow: inset 0 0 0 2px var(--plan-accent-soft); }
+
+.mr-plan2d__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+}
+
+/* cursors (view2d sets data-cursor) */
+.mr-plan2d[data-cursor="crosshair"] { cursor: crosshair; }
+.mr-plan2d[data-cursor="copy"] { cursor: copy; }
+.mr-plan2d[data-cursor="move"] { cursor: move; }
+.mr-plan2d[data-cursor="pointer"] { cursor: pointer; }
+.mr-plan2d[data-cursor="grab"] { cursor: grab; }
+.mr-plan2d[data-cursor="grabbing"] { cursor: grabbing; }
+.mr-plan2d[data-cursor="rotate"] { cursor: alias; }
+
+/* the grid (screen coordinates) */
+.mr-p-grid-minor, .mr-p-grid-major { fill: none; stroke-width: 1px; shape-rendering: crispEdges; }
+.mr-p-grid-minor { stroke: var(--plan-grid); }
+.mr-p-grid-major { stroke: var(--plan-grid-major); }
+
+/* the content */
+.mr-p-underlay { pointer-events: none; }
+.mr-p-room { stroke: none; fill-opacity: var(--plan-room-opacity); }
+.mr-p-walls { fill: var(--plan-wall); stroke: none; }
+.mr-p-threshold { fill: var(--plan-threshold); stroke: none; }
+.mr-p-window { fill: var(--plan-glass); stroke: var(--plan-wall); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.mr-p-glass { stroke: var(--plan-wall); stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.mr-p-leaf { fill: var(--plan-leaf); stroke: var(--plan-wall); stroke-width: 1.1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mr-p-arc { fill: none; stroke: var(--plan-arc); stroke-width: .8px; stroke-dasharray: 3 2.5; vector-effect: non-scaling-stroke; }
+
+/* the furniture (symbols2d.js) */
+.mr-s { stroke: var(--plan-sym); stroke-width: 1px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mr-s--thin { stroke-width: .7px; }
+.mr-s--faint { stroke: var(--plan-sym-faint); stroke-width: .6px; }
+.mr-s--dash { stroke-dasharray: 3 2; }
+.mr-s--light { stroke: var(--plan-sym-light); stroke-width: .8px; }
+.mr-s--glass { stroke: #7fb0c7; }
+.mr-s--none { stroke: none; }
+.mr-s--back { stroke-width: 3px; }
+.mr-s--dot { stroke: none; fill: var(--plan-sym); }
+.mr-p-item--high { opacity: .82; }
+
+/* labels */
+.mr-p-label-name, .mr-p-label-area, .mr-p-wlen, .mr-p-pill text, .mr-p-foot { text-anchor: middle; pointer-events: none; }
+.mr-p-label-name { fill: var(--plan-ink); font-weight: 600; letter-spacing: -.01em; paint-order: stroke; stroke: var(--plan-halo); stroke-linejoin: round; }
+.mr-p-label-area { fill: var(--plan-ink-2); font-weight: 500; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--plan-halo); stroke-linejoin: round; }
+.mr-p-wlen { fill: var(--plan-wall-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* hover and selection */
+.mr-p-hover { fill: none; stroke: var(--plan-accent); stroke-width: 1.5px; opacity: .5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.mr-p-hover--room { fill: var(--plan-accent-soft); fill-opacity: .5; }
+.mr-p-sel { fill: none; stroke: var(--plan-accent); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.mr-p-sel--room { fill: var(--plan-accent-soft); stroke-dasharray: 6 4; }
+.mr-p-sel--wall { fill: var(--plan-accent-soft); }
+.mr-p-handle { fill: var(--plan-handle); stroke: var(--plan-accent); stroke-width: 2px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .22)); }
+.mr-p-handle.is-hot { fill: var(--plan-accent); }
+.mr-p-handle--roomMid { fill: var(--plan-accent-soft); stroke-width: 1.5px; filter: none; }
+.mr-p-handle--itemRotate { fill: var(--plan-accent); stroke: var(--plan-handle); }
+.mr-p-handle-glyph { fill: none; stroke: #ffffff; stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+
+/* dimensions and labels in boxes */
+.mr-p-dim { stroke: var(--plan-ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.mr-p-dim--ext { stroke: var(--plan-ink-2); opacity: .55; }
+.mr-p-dim--tick { stroke-width: 1.3px; }
+.mr-p-pill rect { fill: var(--plan-accent); }
+.mr-p-pill text { fill: #ffffff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mr-p-pill--quiet rect { fill: var(--plan-pill-quiet); stroke: var(--plan-pill-quiet-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.mr-p-pill--quiet text { fill: var(--plan-pill-quiet-text); font-weight: 500; }
+.mr-p-pill { pointer-events: none; }
+
+/* the tools */
+.mr-p-preview-wall { fill: var(--plan-accent); fill-opacity: .5; stroke: var(--plan-accent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.mr-p-preview-room { fill: var(--plan-accent-soft); stroke: var(--plan-accent); stroke-width: 1.5px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.mr-p-chain-start { fill: var(--plan-handle); stroke: var(--plan-accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mr-p-guide { stroke: var(--plan-guide); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.mr-p-snap { fill: none; stroke: var(--plan-guide); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mr-p-ghost { opacity: .55; pointer-events: none; }
+.mr-p-measure { stroke: var(--plan-guide); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mr-p-measure-end { fill: var(--plan-handle); stroke: var(--plan-guide); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mr-p-band { fill: var(--plan-accent-soft); stroke: var(--plan-accent); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.mr-p-foot { fill: var(--plan-ink-2); text-anchor: start; }

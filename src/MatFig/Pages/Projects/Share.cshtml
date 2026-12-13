@@ -1,0 +1,99 @@
+@page "/Projects/Share"
+@model MatFig.Pages.Projects.ShareModel
+@{
+    ViewData["Title"] = Model.Head.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (Model.Head.Name, $"/Projects/Overview?id={Model.Id}"), (L["Projects.Tab.Share"].Value, null) };
+    ViewData["ActiveProject"] = Model.Id;
+}
+
+@section TopActions {
+    @if (Model.Head.ShareEnabled)
+    {
+        <a class="mat-btn mat-btn--secondary mat-btn--icon" href="/s/@Model.Head.Token" target="_blank" rel="noopener" aria-label="@L["Share.Open"]" data-tip="@L["Share.Open"]">@Ui.Icon("external")</a>
+    }
+}
+
+<partial name="_ProjectHead" model='(Model.Head, "share")' />
+
+<div class="mat-cols">
+    <div class="mat-col-12 mat-col-lg-7 mr-stack">
+        <form class="mat-card" method="post" asp-page-handler="Settings" asp-route-id="@Model.Id">
+            <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("share")@L["Share.Link"]</h2></div>
+            <div class="mat-card__body mat-form">
+                <mr-field name="Enabled" kind="switch" label="@L["Share.Enabled"]" value="@Model.Head.ShareEnabled.ToString()" hint="@L["Share.Enabled.Hint"]" />
+                <mr-field name="Gallery" kind="switch" label="@L["Share.Gallery"]" value="@Model.Gallery.ToString()" hint="@L["Share.Gallery.Hint"]" show-if="Enabled" show-value="true" />
+                <div class="mat-btn-row">
+                    <button type="submit" class="mat-btn mat-btn--primary">@Ui.Icon("save")<span>@L["Common.Save"]</span></button>
+                </div>
+            </div>
+        </form>
+
+        @if (Model.Head.ShareEnabled)
+        {
+            <div class="mat-card">
+                <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("link")@L["Share.Address"]</h2></div>
+                <div class="mat-card__body mat-form">
+                    <div class="mat-field">
+                        <label class="mat-label" for="share-url">@L["Share.Address"]</label>
+                        <div class="mr-copyrow">
+                            <input class="mat-input mat-mono" id="share-url" type="text" readonly value="@Model.Link" />
+                            <button type="button" class="mat-btn mat-btn--primary" data-copy="#share-url">@Ui.Icon("copy")<span>@L["Common.Copy"]</span></button>
+                        </div>
+                        <span class="mat-hint">@L["Share.Address.Hint"]</span>
+                    </div>
+                    <div class="mat-btn-row mat-btn-row--plain">
+                        <button type="button" class="mat-btn mat-btn--secondary" data-web-share data-share-url="@Model.Link" data-share-title="@Model.Head.Name" data-share-text="@L["Share.WebShare.Text", Model.Head.Name]" hidden>@Ui.Icon("share")<span>@L["Share.Send"]</span></button>
+                        <a class="mat-btn mat-btn--secondary" href="/s/@Model.Head.Token" target="_blank" rel="noopener">@Ui.Icon("external")<span>@L["Share.Open"]</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mat-card">
+                <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("mail")@L["ShareMail.Title"]</h2></div>
+                <div class="mat-card__body">
+                    @if (Model.MailAvailable)
+                    {
+                        <form class="mat-form" method="post" asp-page-handler="Mail" asp-route-id="@Model.Id" novalidate>
+                            <partial name="_FormSummary" model="ViewData.ModelState" />
+                            <mr-field name="Addresses" kind="textarea" label="@L["ShareMail.Addresses"]" value="@Model.Addresses" rows="2" required msg-required="@L["ShareMail.None"]" hint="@L["ShareMail.Addresses.Hint"]" />
+                            <mr-field name="Message" kind="textarea" label="@L["ShareMail.Message"]" value="@Model.Message" rows="3" maxlength="1000" optional />
+                            <div class="mat-btn-row">
+                                <button type="submit" class="mat-btn mat-btn--primary">@Ui.Icon("mail")<span>@L["ShareMail.Send"]</span></button>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="mr-muted">@L["ShareMail.NoMail"]</p>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.Head.ShareEnabled)
+    {
+        <div class="mat-col-12 mat-col-lg-5 mr-stack">
+            <div class="mat-card">
+                <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("grid")@L["Share.Qr"]</h2></div>
+                <div class="mat-card__body mr-qr">
+                    <img class="mr-qr__img" src="/s/@Model.Head.Token/qr.svg" alt="@L["Share.Qr.Alt", Model.Head.Name]" width="240" height="240" />
+                    <p class="mat-hint">@L["Share.Qr.Hint"]</p>
+                    <a class="mat-btn mat-btn--secondary" href="/s/@Model.Head.Token/qr.png" download="matfig-qr.png">@Ui.Icon("download")<span>@L["Share.Qr.Download"]</span></a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<form method="post" asp-page-handler="Renew" asp-route-id="@Model.Id">
+    <div class="mat-btn-row">
+        <a class="mat-btn mat-btn--secondary" href="/Projects/Overview?id=@Model.Id">@Ui.Icon("back")<span>@L["Common.Back"]</span></a>
+        <span class="mat-btn-row__spacer"></span>
+        <button type="submit" class="mat-btn mat-btn--danger" data-confirm="@L["Share.Renew.Confirm"]" data-confirm-ok="@L["Share.Renew"]">@Ui.Icon("refresh")<span>@L["Share.Renew"]</span></button>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/site.js" asp-append-version="true"></script>
+}

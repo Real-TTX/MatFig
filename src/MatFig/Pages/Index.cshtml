@@ -1,0 +1,51 @@
+@page "/"
+@model MatFig.Pages.IndexModel
+@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = Ui.AppName;
+    ViewData["Index"] = true;
+    ViewData["AuthClass"] = "mr-landing";
+}
+
+<section class="mr-hero">
+    @Ui.Logo("lg")
+    <h1>@L["Landing.Title"]</h1>
+    <p class="mr-hero__lead">@Html.Raw(L["Landing.Lead"].Value)</p>
+    <div class="mat-btn-row mat-btn-row--plain mr-hero__actions">
+        @if (Model.RegistrationOpen)
+        {
+            <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Account/Register">@Ui.Icon("rocket")<span>@L["Landing.Register"]</span></a>
+        }
+        <a class="mat-btn mat-btn--secondary mat-btn--lg" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Login.Title"]</span></a>
+    </div>
+    <figure class="mr-hero__plan">
+        <img src="/landing/plan.svg" alt="@L["Landing.PlanAlt"]" width="960" height="768" />
+    </figure>
+</section>
+
+<section class="mr-features" aria-label="@L["Landing.Features"]">
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("pen-tool")@L["Landing.Draw.Title"]</h2>
+        <p>@L["Landing.Draw.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("cube")@L["Landing.ThreeD.Title"]</h2>
+        <p>@L["Landing.ThreeD.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("sparkles")@L["Landing.Ai.Title"]</h2>
+        <p>@L["Landing.Ai.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("sofa")@L["Landing.Furnish.Title"]</h2>
+        <p>@L["Landing.Furnish.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("camera")@L["Landing.Show.Title"]</h2>
+        <p>@L["Landing.Show.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("smartphone")@L["Landing.Pwa.Title"]</h2>
+        <p>@L["Landing.Pwa.Text"]</p>
+    </div></div>
+</section>
