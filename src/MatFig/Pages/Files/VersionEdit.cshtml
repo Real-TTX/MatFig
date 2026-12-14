@@ -1,0 +1,46 @@
+@page "/Files/{id:long}/Versions/Edit/{version:long?}"
+@model MatFig.Pages.Files.VersionEditModel
+@{
+    var h = Model.Head;
+    var row = Model.Row;
+    var title = row?.Title ?? L["Versions.New"].Value;
+    ViewData["Title"] = title;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (h.ProjectName, $"/Projects/{h.ProjectId}/Files"), (h.Name, $"/Files/{h.Id}"), (L["FileTabs.Versions"].Value, $"/Files/{h.Id}/Versions"), (title, null) };
+    ViewData["Width"] = "narrow";
+    ViewData["ActiveFile"] = h.Id;
+}
+
+<partial name="_FileHead" model='(h, "versions")' />
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("history")@(row is null ? L["Versions.New"] : L["Versions.One.Title"])</h2></div>
+        <div class="mat-card__body mat-form">
+            <div class="mf-version-preview">
+                <img src="@(row is null ? $"/thumb/{h.Id}.svg?v={h.Revision}" : MatFig.Pages.Files.VersionsModel.Thumb(row))" alt="@L["Versions.PictureOf", title]" />
+            </div>
+            @if (row is null)
+            {
+                <p class="mf-muted">@L["Versions.New.Hint"]</p>
+            }
+            else
+            {
+                <p class="mf-muted">@L["Versions.Saved", Dates.Stamp(row.CreateDate, Model.Zone)]@(row.IsAuto ? " " + L["Versions.Keep.Hint"].Value : string.Empty)</p>
+            }
+            <mf-field name="Name" label="@L["Common.Name"]" required value="@Model.Name" maxlength="200" placeholder="@L["Versions.Name.Placeholder"]" autofocus="@(row is null)" />
+            <mf-field name="Description" kind="textarea" label="@L["Versions.Description"]" value="@Model.Description" maxlength="2000" rows="3" optional />
+        </div>
+    </div>
+
+    @if (row is null)
+    {
+        <mf-buttons save="@L["Versions.Create"]" save-icon="save" back="/Files/@h.Id/Versions" />
+    }
+    else
+    {
+        <mf-buttons save="@L["Common.Save"]" back="/Files/@h.Id/Versions" delete-handler="Delete" delete-label="@L["Versions.Delete"]" delete-confirm="@L["Versions.DeleteConfirm", row.Title]">
+            <button type="submit" class="mat-btn mat-btn--secondary mf-btn-collapse" formnovalidate formaction="/Files/@h.Id/Versions/Edit/@row.Id?handler=Restore" aria-label="@L["Versions.Restore"]" data-tip="@L["Versions.Restore"]" data-confirm="@L["Versions.RestoreConfirm", row.Title]" data-confirm-ok="@L["Versions.Restore"]">@Ui.Icon("restore")<span>@L["Versions.Restore"]</span></button>
+        </mf-buttons>
+    }
+</form>

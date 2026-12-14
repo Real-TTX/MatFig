@@ -12,7 +12,8 @@ public static class LenientJson
     {
         AllowTrailingCommas = true,
         CommentHandling = JsonCommentHandling.Skip,
-        MaxDepth = 32,
+        // a design nests deeply (nodes, their children, paints, stops): the check of the document limits the nesting, not the reader
+        MaxDepth = 512,
     };
 
     /// <summary>The first complete JSON object in <paramref name="text"/>, or null.</summary>

@@ -18,7 +18,7 @@
             @Ui.Icon("info")
             <div class="mat-alert__body">@L["Account.Register.Closed"]</div>
         </div>
-        <div class="mat-btn-row mat-btn-row--plain mr-center">
+        <div class="mat-btn-row mat-btn-row--plain mf-center">
             <a class="mat-btn mat-btn--primary" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Register.ToLogin"]</span></a>
         </div>
     }
@@ -26,9 +26,9 @@
     {
         <form class="mat-form" method="post" novalidate>
             <partial name="_FormSummary" model="ViewData.ModelState" />
-            <mr-field name="DisplayName" label="@L["Account.Name"]" required autocomplete="name" value="@Model.DisplayName" maxlength="120" autofocus msg-required="@L["Account.Name.Required"]" />
-            <mr-field name="Email" kind="email" label="@L["Account.Email"]" required autocomplete="email" inputmode="email" value="@Model.Email" msg-required="@L["Account.Login.Email.Required"]" />
-            <mr-field name="Password" kind="password" label="@L["Account.Password"]" required autocomplete="new-password" minlength="@PasswordService.MinLength" hint="@L["Account.Password.Hint", PasswordService.MinLength]" msg-required="@L["Account.Password.Required"]" />
+            <mf-field name="DisplayName" label="@L["Account.Name"]" required autocomplete="name" value="@Model.DisplayName" maxlength="120" autofocus msg-required="@L["Account.Name.Required"]" />
+            <mf-field name="Email" kind="email" label="@L["Account.Email"]" required autocomplete="email" inputmode="email" value="@Model.Email" msg-required="@L["Account.Login.Email.Required"]" />
+            <mf-field name="Password" kind="password" label="@L["Account.Password"]" required autocomplete="new-password" minlength="@PasswordService.MinLength" hint="@L["Account.Password.Hint", PasswordService.MinLength]" msg-required="@L["Account.Password.Required"]" />
             <input type="hidden" name="TimeZone" value="@Model.TimeZone" data-detect-zone />
             <div class="mat-btn-row mat-btn-row--plain">
                 <button type="submit" class="mat-btn mat-btn--primary mat-btn--block">@Ui.Icon("rocket")<span>@L["Account.Register.Submit"]</span></button>

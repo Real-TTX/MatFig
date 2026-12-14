@@ -4,10 +4,10 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace MatFig.Controls;
 
 /// <summary>
-/// The one code base of a table (TABLE-01 .. TABLE-04): <c>&lt;mr-table caption="Notes"&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;...&lt;/tbody&gt;&lt;/mr-table&gt;</c>.
+/// The one code base of a table (TABLE-01 .. TABLE-04): <c>&lt;mf-table caption="Notes"&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;...&lt;/tbody&gt;&lt;/mf-table&gt;</c>.
 /// It draws the wrapper that scrolls sideways and the caption that screen readers read; every <c>td</c> carries <c>data-label</c> (on a phone a row becomes a card).
 /// </summary>
-[HtmlTargetElement("mr-table")]
+[HtmlTargetElement("mf-table")]
 public sealed class TableTagHelper : TagHelper
 {
     [HtmlAttributeName("caption")] public string Caption { get; set; } = string.Empty;
@@ -24,10 +24,10 @@ public sealed class TableTagHelper : TagHelper
 }
 
 /// <summary>
-/// The one code base of a tab bar whose tabs are pages that belong together: <c>&lt;mr-tabs label="Account"&gt;&lt;mr-tab href="/Account" active&gt;Profile&lt;/mr-tab&gt;&lt;/mr-tabs&gt;</c>.
+/// The one code base of a tab bar whose tabs are pages that belong together: <c>&lt;mf-tabs label="Account"&gt;&lt;mf-tab href="/Account" active&gt;Profile&lt;/mf-tab&gt;&lt;/mf-tabs&gt;</c>.
 /// Several tab bars can stand on one page.
 /// </summary>
-[HtmlTargetElement("mr-tabs")]
+[HtmlTargetElement("mf-tabs")]
 public sealed class TabsTagHelper : TagHelper
 {
     [HtmlAttributeName("label")] public string Label { get; set; } = Localization.Text.T("Common.Sections");
@@ -40,7 +40,7 @@ public sealed class TabsTagHelper : TagHelper
     }
 }
 
-[HtmlTargetElement("mr-tab", ParentTag = "mr-tabs")]
+[HtmlTargetElement("mf-tab", ParentTag = "mf-tabs")]
 public sealed class TabTagHelper : TagHelper
 {
     [HtmlAttributeName("href")] public string Href { get; set; } = "#";

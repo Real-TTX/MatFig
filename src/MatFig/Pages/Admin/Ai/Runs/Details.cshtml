@@ -9,14 +9,15 @@
 <div class="mat-card">
     <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("info")@L["Ai.Runs.Summary"]</h2></div>
     <div class="mat-card__body">
-        <dl class="mr-dl">
+        <dl class="mf-dl">
             <dt>@L["Ai.Runs.Col.Request"]</dt><dd>@(r.Prompt ?? L["Ai.Action." + r.Action].Value)</dd>
             <dt>@L["Common.Status"]</dt><dd>@L["Ai.Status." + r.Status]@(r.Error is null ? "" : " – " + r.Error)</dd>
             <dt>@L["Ai.Runs.Col.Person"]</dt><dd>@(Model.UserName ?? "–")</dd>
             <dt>@L["Ai.Runs.Col.Profile"]</dt><dd>@r.ProfileName <span class="mat-mono">@r.Model</span></dd>
             <dt>@L["Ai.Runs.Col.Tokens"]</dt><dd class="mat-mono">@(r.TokensEstimated ? "≈" : "")@r.PromptTokens.ToString("N0", System.Globalization.CultureInfo.CurrentUICulture) + @r.CompletionTokens.ToString("N0", System.Globalization.CultureInfo.CurrentUICulture)</dd>
             <dt>@L["Ai.Runs.Col.Started"]</dt><dd class="mat-mono">@Dates.Stamp(r.StartDate, Model.Zone)</dd>
-            @if (r.ProjectId is { } project) { <dt>@L["Ai.Run.Project"]</dt><dd>#@project@(r.FloorId is { } fl ? $" · {L["Floors.Section"].Value} #{fl}" : "")</dd> }
+            @if (r.ProjectId is { } project) { <dt>@L["Ai.Run.Project"]</dt><dd>#@project</dd> }
+            @if (r.FileId is { } file) { <dt>@L["Ai.Run.File"]</dt><dd>#@file</dd> }
         </dl>
     </div>
 </div>
@@ -24,8 +25,8 @@
 @foreach (var s in r.Steps)
 {
     <div class="mat-card">
-        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon(s.Kind == AiStepKind.Message ? "arrow-right" : s.Kind == AiStepKind.Result ? "message-square" : "alert")@L["Ai.Step." + s.Kind] <small class="mat-mono mr-muted">@Dates.Stamp(s.OccurredDate, Model.Zone)</small></h2></div>
-        <div class="mat-card__body"><pre class="mr-pre">@s.Text</pre></div>
+        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon(s.Kind switch { AiStepKind.Message => "arrow-right", AiStepKind.Result => "message-square", AiStepKind.Action => "check-circle", _ => "alert" })@L["Ai.Step." + s.Kind] <small class="mat-mono mf-muted">@Dates.Stamp(s.OccurredDate, Model.Zone)</small></h2></div>
+        <div class="mat-card__body"><pre class="mf-pre">@s.Text</pre></div>
     </div>
 }
 

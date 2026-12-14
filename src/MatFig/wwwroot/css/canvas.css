@@ -1,0 +1,181 @@
+/* The editor's canvas (js/fig/canvas.js): the page background, the overlay in screen pixels (frame titles, hover, selection box and
+   handles, size labels, smart guides, distance and spacing labels, Alt measuring lines, marquee, drop targets, the pen and the point
+   editor, the pixel grid), the text editor in place, the title rename field and the cursors. The overlay never takes pointers: the
+   canvas hit-tests itself. Colours of the overlay do not follow the theme but the page: canvas.js sets data-page-tone="dark" on a dark
+   page background. Accent = the selection colour. */
+
+.mf-canvas {
+  --mf-sel: var(--mat-app-accent, #8f3fbf);
+  --mf-sel-soft: color-mix(in srgb, var(--mf-sel) 9%, transparent);
+  --mf-on-sel: #ffffff;
+  --mf-guide: #f2385a;
+  --mf-spacing: #e0389c;
+  --mf-measure: #f2385a;
+  --mf-handle: #ffffff;
+  --mf-title: rgba(0, 0, 0, .5);
+  --mf-title-component: var(--mf-sel);
+  --mf-pixelgrid: rgba(0, 0, 0, .09);
+  --mf-ov-shadow: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25));
+  overflow: hidden;
+  background: var(--mf-page-bg, #f5f5f5);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  contain: layout paint;
+}
+
+.mf-canvas[data-page-tone="dark"] {
+  --mf-sel: #c48ae8;
+  --mf-on-sel: #1d1124;
+  --mf-handle: #1f1f1f;
+  --mf-title: rgba(255, 255, 255, .55);
+  --mf-pixelgrid: rgba(255, 255, 255, .08);
+}
+
+.mf-canvas:focus, .mf-canvas:focus-visible { outline: none; box-shadow: none; }
+.mf-canvas__svg { display: block; width: 100%; height: 100%; }
+.mf-canvas__file { display: none; }
+
+/* the overlay never takes pointers; text is crisp and the labels have their own font */
+.mf-ov { pointer-events: none; }
+.mf-ov * { vector-effect: non-scaling-stroke; }
+.mf-ov text {
+  font: 600 11px system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* rendered nodes the canvas hides for a moment */
+.mf-drag-hidden { visibility: hidden; }
+.mf-text-editing text { visibility: hidden; }
+.mf-ghost { opacity: .78; pointer-events: none; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .18)); }
+
+/* frame titles above the screens */
+.mf-ov-title text { fill: var(--mf-title); font-weight: 500; }
+.mf-ov-title.is-component text, .mf-ov-title__icon { fill: var(--mf-title-component); }
+.mf-ov-title.is-hover text, .mf-ov-title.is-selected text { fill: var(--mf-sel); }
+.mf-ov-title.is-selected text { font-weight: 600; }
+
+/* hover, selection, handles */
+.mf-ov-hover { fill: none; stroke: var(--mf-sel); stroke-width: 1.5px; }
+.mf-ov-outline { fill: none; stroke: var(--mf-sel); stroke-width: 1px; }
+.mf-ov-outline.is-thin { stroke-width: 1px; opacity: .55; }
+.mf-ov-box { fill: none; stroke: var(--mf-sel); stroke-width: 1px; }
+.mf-ov-handle { fill: var(--mf-handle); stroke: var(--mf-sel); stroke-width: 1px; filter: var(--mf-ov-shadow); }
+
+/* labels on a pill */
+.mf-ov-label rect { fill: var(--mf-sel); }
+.mf-ov-label text { fill: var(--mf-on-sel); }
+.mf-ov-label--measure rect { fill: var(--mf-measure); }
+.mf-ov-label--measure text { fill: #ffffff; }
+.mf-ov-label--spacing rect { fill: var(--mf-spacing); }
+.mf-ov-label--spacing text { fill: #ffffff; }
+
+/* smart guides, spacing, distances, measuring */
+.mf-ov-guide { stroke: var(--mf-guide); stroke-width: 1px; shape-rendering: crispEdges; }
+.mf-ov-cross { fill: none; stroke: var(--mf-guide); stroke-width: 1.2px; stroke-linecap: round; }
+.mf-ov-distance line { stroke: var(--mf-measure); stroke-width: 1px; shape-rendering: crispEdges; }
+.mf-ov-spacing line { stroke: var(--mf-spacing); stroke-width: 1px; shape-rendering: crispEdges; }
+.mf-ov-measure line { stroke: var(--mf-measure); stroke-width: 1px; shape-rendering: crispEdges; }
+.mf-ov-measure-guide { stroke: var(--mf-measure); stroke-width: 1px; stroke-dasharray: 3 3; opacity: .8; }
+.mf-ov-measure-target { fill: none; stroke: var(--mf-measure); stroke-width: 1px; }
+
+/* drags: marquee, drop target, the slot in an auto layout, a text box being drawn */
+.mf-ov-marquee { fill: var(--mf-sel-soft); stroke: var(--mf-sel); stroke-width: 1px; }
+.mf-ov-drop { fill: none; stroke: var(--mf-sel); stroke-width: 2px; }
+.mf-ov-slot { fill: var(--mf-sel-soft); stroke: var(--mf-sel); stroke-width: 1.5px; stroke-dasharray: 4 3; }
+.mf-ov-textbox { fill: none; stroke: var(--mf-sel); stroke-width: 1px; stroke-dasharray: 4 3; }
+
+/* the pen and the point editor */
+.mf-ov-pen-path, .mf-ov-path-outline { fill: none; stroke: var(--mf-sel); stroke-width: 1.5px; stroke-linejoin: round; }
+.mf-ov-path-outline { stroke-width: 1px; }
+.mf-ov-pen-rubber { fill: none; stroke: var(--mf-sel); stroke-width: 1px; stroke-dasharray: 4 3; }
+.mf-ov-anchor { fill: var(--mf-handle); stroke: var(--mf-sel); stroke-width: 1.2px; filter: var(--mf-ov-shadow); }
+.mf-ov-anchor.is-selected, .mf-ov-anchor.is-close { fill: var(--mf-sel); stroke: var(--mf-handle); }
+.mf-ov-path-handle-line { stroke: var(--mf-sel); stroke-width: 1px; opacity: .75; }
+.mf-ov-path-handle { fill: var(--mf-handle); stroke: var(--mf-sel); stroke-width: 1.2px; }
+.mf-ov-path-insert { fill: var(--mf-sel); stroke: var(--mf-handle); stroke-width: 1.5px; }
+
+/* the pixel grid from 800 % */
+.mf-ov-pixelgrid { fill: none; stroke: var(--mf-pixelgrid); stroke-width: 1px; shape-rendering: crispEdges; }
+
+/* editing a text in place: the element takes the node's font and transform (canvas-text.js) */
+.mf-text-editor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: content-box;
+  min-width: 2px;
+  transform-origin: 0 0;
+  background: transparent;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-kerning: normal;
+  cursor: text;
+  caret-color: var(--mf-sel);
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+.mf-text-editor:focus, .mf-text-editor:focus-visible { outline: none; box-shadow: none; border-radius: 0; }
+.mf-text-editor.is-auto-width { white-space: pre; overflow-wrap: normal; }
+.mf-text-editor::selection { background: color-mix(in srgb, var(--mf-sel) 30%, transparent); }
+
+/* renaming a frame on its title */
+.mf-title-input {
+  position: absolute;
+  z-index: 3;
+  height: 20px;
+  min-width: 140px;
+  padding: 0 5px;
+  border: 1px solid var(--mf-sel);
+  border-radius: 4px;
+  background: var(--mat-surface, #ffffff);
+  color: var(--mat-text, #1d1d1f);
+  font: 500 11px system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .14);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.mf-title-input:focus, .mf-title-input:focus-visible { outline: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .14); border-radius: 4px; }
+
+/* cursors: the tools, the handles (canvas.js sets data-cursor), rotation by the corner's direction */
+.mf-canvas[data-cursor="crosshair"] { cursor: crosshair; }
+.mf-canvas[data-cursor="text"] { cursor: text; }
+.mf-canvas[data-cursor="copy"] { cursor: copy; }
+.mf-canvas[data-cursor="ew-resize"] { cursor: ew-resize; }
+.mf-canvas[data-cursor="ns-resize"] { cursor: ns-resize; }
+.mf-canvas[data-cursor="nwse-resize"] { cursor: nwse-resize; }
+.mf-canvas[data-cursor="nesw-resize"] { cursor: nesw-resize; }
+.mf-canvas[data-cursor="pen"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 3l5 13 3-5 5-3z' fill='white' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M3 3l5 13 3-5 5-3z' fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'/%3E%3Ccircle cx='9.2' cy='9.2' r='1.4' fill='white'/%3E%3C/svg%3E") 3 3, crosshair; }
+.mf-canvas[data-cursor="pen-close"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 3l5 13 3-5 5-3z' fill='white' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M3 3l5 13 3-5 5-3z' fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='18' r='3.2' fill='white' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") 3 3, crosshair; }
+.mf-canvas[data-cursor="pen-add"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 3l5 13 3-5 5-3z' fill='white' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M3 3l5 13 3-5 5-3z' fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M18 14v8M14 18h8' stroke='white' stroke-width='3.6'/%3E%3Cpath d='M18 14.5v7M14.5 18h7' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 3 3, crosshair; }
+.mf-canvas[data-cursor="comment"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2 24V12a10 10 0 1 1 10 10H2z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 2 24, crosshair; }
+.mf-canvas[data-cursor^="rotate-"] { cursor: alias; }
+.mf-canvas[data-cursor="rotate-0"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(0 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-1"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(45 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-2"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(90 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-3"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(135 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-4"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(180 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-5"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(225 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-6"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(270 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+.mf-canvas[data-cursor="rotate-7"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(315 12 12)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='white' stroke-width='4'/%3E%3Cpath d='M8 17A9 9 0 0 1 17 8M5 14.5L8 18l3-3.5M14.5 5L18 8l-3.5 3' stroke='black' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 12 12, alias; }
+
+/* touch devices: no hover outlines left behind */
+@media (hover: none) {
+  .mf-ov-hover { display: none; }
+}
+
+@media (forced-colors: active) {
+  .mf-ov-outline, .mf-ov-box, .mf-ov-hover, .mf-ov-handle, .mf-ov-guide { stroke: Highlight; }
+  .mf-ov-label rect { fill: Highlight; }
+  .mf-ov-label text { fill: HighlightText; }
+}

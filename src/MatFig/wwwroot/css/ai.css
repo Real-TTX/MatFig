@@ -1,0 +1,83 @@
+/* The AI dialog of the editor (Pages/Shared/_AiDialog.cshtml, wired by js/fig/ai.js). Only the toolkit's tokens; no inline styles (CSP). */
+
+.mf-ai .mat-dialog__title { display: flex; align-items: center; gap: var(--mat-space-2); }
+.mf-ai .mat-dialog__title .mat-icon { color: var(--mat-accent-text); }
+.mf-ai .mat-dialog__head { gap: var(--mat-space-2); }
+.mf-ai__history-btn[aria-pressed="true"] { background: var(--mat-accent-soft); color: var(--mat-accent-text); }
+/* the body scrolls; positioned: the hidden checkbox of a switch (absolute) stays inside it instead of stretching the dialog, which would then scroll as a whole */
+.mf-ai .mat-dialog__body { position: relative; display: flex; flex-direction: column; }
+
+.mf-ai__view { display: flex; flex-direction: column; gap: var(--mat-space-4); min-width: 0; }
+.mf-ai__view[hidden] { display: none; }
+
+/* the three actions: one segmented control over the whole width */
+.mf-ai__tabs { width: 100%; }
+.mf-ai__tabs .mat-seg__btn { flex: 1 1 0; justify-content: center; gap: 6px; min-width: 0; }
+.mf-ai__tabs .mat-seg__btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.mf-ai__panel { display: flex; flex-direction: column; gap: var(--mat-space-3); min-width: 0; }
+.mf-ai__panel[hidden] { display: none; }
+.mf-ai__lead { margin: 0; color: var(--mat-text-muted); }
+.mf-ai__scope { padding: var(--mat-space-2) var(--mat-space-3); border-left: 3px solid var(--mat-accent); border-radius: var(--mat-radius-xs); background: var(--mat-accent-soft); color: var(--mat-text); }
+.mf-ai__ideas { display: flex; flex-wrap: wrap; gap: var(--mat-space-2); }
+.mf-ai__ideas .mat-chip { cursor: pointer; }
+.mf-ai__ideas .mat-chip:hover { border-color: var(--mat-accent); color: var(--mat-accent-text); }
+
+/* the picture: the drop zone shows the chosen picture, the pictures of the file below it */
+.mf-ai__drop { min-height: 168px; justify-content: center; padding: var(--mat-space-6) var(--mat-space-4); }
+.mf-ai__drop.is-disabled { opacity: .6; pointer-events: none; }
+.mf-ai__drop-empty { display: flex; flex-direction: column; align-items: center; gap: var(--mat-space-1); pointer-events: none; }
+.mf-ai__drop-empty[hidden], .mf-ai__drop-chosen[hidden] { display: none; }
+.mf-ai__drop-empty .mat-icon { font-size: 2rem; color: var(--mat-accent-text); }
+.mf-ai__drop-empty strong { color: var(--mat-text); }
+.mf-ai__drop-empty small { color: var(--mat-text-muted); }
+.mf-ai__drop-chosen { display: flex; flex-direction: column; align-items: center; gap: var(--mat-space-2); max-width: 100%; pointer-events: none; }
+.mf-ai__preview { display: block; max-width: 100%; max-height: 260px; border-radius: var(--mat-radius); box-shadow: var(--mat-shadow-1); object-fit: contain; background: var(--mat-surface); }
+.mf-ai__drop-name { color: var(--mat-text-muted); font-size: var(--mat-fs-sm); overflow-wrap: anywhere; text-align: center; }
+
+.mf-ai__images-box { display: flex; flex-direction: column; gap: var(--mat-space-2); }
+.mf-ai__images-box[hidden] { display: none; }
+.mf-ai__images-box .mat-label { margin: 0; }
+.mf-ai__images { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--mat-space-2); }
+.mf-ai__image {
+  position: relative; display: block; aspect-ratio: 1; padding: 0; overflow: hidden;
+  border: 1px solid var(--mat-border); border-radius: var(--mat-radius); background: var(--mat-surface-2);
+  cursor: pointer; transition: border-color var(--mat-dur-fast) var(--mat-ease), box-shadow var(--mat-dur-fast) var(--mat-ease);
+}
+.mf-ai__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mf-ai__image:hover { border-color: var(--mat-accent); }
+.mf-ai__image[aria-selected="true"] { border-color: var(--mat-accent); box-shadow: 0 0 0 2px var(--mat-accent); }
+.mf-ai__image:disabled { cursor: default; opacity: .6; }
+
+/* the run: a calm band with the phase, a line of patience and the time */
+.mf-ai__run { display: flex; align-items: center; gap: var(--mat-space-3); padding: var(--mat-space-3) var(--mat-space-4); border-radius: var(--mat-radius-lg); background: var(--mat-accent-soft); }
+.mf-ai__run[hidden] { display: none; }
+.mf-ai__run-text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.mf-ai__run-text small { color: var(--mat-text-muted); }
+.mf-ai__run-time { flex: none; color: var(--mat-text-muted); font-size: var(--mat-fs-sm); font-variant-numeric: tabular-nums; }
+.mf-ai__result[hidden] { display: none; }
+.mf-ai__result-icon { display: flex; flex: none; }
+.mf-ai__result-icon .mat-icon { margin-top: 2px; font-size: 1.15rem; }
+.mf-ai__result p { margin: 0; }
+.mf-ai__result .mf-ai__meta { margin-top: var(--mat-space-1); color: var(--mat-text-muted); font-size: var(--mat-fs-sm); }
+.mf-ai__meta[hidden] { display: none; }
+.mf-ai.is-busy .mf-ai__panel { opacity: .7; }
+
+/* "Show the full instruction" */
+.mf-ai__instruction summary { display: inline-flex; align-items: center; gap: var(--mat-space-2); color: var(--mat-accent-text); cursor: pointer; font-size: var(--mat-fs-sm); font-weight: 600; }
+.mf-ai__instruction summary .mat-icon { font-size: 1rem; }
+.mf-ai__instruction[open] summary { margin-bottom: var(--mat-space-2); }
+.mf-ai__instruction .mat-hint { margin: 0 0 var(--mat-space-2); }
+.mf-ai__pre { max-height: 360px; margin: 0; overflow: auto; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* the history */
+.mf-ai__journal .mat-item__title { white-space: normal; }
+.mf-ai__journal-empty { padding: var(--mat-space-6) var(--mat-space-4); color: var(--mat-text-muted); text-align: center; }
+
+/* phones: the actions as icons over their words, the buttons in one row */
+@media (max-width: 520px) {
+  .mf-ai__tabs .mat-seg__btn { flex-direction: column; gap: 2px; font-size: var(--mat-fs-sm); }
+  .mf-ai__history-btn span { display: none; }
+  .mf-ai .mat-dialog__foot .mat-btn-row { flex-wrap: nowrap; }
+  .mf-ai__drop { min-height: 136px; }
+}

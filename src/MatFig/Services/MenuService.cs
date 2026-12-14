@@ -1,14 +1,16 @@
 using MatFig.Data;
-using MatFig.Services.Projects;
+using MatFig.Services.Designs;
 
 namespace MatFig.Services;
 
-/// <summary>What the menu shows: how many projects the person has, and the ones they changed last.</summary>
+/// <summary>What the menu shows: how many projects and files the person has, and the files they opened last.</summary>
 public sealed class MenuModel
 {
     public IReadOnlyList<(long Id, string Name)> Recent { get; init; } = [];
 
-    public int Count { get; init; }
+    public int Projects { get; init; }
+
+    public int Files { get; init; }
 }
 
 /// <summary>One menu of the switcher at the foot of the menu.</summary>
@@ -18,12 +20,12 @@ public sealed class MenuService(AppDbContext db, CurrentUser me)
 {
     private MenuModel? _model;
 
-    /// <summary>The menus of the switcher: the projects, the settings of the person and, for an administrator, the administration.</summary>
+    /// <summary>The menus of the switcher: the designs, the settings of the person and, for an administrator, the administration.</summary>
     public static IReadOnlyList<MenuArea> Areas(bool admin)
     {
         var list = new List<MenuArea>
         {
-            new("projects", Localization.Text.T("Shell.Area.Projects"), "home"),
+            new("projects", Localization.Text.T("Shell.Area.Projects"), "layout"),
             new("settings", Localization.Text.T("Settings.Title"), "settings"),
         };
         if (admin)
@@ -57,8 +59,9 @@ public sealed class MenuService(AppDbContext db, CurrentUser me)
         var userId = me.RequiredId;
         _model = new MenuModel
         {
-            Recent = await ProjectService.RecentAsync(db, userId, 6),
-            Count = await ProjectService.CountAsync(db, userId),
+            Recent = await FileService.RecentAsync(db, userId, 6),
+            Projects = await ProjectService.CountAsync(db, userId),
+            Files = await FileService.CountAsync(db, userId),
         };
         return _model;
     }

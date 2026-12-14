@@ -3,12 +3,13 @@ using MatFig.Localization;
 using MatFig.Services;
 using MatFig.Services.Accounts;
 using MatFig.Services.Auth;
+using MatPlatform;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MatFig.Pages.Account;
 
 /// <summary>The data of the person (GDPR): download everything as JSON (Art. 15/20), and delete the account for good (Art. 17) after the password.</summary>
-public sealed class DataModel(AppDbContext db, AccountDataService data, PasswordService passwords, SessionService sessions) : AppPageModel
+public sealed class DataModel(AppDbContext db, AccountDataService data, PasswordService passwords, SessionService sessions, MatPlatformSettings platform) : AppPageModel
 {
     [BindProperty] public string Password { get; set; } = string.Empty;
 
@@ -47,6 +48,9 @@ public sealed class DataModel(AppDbContext db, AccountDataService data, Password
         await sessions.SignOutAsync(HttpContext);
         await data.EraseAsync(id);
         TempData["Flash"] = Text.T("Data.Delete.Done");
-        return LocalRedirect("/Account/Login");
+        // the next page clears what this device kept of the account (pwa.js: the pages and documents of the service worker, the offline copies of the editor)
+        TempData["ClearDevice"] = "1";
+        // with MatIdentity the sign-in page would sign in again at once (as after signing out)
+        return LocalRedirect(platform.IdentityEnabled ? "/Account/Login?signedOut=1" : "/Account/Login");
     }
 }

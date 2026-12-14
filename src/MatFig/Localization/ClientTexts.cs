@@ -35,6 +35,6 @@ public static class ClientTexts
             .ToDictionary(e => e.Key, e => TextCatalog.Find(e.Key, language) ?? e.Key, StringComparer.Ordinal);
 
         // "<" is written as < by the serializer, so the block cannot close itself.
-        return new HtmlString($"<script type=\"application/json\" id=\"mr-texts\">{JsonSerializer.Serialize(texts)}</script>");
+        return new HtmlString($"<script type=\"application/json\" id=\"mf-texts\">{JsonSerializer.Serialize(texts)}</script>");
     }
 }

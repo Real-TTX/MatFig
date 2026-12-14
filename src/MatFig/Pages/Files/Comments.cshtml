@@ -1,0 +1,98 @@
+@page "/Files/{id:long}/Comments"
+@model MatFig.Pages.Files.CommentsModel
+@{
+    var h = Model.Head;
+    ViewData["Title"] = h.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (h.ProjectName, $"/Projects/{h.ProjectId}/Files"), (h.Name, $"/Files/{h.Id}"), (L["FileTabs.Comments"].Value, null) };
+    ViewData["ActiveFile"] = h.Id;
+}
+
+<partial name="_FileHead" model='(h, "comments")' />
+
+<div class="mat-list">
+    <partial name="_Toolbar" model="Model.Toolbar" />
+
+    @if (Model.Threads.Count == 0)
+    {
+        @if (Model.Toolbar.Total == 0)
+        {
+            <div class="mat-empty mat-empty--first">
+                <span class="mat-empty__icon">@Ui.Icon("message-circle")</span>
+                <div class="mat-empty__title">@L["Comments.Empty.Title"]</div>
+                <p>@L["Comments.Empty.Text"]</p>
+                <a class="mat-btn mat-btn--primary" href="/Design/@h.Id">@Ui.Icon("message-circle-plus")<span>@L["Comments.InEditor"]</span></a>
+            </div>
+        }
+        else if (Model.AllResolved)
+        {
+            @* nothing open, no search: every thread is resolved *@
+            <div class="mat-empty">
+                <span class="mat-empty__icon">@Ui.Icon("check-circle")</span>
+                <div class="mat-empty__title">@L["Comments.NoMatch"]</div>
+                <p>@L["Comments.AllResolved"]</p>
+                <a class="mat-btn mat-btn--secondary" href="/Files/@h.Id/Comments?state=all">@Ui.Icon("refresh")<span>@L["Comments.ShowAll"]</span></a>
+            </div>
+        }
+        else
+        {
+            <partial name="_Empty" model="@(new EmptyStateModel("message-circle", L["Comments.NoneMatch"].Value, L["Lists.ChangeTools"].Value, false, ResetUrl: Model.Toolbar.UrlReset()))" />
+        }
+    }
+    else
+    {
+        <ol class="mf-threads">
+            @foreach (var c in Model.Threads)
+            {
+                var resolved = c.ResolvedDate is not null;
+                <li class="mat-card mf-thread @(resolved ? "is-resolved" : "")" id="comment-@c.Id">
+                    <div class="mf-thread__head">
+                        <a class="mf-thread__place" href="/Design/@h.Id#comment=@c.Id" data-tip="@L["Comments.ShowInEditor"]">@Ui.Icon("pin")<span>@Model.Place(c)</span></a>
+                        @if (resolved)
+                        {
+                            <span class="mat-pill mat-pill--ok">@L["Comments.Resolved"]</span>
+                        }
+                        <span class="mf-thread__actions">
+                            <form method="post" asp-page-handler="Resolve" asp-all-route-data="@Model.RouteKeep(c.Id, !resolved)">
+                                <button type="submit" class="mat-btn mat-btn--ghost mat-btn--sm">@Ui.Icon(resolved ? "undo" : "check-circle")<span>@(resolved ? L["Comments.Reopen"] : L["Comments.Resolve"])</span></button>
+                            </form>
+                            <form method="post" asp-page-handler="Delete" asp-all-route-data="@Model.RouteKeep(c.Id)">
+                                <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm mat-btn--danger" aria-label="@L["Comments.Delete"]" data-tip="@L["Comments.Delete"]" data-confirm="@(c.Replies.Count == 0 ? L["Comments.DeleteConfirmAlone"] : c.Replies.Count == 1 ? L["Comments.DeleteConfirmOne"] : L["Comments.DeleteConfirm", c.Replies.Count])" data-confirm-ok="@L["Common.Delete"]">@Ui.Icon("trash")</button>
+                            </form>
+                        </span>
+                    </div>
+                    <partial name="_Comment" model="(c, Model.Zone)" />
+                    @if (c.Replies.Count > 0)
+                    {
+                        <ol class="mf-thread__replies">
+                            @foreach (var r in c.Replies)
+                            {
+                                <li class="mf-reply" id="comment-@r.Id">
+                                    <partial name="_Comment" model="(r, Model.Zone)" />
+                                    <form method="post" asp-page-handler="Delete" asp-all-route-data="@Model.RouteKeep(r.Id, reply: c.Id)">
+                                        <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm mat-btn--danger" aria-label="@L["Comments.DeleteReplyOf", r.Author]" data-tip="@L["Comments.DeleteReply"]" data-confirm="@L["Comments.DeleteReplyConfirm"]" data-confirm-ok="@L["Common.Delete"]">@Ui.Icon("trash")</button>
+                                    </form>
+                                </li>
+                            }
+                        </ol>
+                    }
+                    <form class="mf-thread__reply" method="post" asp-page-handler="Reply" asp-all-route-data="@Model.RouteKeep(c.Id)" novalidate data-validate>
+                        @{ var error = ViewData.ModelState[$"Reply-{c.Id}"]?.Errors.FirstOrDefault()?.ErrorMessage; }
+                        <div class="mat-field mf-thread__field @(error is null ? "" : "is-invalid")">
+                            <label class="mat-sr-only" for="reply-@c.Id">@L["Comments.ReplyTo", c.Author]</label>
+                            <textarea class="mat-textarea" id="reply-@c.Id" name="Reply" rows="1" maxlength="5000" placeholder="@L["Comments.ReplyPlaceholder"]" required data-msg-required="@L["Comments.Text.Required"]" aria-describedby="reply-@c.Id-error" aria-invalid="@(error is null ? "false" : "true")">@(Model.ReplyTo == c.Id ? Model.Reply : string.Empty)</textarea>
+                            <span class="mat-error" id="reply-@c.Id-error" aria-live="polite">@error</span>
+                        </div>
+                        <button type="submit" class="mat-btn mat-btn--secondary">@Ui.Icon("reply")<span>@L["Comments.ReplyButton"]</span></button>
+                    </form>
+                </li>
+            }
+        </ol>
+    }
+
+    <partial name="_Pager" model="Model.Pager" />
+
+    <div class="mat-actions">
+        <a class="mat-btn mat-btn--primary" href="/Design/@h.Id">@Ui.Icon("message-circle-plus")<span>@L["Comments.InEditor"]</span></a>
+        <a class="mat-btn mat-btn--secondary" href="/Files/@h.Id/Share">@Ui.Icon("share")<span>@L["Comments.Guests"]</span></a>
+    </div>
+</div>

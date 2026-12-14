@@ -7,7 +7,8 @@ namespace MatFig.Platform;
 /// <summary>
 /// MatFig as an app of the platform contract (MatDesign docs/PLATFORM.md, contract 2) on the shared package MatPlatform (the folder <c>MatPlatform/</c>, a copy):
 /// how a consumer such as Mattiverse shows MatFig (<see cref="Describe"/>: tiles, the few settings, buttons), what it consumes (the sign-in, the mail and the AI relay
-/// that their variables set), what it adds to a shell (the launcher MatFig, two widgets for administrators), its values and what its buttons do.
+/// that their variables set), what it adds to a shell (the launcher MatFig with New file, Recent files and All projects; the widgets Files and Active users for administrators),
+/// its values and what its buttons do.
 /// The settings are the two of the admin page System (registration, public address), kept in the same place (<see cref="InstanceService"/>).
 /// The values come from the services (no DbContext here: this is the web layer).
 /// </summary>
@@ -17,7 +18,7 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
     /// <summary>The id of MatFig in the platform (and the default client id at MatIdentity), as in MatDesign <c>AppRegistry.cs</c>.</summary>
     public const string AppId = "matfig";
 
-    /// <summary>The accent of MatFig (walnut, see <c>wwwroot/css/app.css</c>).</summary>
+    /// <summary>The accent of MatFig (orchid, see <c>wwwroot/css/app.css</c>).</summary>
     public const string Accent = Ui.Accent;
 
     /// <summary>The picture of MatFig (the mark of its logo), for the app and its launcher.</summary>
@@ -34,23 +35,23 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
     {
         var T = o.T;
 
-        o.App(AppId, "MatFig", T("Raumplaner in 2D und 3D – Grundrisse zeichnen, einrichten, aus Skizzen mit KI", "Room planner in 2D and 3D – draw floor plans, furnish them, from sketches with AI"), AppInfo.Version, Mark, Accent, "/Projects");
+        o.App(AppId, "MatFig", T("Interface-Design im Browser – Frames, Komponenten, Prototypen; Übergabe mit Inspect, Code und Kommentaren", "Interface design in the browser – frames, components, prototypes; hand-off with inspect, code and comments"), AppInfo.Version, Mark, Accent, "/Files");
 
-        // What MatFig uses from other apps: the sign-in, the mail and the AI gateway, all optional and set by their variables (a plan needs none of them;
+        // What MatFig uses from other apps: the sign-in, the mail and the AI gateway, all optional and set by their variables (a design needs none of them;
         // the AI works with an own profile as well, the relay is only the fallback).
         o.Consumes(MatCapabilities.IdentityOidc, optional: true);
         o.Consumes(MatCapabilities.MailSmtp, optional: true);
         o.Consumes(MatCapabilities.AiOpenAi, optional: true);
 
-        // What MatFig adds to the home screen of a shell (Mattiverse): the projects, and two widgets for administrators.
-        o.Launcher("projects", "MatFig", Mark, "/Projects");
-        o.QuickAction("projects", T("Neues Projekt", "New project"), "plus", url: "/Projects/New");
-        o.QuickAction("projects", T("Aus Skizze (KI)", "From a sketch (AI)"), "sparkles", url: "/Projects/New?template=sketch");
-        o.QuickAction("projects", T("Alle Projekte", "All projects"), "list", url: "/Projects");
-        o.Widget(new MatWidget("projects", T("Projekte", "Projects"), MatWidgetKinds.Tiles, "medium")
+        // What MatFig adds to the home screen of a shell (Mattiverse): the files, and two widgets for administrators.
+        o.Launcher("files", "MatFig", Mark, "/Files");
+        o.QuickAction("files", T("Neue Datei", "New file"), "plus", url: "/Files/New");
+        o.QuickAction("files", T("Zuletzt geöffnet", "Recent files"), "clock", url: "/Files");
+        o.QuickAction("files", T("Alle Projekte", "All projects"), "folder", url: "/Projects");
+        o.Widget(new MatWidget("files", T("Dateien", "Files"), MatWidgetKinds.Tiles, "medium")
         {
-            Items = ["projects", "floors", "renders", "projectsLast7Days"],
-            Icon = "home",
+            Items = ["files", "filesLast7Days", "projects", "sharedFiles"],
+            Icon = "palette",
             Url = "/Admin/System",
             Audience = MatAudience.Admin,
         });
@@ -63,16 +64,17 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
         });
 
         o.Page("overview", T("Übersicht", "Overview"), "dashboard",
-            MatSection.Tiles("users", "projects", "floors", "renders", "projectsLast7Days", "aiRuns", "registration", "lastActivity"),
+            MatSection.Tiles("users", "projects", "files", "filesLast7Days", "sharedFiles", "images", "aiRuns", "registration", "lastActivity"),
             MatSection.Actions("openApp", "openUsers", "openConnections", "openSystem", "cleanUp"));
         o.Page("settings", T("Einstellungen", "Settings"), "settings",
             MatSection.Form(T("Allgemein", "General"), "registrationOpen", "publicUrl"));
 
         o.Tile("users", T("Aktive Benutzer", "Active users"), icon: "users");
-        o.Tile("projects", T("Projekte", "Projects"), icon: "home");
-        o.Tile("floors", T("Geschosse", "Floors"), icon: "layers");
-        o.Tile("renders", T("Bilder aus 3D", "3D pictures"), icon: "image");
-        o.Tile("projectsLast7Days", T("Geändert in 7 Tagen", "Changed in 7 days"), icon: "activity");
+        o.Tile("projects", T("Projekte", "Projects"), icon: "folder");
+        o.Tile("files", T("Dateien", "Files"), icon: "file");
+        o.Tile("filesLast7Days", T("Bearbeitet in 7 Tagen", "Edited in 7 days"), icon: "activity");
+        o.Tile("sharedFiles", T("Geteilte Dateien", "Shared files"), icon: "share");
+        o.Tile("images", T("Bilder", "Images"), icon: "image");
         o.Tile("aiRuns", T("KI-Läufe im Monat", "AI runs this month"), icon: "sparkles");
         o.Tile("registration", T("Registrierung", "Sign-up"), "status", icon: "user");
         o.Tile("lastActivity", T("Letzte Änderung", "Last change"), "time", icon: "activity");
@@ -84,7 +86,7 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
         var address = new MatField("publicUrl", T("Öffentliche Adresse", "Public address"), "url")
         {
             Max = 300,
-            Placeholder = "https://room.example.com",
+            Placeholder = "https://fig.example.com",
             Hint = T("Für geteilte Links und die Adressen in E-Mails; leer: die Adresse des Aufrufs.", "For shared links and the addresses in mails; empty: the address of the request."),
         };
         o.Field(publicUrl is null ? address : address with
@@ -93,7 +95,7 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
             Hint = T("Festgelegt durch MAT_PUBLIC_URL (Mattiverse); hier lässt sie sich nicht ändern.", "Set by MAT_PUBLIC_URL (Mattiverse); it cannot be changed here."),
         });
 
-        o.LinkAction("openApp", T("Öffnen", "Open"), "external", "/Projects");
+        o.LinkAction("openApp", T("Öffnen", "Open"), "external", "/Files");
         o.LinkAction("openUsers", T("Benutzer", "Users"), "users", "/Admin/Users");
         o.LinkAction("openConnections", T("Verbindungen", "Connections"), "plug", "/Admin/Connections");
         o.LinkAction("openSystem", T("System", "System"), "settings", "/Admin/System");
@@ -101,8 +103,8 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
             "cleanUp",
             T("Aufräumen", "Clean up"),
             "broom",
-            T("Beendete Sitzungen und vor mehr als 30 Tagen gelöschte Projekte jetzt endgültig entfernen?",
-              "Remove ended sessions and the projects deleted more than 30 days ago for good now?"));
+            T("Beendete Sitzungen, vor mehr als 30 Tagen gelöschte Projekte und Dateien, ungenutzte Bilder und alte automatische Versionen jetzt endgültig entfernen?",
+              "Remove ended sessions, projects and files deleted more than 30 days ago, unused images and old automatic versions for good now?"));
 
         o.Role("admin", T("Administrator", "Administrator"));
         o.Role("user", T("Benutzer", "User"));
@@ -132,9 +134,10 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
         {
             ["users"] = new(s.Users),
             ["projects"] = new(s.Projects),
-            ["floors"] = new(s.Floors),
-            ["renders"] = new(s.Renders),
-            ["projectsLast7Days"] = new(s.ProjectsChangedLast7Days),
+            ["files"] = new(s.Files),
+            ["filesLast7Days"] = new(s.FilesEditedLast7Days),
+            ["sharedFiles"] = new(s.SharedFiles),
+            ["images"] = new(s.Images),
             ["aiRuns"] = new(s.AiRunsThisMonth),
             ["registration"] = open
                 ? new MatStateValue("info", Text: call.T("Offen", "Open"))
@@ -206,9 +209,9 @@ public sealed class MatFigPlatform(InstanceService instance, MatPlatformSettings
         }
 
         var result = await instance.CleanUpAsync(ct);
-        log.LogInformation("Clean-up through the platform API by {Caller}: {Sessions} sessions, {Projects} projects", call.Caller, result.Sessions, result.Projects);
+        log.LogInformation("Clean-up through the platform API by {Caller}: {Sessions} sessions, {Projects} projects, {Files} files, {Images} images", call.Caller, result.Sessions, result.Projects, result.Files, result.Images);
         return new MatActionResult(true, call.T(
-            $"Aufgeräumt: {result.Sessions} Sitzungen, {result.Projects} Projekte.",
-            $"Cleaned up: {result.Sessions} sessions, {result.Projects} projects."));
+            $"Aufgeräumt: {result.Sessions} Sitzungen, {result.Projects} Projekte, {result.Files} Dateien, {result.Images} Bilder, {result.Versions} Versionen.",
+            $"Cleaned up: {result.Sessions} sessions, {result.Projects} projects, {result.Files} files, {result.Images} images, {result.Versions} versions."));
     }
 }

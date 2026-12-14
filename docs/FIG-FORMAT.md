@@ -84,7 +84,7 @@ Font families: any name of `[A-Za-z0-9 \-]{1,60}`. The editor offers the system 
 
 `Effect`: `{ "type": "dropShadow" | "innerShadow" | "layerBlur" | "backgroundBlur", "color": "#rrggbb", "opacity": 0…1, "x", "y", "blur": 0…1000, "spread", "visible": true }`
 
-`Interaction`: `{ "trigger": "click" | "hover" | "afterDelay", "delay": ms, "action": "navigate" | "back" | "overlay" | "close" | "url", "targetId": "<top-level frame id>", "url": "https://…", "transition": "instant" | "dissolve" | "slideLeft" | "slideRight" | "slideUp" | "slideDown" | "push", "duration": 0…5000 }`
+`Interaction`: `{ "trigger": "click" | "hover" | "afterDelay", "delay": 0…60000 (ms), "action": "navigate" | "back" | "overlay" | "close" | "url", "targetId": "<top-level frame id>", "url": "https://…", "transition": "instant" | "dissolve" | "slideLeft" | "slideRight" | "slideUp" | "slideDown" | "push", "duration": 0…5000 }`
 `url` only `http:`, `https:` or `mailto:`.
 
 ## Rules the editor keeps (the server does not compute layout)
@@ -94,6 +94,11 @@ Font families: any name of `[A-Za-z0-9 \-]{1,60}`. The editor offers the system 
 - A resized instance stores its own `width/height`; its children come from the component, placed by their `constraints`
   (`layout.js: resolveInstance`).
 - Absolute position of a node = the sum of the `x/y` of its ancestors (rotation of an ancestor rotates around its centre).
+- `rotation` is clockwise (as SVG and CSS `rotate()`). Gradient `angle`s are CSS angles (0 = towards the top, 90 = towards the right,
+  180 = top to bottom, the default); a `radial` gradient is the ellipse around the centre touching the sides (CSS `radial-gradient(closest-side, …)`).
+  A text `lineHeight` of null is 1.2 × the font size.
+- The children an instance shows are virtual: ids `"<instanceId>/<id inside the component>"` (nested instances add `/<id>`), never stored.
+  Override keys for nodes inside a nested instance are `"<nestedInstanceId>/<id>"`.
 - Top-level frames are the "screens": prototype targets, presentation slides, the frames of the inspect view.
 
 ## Limits (checked by the server, `FileContent`)
@@ -102,8 +107,30 @@ Font families: any name of `[A-Za-z0-9 \-]{1,60}`. The editor offers the system 
 colours `#rrggbb` (lower case), ids made unique (a renamed id is followed by `componentId`, `overrides`, `targetId`,
 `startFrameId` and style references where possible, else the reference is cleared), image paints only with an image of the same file.
 
+Details of the check (`FileContent.Normalize`), so the editor can keep a document the server takes back unchanged:
+
+- A document beyond a limit (also a path `d` over 200 000 characters) is refused as a whole (HTTP 413), never cut. Lists are cut at their caps
+  instead: 32 paints per list, 16 gradient stops, 16 effects, 8 dash values, 8 layout grids, 32 interactions, 16 export settings, 2 000 styles of each kind. Names are cut to 200,
+  `characters` to 100 000; control characters go (line breaks and tabs stay in `characters`).
+- Optional fields are kept only when they are there: the check adds no defaults (a node always has `id`, `type`, `name`, `x`, `y`,
+  `width`, `height`; containers `children`; text `characters` and `text`; path `path`; instance `componentId`; a page all its fields;
+  `styles` its three lists). `#rgb` and `#rrggbbaa` become `#rrggbb` (the alpha goes: opacity is a field of its own).
+- A "top-level frame" (`startFrameId`, `targetId`, the `NodeId` of a comment) is a node of `type` `frame` directly on a page.
+- A `group` keeps `fills` and `strokes` as empty lists. `sizing` hug falls back to fixed where it is not allowed, so does fill.
+- An image paint with `"imageId": null` (no picture chosen yet) is kept; one with the id of a picture of another file is dropped.
+- An interaction keeps `targetId` (null when it names no top-level frame) and `url` (`""` when it is not `http:`, `https:` or `mailto:`).
+- An override key is a node id inside the component, or a path through nested instances (`"<nestedInstanceId>/<id>"`); other keys go.
+- An instance that would show itself (a component holding an instance of itself, also through other components) loses its `componentId`.
+
 ## Templates
 
 `Services/Designs/FileTemplates.cs`: `empty` (one page), `mobile` (an iPhone 15 frame 393 × 852 with a status bar), `web` (a desktop
 frame 1440 × 1024), `starter` (a small design system: colour, text and effect styles, a button component with instances, a login
-screen and a home screen linked as a prototype). The starter is what the screenshots show.
+screen and a home screen linked as a prototype). The landing page draws the starter; the README pictures show it too, next to the banking app
+"Lumio" of `tests/e2e/fixtures/lumio-banking.matfig.json` (a `.matfig.json` built by the same rules: auto-layout frames carry the coordinates their layout gives).
+
+The starter is "Orbit", a fictional habit app: page **Screens** (`page-screens`: frames `login` and `home`, start frame `login`; the
+Sign in button navigates to `home` with slideLeft, the avatar on `home` back to `login` with dissolve) and page **Components**
+(`page-components`: `btn-primary`, `btn-secondary`, `field` (a text field), `habit` (a habit card with an override-able tick)). Nine
+colour styles (`c-…`), six text styles (`t-…`), two effect styles (`e-card`, `e-button`). Its auto-layout frames carry the coordinates
+their layout gives (a test checks it, and that the check finds nothing to correct in any template).

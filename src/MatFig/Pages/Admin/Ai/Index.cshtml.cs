@@ -12,9 +12,9 @@ public sealed class IndexModel(AppDbContext db) : AppPageModel
 
     [BindProperty] public string Instruction { get; set; } = string.Empty;
 
-    [BindProperty] public string SketchInstruction { get; set; } = string.Empty;
+    [BindProperty] public string GenerateInstruction { get; set; } = string.Empty;
 
-    [BindProperty] public string FurnishInstruction { get; set; } = string.Empty;
+    [BindProperty] public string FromImageInstruction { get; set; } = string.Empty;
 
     [BindProperty] public string EditInstruction { get; set; } = string.Empty;
 
@@ -56,8 +56,8 @@ public sealed class IndexModel(AppDbContext db) : AppPageModel
 
         Enabled = s.Enabled;
         Instruction = s.Instruction;
-        SketchInstruction = s.SketchInstruction;
-        FurnishInstruction = s.FurnishInstruction;
+        GenerateInstruction = s.GenerateInstruction;
+        FromImageInstruction = s.FromImageInstruction;
         EditInstruction = s.EditInstruction;
         SendProjectDetails = s.SendProjectDetails;
         UserDailyTokens = s.UserDailyTokens;
@@ -76,8 +76,8 @@ public sealed class IndexModel(AppDbContext db) : AppPageModel
         {
             Enabled = Enabled,
             Instruction = Instruction,
-            SketchInstruction = SketchInstruction,
-            FurnishInstruction = FurnishInstruction,
+            GenerateInstruction = GenerateInstruction,
+            FromImageInstruction = FromImageInstruction,
             EditInstruction = EditInstruction,
             SendProjectDetails = SendProjectDetails,
             UserDailyTokens = UserDailyTokens,
@@ -103,6 +103,6 @@ public sealed class IndexModel(AppDbContext db) : AppPageModel
         TokensThisMonth = (await AiAdmin.RunsAsync(Context, null, null, 1, 1))?.TokensThisMonth ?? 0;
         var op = HttpContext.RequestServices.GetRequiredService<IConfiguration>()[AiInstructions.OperatorVariable];
         OperatorSet = !string.IsNullOrWhiteSpace(op);
-        FullInstruction = AiInstructions.System(s, op, AiAction.Furnish, Languages.Current) + "\n\n[user]\n" + Text.T("Ai.SituationSketch");
+        FullInstruction = AiInstructions.System(s, op, AiAction.Generate, Languages.Current) + "\n\n[user]\n" + Text.T("Ai.Situation");
     }
 }

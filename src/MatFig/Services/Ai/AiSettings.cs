@@ -13,25 +13,25 @@ public sealed class AiSettings
 {
     public bool Enabled { get; set; } = true;
 
-    /// <summary>The instruction of the site ("plan for elderly people: no thresholds, wide doors"). Empty = the built-in text <see cref="AiInstructions.DefaultSite"/>.</summary>
+    /// <summary>The instruction of the site ("we design for banking apps: calm, accessible, AA contrast"). Empty = the built-in text <see cref="AiInstructions.DefaultSite"/>.</summary>
     public string Instruction { get; set; } = string.Empty;
 
-    /// <summary>The addition of the operator for turning a sketch into a plan.</summary>
-    public string SketchInstruction { get; set; } = string.Empty;
+    /// <summary>The addition of the operator for generating a screen from a request.</summary>
+    public string GenerateInstruction { get; set; } = string.Empty;
 
-    /// <summary>The addition of the operator for furnishing a room.</summary>
-    public string FurnishInstruction { get; set; } = string.Empty;
+    /// <summary>The addition of the operator for turning a picture into a screen.</summary>
+    public string FromImageInstruction { get; set; } = string.Empty;
 
-    /// <summary>The addition of the operator for changing the plan by a request.</summary>
+    /// <summary>The addition of the operator for changing a design by a request.</summary>
     public string EditInstruction { get; set; } = string.Empty;
 
     /// <summary>
-    /// Personal data: the name, description and address of a project go to the model only when this is on. Off, the model sees the plan (walls, rooms, furniture)
-    /// and the request, nothing that names a person or a place.
+    /// Personal data: the names and descriptions of a project and a file go to the model only when this is on. Off, the model sees the design (pages, frames, layers, styles)
+    /// and the request, nothing that names a customer or a project.
     /// </summary>
     public bool SendProjectDetails { get; set; }
 
-    /// <summary>Tokens one person may use per day. A sketch costs about 4 000 to 20 000 tokens (the picture, the instruction, the answer).</summary>
+    /// <summary>Tokens one person may use per day. A screen costs about 5 000 to 30 000 tokens (the instruction, the design, the answer; a picture more).</summary>
     public int UserDailyTokens { get; set; } = 500_000;
 
     /// <summary>Tokens one person may use per month.</summary>
@@ -68,8 +68,8 @@ public sealed class AiSettings
     /// <summary>The addition of the operator for an action (empty for a test).</summary>
     public string ActionInstruction(AiAction action) => action switch
     {
-        AiAction.Sketch => SketchInstruction,
-        AiAction.Furnish => FurnishInstruction,
+        AiAction.Generate => GenerateInstruction,
+        AiAction.FromImage => FromImageInstruction,
         AiAction.Edit => EditInstruction,
         _ => string.Empty,
     };

@@ -1,21 +1,34 @@
 @inject Assets Toolkit
 @{
-    // The page of a shared project (/s/<token>): no menu, the language switch at the foot. Width "wide" for the viewer.
-    // The visitor is anonymous: nothing on these pages names an account.
+    // The pages of the link of a file (/s/<token>): no menu, nothing that names an account. Two shapes:
+    //  - ViewData["Shell"] = "app": the whole window (the viewer: its own top bar, canvas and panels; the language and the theme in its menu),
+    //  - otherwise a page with the MatFig mark, the language and the theme at the foot (e.g. a link that does not work).
+    // Pages add tags to <head> with the section "Head" (the link preview) and their scripts with "Scripts".
     var title = ViewData["Title"] as string ?? Ui.AppName;
+    var app = ViewData["Shell"] as string == "app";
     var wide = ViewData["Width"] as string == "wide";
 }
 <!DOCTYPE html>
-<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-look="airy">
+<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-look="airy"@(app ? Html.Raw(" data-theme-color=\"own\"") : Html.Raw(string.Empty))>
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover@(app ? ", interactive-widget=resizes-content" : string.Empty)" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    @if (app)
+    {
+        @* the viewer paints its own bar (a surface): viewer.js keeps these in step with the theme *@
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-mf-theme-color />
+        <meta name="theme-color" content="#1a1b20" media="(prefers-color-scheme: dark)" data-mf-theme-color />
+    }
+    else
+    {
+        <meta name="theme-color" content="#e8e6f1" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#16131c" media="(prefers-color-scheme: dark)" />
+    }
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
     <title>@title · @Ui.AppName</title>
+    @await RenderSectionAsync("Head", required: false)
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
     <link rel="manifest" href="~/manifest.webmanifest" />
@@ -27,40 +40,66 @@
     <script src="~/matui/matui.boot.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/matui/matui.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/viewer.css" asp-append-version="true" />
+    @if (app)
+    {
+        <link rel="modulepreload" href="~/js/fig/viewer.js" asp-append-version="true" />
+    }
 </head>
-<body class="mr-public-body">
-    <a class="mat-skip" href="#main">@L["Shell.SkipToContent"]</a>
-    @Html.Raw(Toolkit.Sprite)
-    @* the network: shown only while the device is offline (offline.js), in the corner; a click tries again *@
-    <button type="button" class="mr-offline mr-offline--corner" id="mr-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
-    @if (IsSectionDefined("TopActions"))
-    {
-        <header class="mr-public-top">@await RenderSectionAsync("TopActions")</header>
-    }
-    <main class="mr-public @(wide ? "mr-public--wide" : "")" id="main">
+@if (app)
+{
+    <body class="mf-public-body mf-viewer-body">
+        <a class="mat-skip" href="#main">@L["Shell.SkipToContent"]</a>
+        @Html.Raw(Toolkit.Sprite)
+        @* the network: shown only while the device is offline (offline.js), in the corner; a click tries again *@
+        <button type="button" class="mf-offline mf-offline--corner" id="mf-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
         @RenderBody()
-    </main>
-    @* MatFig stays in the background on these pages: its mark at the foot, next to the language and the theme *@
-    <footer class="mat-footer mat-footer--plain mr-auth-foot mr-public-foot">
-        <span class="mr-public-brand">@Ui.Logo("sm")<span>@Ui.AppName</span></span>
-        <partial name="_Prefs" />
-        <p class="mat-footer__text">@L["Share.Footer"] · @AppInfo.Version</p>
-    </footer>
 
-    @if (TempData["Flash"] is string flash)
-    {
-        <div data-toast="@flash" data-tone="success" hidden></div>
-    }
+        @* the anti-forgery token of the page: the scripts send it with their requests (the comments of a guest) *@
+        <form hidden data-page-token>@Html.AntiForgeryToken()</form>
 
-    @if (TempData["FlashError"] is string flashError)
-    {
-        <div data-toast="@flashError" data-tone="danger" hidden></div>
-    }
+        @ClientTexts.Script()
+        <script src="~/matui/matui.js" asp-append-version="true"></script>
+        <script src="~/js/offline.js" asp-append-version="true"></script>
+        <script src="~/js/pwa.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+}
+else
+{
+    <body class="mf-public-body">
+        <a class="mat-skip" href="#main">@L["Shell.SkipToContent"]</a>
+        @Html.Raw(Toolkit.Sprite)
+        <button type="button" class="mf-offline mf-offline--corner" id="mf-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
+        @if (IsSectionDefined("TopActions"))
+        {
+            <header class="mf-public-top">@await RenderSectionAsync("TopActions")</header>
+        }
+        <main class="mf-public @(wide ? "mf-public--wide" : "")" id="main">
+            @RenderBody()
+        </main>
+        @* MatFig stays in the background on these pages: its mark at the foot, next to the language and the theme *@
+        <footer class="mat-footer mat-footer--plain mf-auth-foot mf-public-foot">
+            <span class="mf-public-brand">@Ui.Logo("sm")<span>@Ui.AppName</span></span>
+            <partial name="_Prefs" />
+            <p class="mat-footer__text">@L["Share.Footer"] · @AppInfo.Version</p>
+        </footer>
 
-    @ClientTexts.Script()
-    <script src="~/matui/matui.js" asp-append-version="true"></script>
-    <script src="~/js/offline.js" asp-append-version="true"></script>
-    <script src="~/js/pwa.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+        @if (TempData["Flash"] is string flash)
+        {
+            <div data-toast="@flash" data-tone="success" hidden></div>
+        }
+
+        @if (TempData["FlashError"] is string flashError)
+        {
+            <div data-toast="@flashError" data-tone="danger" hidden></div>
+        }
+
+        @ClientTexts.Script()
+        <script src="~/matui/matui.js" asp-append-version="true"></script>
+        <script src="~/js/offline.js" asp-append-version="true"></script>
+        <script src="~/js/pwa.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+}
 </html>

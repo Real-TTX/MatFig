@@ -2,98 +2,138 @@
 @model MatFig.Pages.Share.IndexModel
 @{
     Layout = "_LayoutPublic";
-    var o = Model.Data;
-    ViewData["Title"] = o.Project.Name;
-    ViewData["Width"] = "wide";
+    var file = Model.Shared;
+    if (file is null)
+    {
+        ViewData["Title"] = L["Shared.Gone.Title"].Value;
+    }
+    else
+    {
+        ViewData["Title"] = file.Name;
+        ViewData["Shell"] = "app";
+    }
 }
 
-<article class="mr-shared" data-token="@Model.Token">
-    <header class="mr-shared__head">
-        <div>
-            <p class="mr-shared__kicker">@Ui.Icon("matfig")<span>@L["Shared.Kicker"]</span></p>
-            <h1>@o.Project.Name</h1>
-            @if (!string.IsNullOrWhiteSpace(o.Project.Description))
-            {
-                <p class="mr-shared__desc">@o.Project.Description</p>
-            }
-        </div>
-        <div class="mat-stats mr-shared__stats">
-            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.LivingArea"]</span><span class="mat-stat__value">@Ui.Area(o.LivingAreaM2)</span></div>
-            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Rooms"]</span><span class="mat-stat__value">@o.Rooms</span></div>
-            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Floors"]</span><span class="mat-stat__value">@o.Floors.Count</span></div>
-        </div>
-    </header>
-
-    @if (Model.Cover is { } cover)
+@section Head {
+    @if (Model.Shared is { } shared && Model.Summary is { } summary)
     {
-        <figure class="mr-shared__cover"><img src="/s/@Model.Token/img/@cover" alt="@L["Overview.Cover"]" /></figure>
+        // the preview of the link in a chat or a mail: title and description (no og:image – the thumbnail is SVG, which the previews of the messengers do not show)
+        var description = L["Shared.Description", summary.Pages, summary.Frames].Value;
+        <meta name="description" content="@description" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="@Ui.AppName" />
+        <meta property="og:title" content="@shared.Name" />
+        <meta property="og:description" content="@description" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="@shared.Name" />
+        <meta name="twitter:description" content="@description" />
     }
+}
 
-    <section class="mr-viewer mat-card" data-viewer>
-        <div class="mr-viewer__bar">
-            <div class="mat-seg" role="group" aria-label="@L["Projects.Tab.Floors"]" data-viewer-floors>
-                @foreach (var f in o.Floors)
-                {
-                    <button type="button" class="mat-seg__btn" data-floor="@f.Id" aria-pressed="@(f.Id == o.Floors[0].Id ? "true" : "false")">@f.Name</button>
-                }
-            </div>
-            <div class="mat-seg" role="group" aria-label="@L["Editor.View"]">
-                <button type="button" class="mat-seg__btn" data-viewer-mode="2d" aria-pressed="true">@Ui.Icon("top-view")<span>2D</span></button>
-                <button type="button" class="mat-seg__btn" data-viewer-mode="3d" aria-pressed="false">@Ui.Icon("cube")<span>3D</span></button>
-            </div>
-        </div>
-        <div class="mr-viewer__stage">
-            <div class="mr-stage2d" data-viewer-2d></div>
-            <div class="mr-stage3d" data-viewer-3d hidden></div>
-            <noscript><img src="/s/@Model.Token/plan.svg" alt="@L["Overview.PlanOf", o.Project.Name]" /></noscript>
+@if (file is null)
+{
+    <section class="mf-gone" aria-labelledby="mf-gone-title">
+        <span class="mf-gone__icon" aria-hidden="true">@Ui.Icon("link-2")</span>
+        <h1 id="mf-gone-title">@L["Shared.Gone.Title"]</h1>
+        <p class="mf-gone__text">@L["Shared.Gone.Text"]</p>
+        <ul class="mf-gone__reasons">
+            <li>@Ui.Icon("toggle")<span>@L["Shared.Gone.Off"]</span></li>
+            <li>@Ui.Icon("clock")<span>@L["Shared.Gone.Expired"]</span></li>
+            <li>@Ui.Icon("refresh")<span>@L["Shared.Gone.Renewed"]</span></li>
+        </ul>
+        <p class="mf-gone__hint">@L["Shared.Gone.Ask"]</p>
+        <div class="mat-btn-row mat-btn-row--plain mf-center">
+            <a class="mat-btn mat-btn--secondary" href="/">@Ui.Icon("home")<span>@L["Shared.Gone.Home"]</span></a>
         </div>
     </section>
-
-    @foreach (var f in o.Floors.Where(f => f.Plan.Rooms.Count > 0))
-    {
-        <section class="mr-expose__section">
-            <h2 class="mr-section-title">@Ui.Icon("layers")@f.Name<span class="mr-muted">· @Ui.Area(f.Plan.TotalAreaM2)</span></h2>
-            <mr-table caption="@L["Overview.Schedule", f.Name]">
-                <thead>
-                    <tr>
-                        <th scope="col">@L["Overview.Col.Room"]</th>
-                        <th scope="col" class="mat-hide-sm">@L["Overview.Col.Floor"]</th>
-                        <th scope="col" class="mat-num">@L["Overview.Col.Area"]</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var r in f.Plan.Rooms.OrderByDescending(r => r.AreaM2))
-                    {
-                        <tr>
-                            <td data-label="@L["Overview.Col.Room"]" class="mat-table__primary"><span class="mat-dot mr-swatch" data-colour="@Catalog.RoomTint(r.Type)"></span>@r.Name</td>
-                            <td data-label="@L["Overview.Col.Floor"]" class="mat-hide-sm">@L["Catalog.Floor." + r.Floor]</td>
-                            <td data-label="@L["Overview.Col.Area"]" class="mat-num mat-mono mat-table__keep-label">@Ui.Area(r.AreaM2)</td>
-                        </tr>
-                    }
-                </tbody>
-            </mr-table>
-        </section>
-    }
-
-    @if (o.Renders.Count > 0)
-    {
-        <section class="mr-expose__section">
-            <h2 class="mr-section-title">@Ui.Icon("camera")@L["Overview.Pictures"]</h2>
-            <div class="mr-shots">
-                @foreach (var r in o.Renders)
+}
+else
+{
+    <div class="mf-viewer" data-viewer data-mode="view">
+        <header class="mf-viewer-bar">
+            <a class="mf-viewer-bar__brand" href="/" title="@Ui.AppName">@Ui.Logo("sm")</a>
+            <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mf-viewer-bar__side" data-viewer-side-toggle aria-expanded="false" aria-controls="mf-viewer-side" aria-label="@L["Shared.Frames"]" data-tip="@L["Shared.Frames"]" data-tip-place="below">@Ui.Icon("panel-left")</button>
+            <div class="mf-viewer-bar__file">
+                <h1 class="mf-viewer-bar__name" title="@file.Name">@file.Name</h1>
+                <span class="mf-viewer-bar__meta" data-viewer-meta></span>
+            </div>
+            @* only View shared: no switch with a single choice (the mode stays View) *@
+            <div class="mat-seg mf-viewer-modes" role="group" aria-label="@L["Shared.Modes"]" hidden="@(!(file.Inspect || file.Prototype || file.Comments))">
+                <button type="button" class="mat-seg__btn" data-mode-btn="view" aria-pressed="true" title="@L["Shared.Mode.ViewKey"]">@Ui.Icon("eye")<span>@L["Shared.Mode.View"]</span></button>
+                @if (file.Inspect)
                 {
-                    <a class="mr-shot" href="/s/@Model.Token/img/@r.Id" target="_blank" rel="noopener"><img src="/s/@Model.Token/img/@r.Id" alt="@r.Name" loading="lazy" /></a>
+                    <button type="button" class="mat-seg__btn" data-mode-btn="inspect" aria-pressed="false" title="@L["Shared.Mode.InspectKey"]">@Ui.Icon("code-xml")<span>@L["Shared.Mode.Inspect"]</span></button>
+                }
+                @if (file.Prototype)
+                {
+                    <button type="button" class="mat-seg__btn" data-mode-btn="prototype" aria-pressed="false" title="@L["Shared.Mode.PrototypeKey"]">@Ui.Icon("play")<span>@L["Shared.Mode.Prototype"]</span></button>
+                }
+                @if (file.Comments)
+                {
+                    <button type="button" class="mat-seg__btn" data-mode-btn="comments" aria-pressed="false" title="@L["Shared.Mode.CommentsKey"]">@Ui.Icon("message-circle")<span>@L["Shared.Mode.Comments"]</span><span class="mf-viewer-modes__count" data-viewer-comment-count hidden></span></button>
                 }
             </div>
-        </section>
-    }
+            <div class="mf-viewer-bar__end">
+                @if (file.Export)
+                {
+                    <div class="mf-viewer-pop" data-viewer-downloads>
+                        <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon" data-pop-toggle aria-expanded="false" aria-haspopup="true" aria-label="@L["Shared.Download"]" data-tip="@L["Shared.Download"]" data-tip-place="below" data-tip-align="end">@Ui.Icon("download")</button>
+                        <div class="mf-viewer-pop__panel" data-pop-panel role="menu" hidden></div>
+                    </div>
+                }
+                <div class="mf-viewer-pop" data-viewer-settings>
+                    <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon" data-pop-toggle aria-expanded="false" aria-haspopup="true" aria-label="@L["Shared.Settings"]" data-tip="@L["Shared.Settings"]" data-tip-place="below" data-tip-align="end">@Ui.Icon("more-vertical")</button>
+                    <div class="mf-viewer-pop__panel mf-viewer-pop__panel--prefs" data-pop-panel hidden>
+                        <partial name="_Prefs" />
+                        <p class="mf-viewer-pop__note">@Ui.Logo("sm")<span>@L["Share.Footer"] · @AppInfo.Version</span></p>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-    <script type="application/json" id="plan-catalog">@Html.Raw(Model.CatalogJson)</script>
-</article>
+        <div class="mf-viewer-main" id="main">
+            <aside class="mf-viewer-side" id="mf-viewer-side" data-viewer-side aria-label="@L["Shared.Frames"]">
+                <div class="mf-viewer-side__head">
+                    <label class="mat-sr-only" for="mf-viewer-page">@L["Shared.Page"]</label>
+                    <select class="mat-select mat-select--sm mf-viewer-side__page" id="mf-viewer-page" data-viewer-page></select>
+                </div>
+                <div class="mf-viewer-side__list" data-viewer-frames></div>
+            </aside>
+
+            <section class="mf-viewer-canvas" data-viewer-canvas aria-label="@L["Shared.Canvas"]">
+                <div class="mf-viewer-stage" data-viewer-stage></div>
+                <div class="mf-viewer-labels" data-viewer-labels aria-hidden="true"></div>
+                <div class="mf-viewer-pins" data-viewer-pins></div>
+                <div class="mf-viewer-zoom" role="group" aria-label="@L["Shared.Zoom"]">
+                    <button type="button" class="mf-viewer-zoom__btn" data-zoom="out" aria-label="@L["Shared.ZoomOut"]" data-tip="@L["Shared.ZoomOut"]" data-tip-place="top">@Ui.Icon("minus")</button>
+                    <button type="button" class="mf-viewer-zoom__btn mf-viewer-zoom__value" data-zoom="fit" aria-label="@L["Shared.ZoomFit"]" data-tip="@L["Shared.ZoomFit"]" data-tip-place="top"><span data-zoom-value>100 %</span></button>
+                    <button type="button" class="mf-viewer-zoom__btn" data-zoom="in" aria-label="@L["Shared.ZoomIn"]" data-tip="@L["Shared.ZoomIn"]" data-tip-place="top">@Ui.Icon("plus")</button>
+                </div>
+                <p class="mf-viewer-hint" data-viewer-hint aria-live="polite"></p>
+            </section>
+
+            <aside class="mf-viewer-panel" data-viewer-panel aria-label="@L["Shared.Panel"]" hidden>
+                <button type="button" class="mf-viewer-panel__grip" data-viewer-sheet aria-expanded="true" aria-label="@L["Shared.Sheet"]"><span aria-hidden="true"></span></button>
+                <div class="mf-viewer-panel__body" data-viewer-panel-body></div>
+            </aside>
+
+            <section class="mf-viewer-proto" data-viewer-proto aria-label="@L["Shared.Mode.Prototype"]" hidden></section>
+            <div class="mf-viewer-scrim" data-viewer-scrim hidden></div>
+        </div>
+
+        <noscript>
+            <div class="mf-viewer-noscript">
+                <p>@L["Shared.NoScript"]</p>
+                <img src="/s/@Model.Token.ToString("D")/thumb.svg" alt="@file.Name" />
+            </div>
+        </noscript>
+        <script type="application/json" id="fig-view">@Html.Raw(Model.ViewJson)</script>
+    </div>
+}
 
 @section Scripts {
-    <link rel="stylesheet" href="~/css/editor.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/plan2d.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/plan3d.css" asp-append-version="true" />
-    <script type="module" src="~/js/plan/viewer.js" asp-append-version="true"></script>
+    @if (Model.Shared is not null)
+    {
+        <script type="module" src="~/js/fig/viewer.js" asp-append-version="true"></script>
+    }
 }

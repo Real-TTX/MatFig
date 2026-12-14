@@ -7,7 +7,7 @@ using MatFig.Localization;
 using MatFig.Platform;
 using MatFig.Services;
 using MatFig.Services.Ai;
-using MatFig.Services.Projects;
+using MatFig.Services.Designs;
 using MatFig.Services.Mail;
 using MatPlatform;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.EntityFrameworkCore;
 
 if (args.Contains("--healthcheck"))
@@ -53,7 +54,7 @@ builder.Services.AddSingleton<AiRateLimiter>();
 builder.Services.AddSingleton<ChatGptLoginStates>();
 builder.Services.AddHttpClient("ai");
 
-// The mail through MatSMTP (only when the environment names it): a project shared by mail.
+// The mail through MatSMTP (only when the environment names it): the link of a file sent by mail.
 builder.Services.AddSingleton<MailService>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<MailService>());
 
@@ -131,34 +132,46 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AllowAnonymousToPage("/Account/Register");
     options.Conventions.AllowAnonymousToFolder("/Share");
     options.Conventions.AuthorizeFolder("/Admin", "AdminOnly");
+
+    // the link of a file for a client (anonymous) and the editor of a file: short addresses for the pages of their folders
+    options.Conventions.AddPageRouteModelConvention("/Share/Index", model => PageRoutes.Add(model, "s/{token:guid}"));
+    options.Conventions.AddPageRouteModelConvention("/Design/Index", model => PageRoutes.Add(model, "Design/{id:long}"));
 }).AddMvcOptions(o =>
 {
     o.ModelBinderProviders.Insert(0, new EmptyStringBinderProvider());
     o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
 });
 
-// The sign-in form: 10 attempts a minute per address. The link of a project: 300 requests a minute per address (pictures and plans included).
+// The sign-in form: 10 attempts a minute per address. The link of a file: 300 requests a minute per address for its page, document, comments and pictures,
+// and apart from them 5,000 a minute for its images (a file may hold 500, and an office behind one address opens it together); its comments 10 a minute per address.
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(http =>
-        http.Request.Path.StartsWithSegments("/s")
-            ? RateLimitPartition.GetFixedWindowLimiter(
-                "share:" + (http.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
-                _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })
-            : RateLimitPartition.GetNoLimiter("none"));
+    {
+        if (!http.Request.Path.StartsWithSegments("/s"))
+        {
+            return RateLimitPartition.GetNoLimiter("none");
+        }
+
+        var address = http.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return SharePaths.IsImage(http.Request.Path)
+            ? RateLimitPartition.GetFixedWindowLimiter("share-img:" + address,
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 5000, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })
+            : RateLimitPartition.GetFixedWindowLimiter("share:" + address,
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 });
+    });
     o.AddPolicy("signin", http => RateLimitPartition.GetFixedWindowLimiter(
         http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    o.AddPolicy(DesignEndpoints.GuestCommentPolicy, http => RateLimitPartition.GetSlidingWindowLimiter(
+        http.RequestServices.GetRequiredService<AiRateLimiter>().Hash(http.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
+        _ => new SlidingWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), SegmentsPerWindow = 6, QueueLimit = 0 }));
 });
 
-builder.Services.Configure<ForwardedHeadersOptions>(o =>
-{
-    // behind a reverse proxy (Caddy, nginx, Traefik) the address and the scheme of the visitor are in the headers
-    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
-    o.KnownIPNetworks.Clear();
-    o.KnownProxies.Clear();
-});
+// Behind a reverse proxy (Caddy, nginx, Traefik) the address and the scheme of the visitor are in the headers, but only a trusted proxy may set them: every limit
+// per address depends on it. Trusted are the addresses of MATFIG_TRUSTED_PROXIES, else this machine and the private networks (Infrastructure.cs).
+builder.Services.Configure<ForwardedHeadersOptions>(o => TrustedProxies.Configure(o, builder.Configuration[TrustedProxies.Variable]));
 
 var app = builder.Build();
 
@@ -212,7 +225,7 @@ app.MapPost("/language", async (HttpContext http, CurrentUser me, AppDbContext d
 }).AllowAnonymous();
 
 app.MapGet("/health", async (AppDbContext db) => await db.Database.CanConnectAsync() ? Results.Ok("ok") : Results.StatusCode(503)).AllowAnonymous();
-app.MapPlanEndpoints();
+app.MapDesignEndpoints();
 app.MapShareEndpoints();
 app.MapAiEndpoints();
 app.MapMatPlatform();
@@ -229,3 +242,17 @@ public static class AppInfo
 }
 
 public partial class Program;
+
+/// <summary>Adds a route to a page unless the page already has it (the page may name the same template itself).</summary>
+internal static class PageRoutes
+{
+    public static void Add(PageRouteModel model, string template)
+    {
+        if (model.Selectors.Any(s => string.Equals(s.AttributeRouteModel?.Template?.TrimStart('/'), template, StringComparison.OrdinalIgnoreCase)))
+        {
+            return;
+        }
+
+        model.Selectors.Add(new SelectorModel { AttributeRouteModel = new AttributeRouteModel { Template = template } });
+    }
+}

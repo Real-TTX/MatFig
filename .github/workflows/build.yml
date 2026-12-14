@@ -42,6 +42,11 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      # the unit tests of the editor's JS modules (tests/js) need Node 22+ and no packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       # main -> release (<major>.<minor>.<run number>-<date>), dev -> nightly (nightly-<run number>-<date>), everything else -> local.
       - name: Determine version metadata
         id: ver
@@ -71,6 +76,9 @@ jobs:
 
       - name: Test
         run: dotnet test MatFig.slnx -c Release --no-build --verbosity normal --logger GitHubActions
+
+      - name: Test (JS)
+        run: node --test tests/js
 
       - name: Resolve version string
         id: appver

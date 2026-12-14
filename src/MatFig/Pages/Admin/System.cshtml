@@ -6,31 +6,32 @@
 }
 
 <div class="mat-cols">
-    <div class="mat-col-12 mat-col-lg-7 mr-stack">
+    <div class="mat-col-12 mat-col-lg-7 mf-stack">
         <form class="mat-form" method="post" novalidate>
             <partial name="_FormSummary" model="ViewData.ModelState" />
             <div class="mat-card">
                 <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("settings")@L["System.Settings"]</h2></div>
                 <div class="mat-card__body mat-form">
-                    <mr-field name="RegistrationOpen" kind="switch" label="@L["System.RegistrationOpen"]" value="@Model.RegistrationOpen.ToString()" hint="@L["System.RegistrationOpen.Hint"]" />
-                    <mr-field name="PublicUrl" kind="url" label="@L["System.PublicUrl"]" value="@Model.PublicUrl" placeholder="https://vote.example.com" optional="@(!Model.PublicUrlFixed)" disabled="@Model.PublicUrlFixed" hint="@L[Model.PublicUrlFixed ? "System.PublicUrl.Fixed" : "System.PublicUrl.Hint"]" />
+                    <mf-field name="RegistrationOpen" kind="switch" label="@L["System.RegistrationOpen"]" value="@Model.RegistrationOpen.ToString()" hint="@L["System.RegistrationOpen.Hint"]" />
+                    <mf-field name="PublicUrl" kind="url" label="@L["System.PublicUrl"]" value="@Model.PublicUrl" placeholder="https://fig.example.com" optional="@(!Model.PublicUrlFixed)" disabled="@Model.PublicUrlFixed" hint="@L[Model.PublicUrlFixed ? "System.PublicUrl.Fixed" : "System.PublicUrl.Hint"]" />
                 </div>
             </div>
-            <mr-buttons save="@L["Common.Save"]" back="/Projects" />
+            <mf-buttons save="@L["Common.Save"]" back="/Files" />
         </form>
     </div>
     <div class="mat-col-12 mat-col-lg-5">
         <div class="mat-card">
             <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("info")@L["System.About"]</h2></div>
             <div class="mat-card__body">
-                <dl class="mr-dl">
+                <dl class="mf-dl">
                     <dt>@L["System.Version"]</dt><dd class="mat-mono">@AppInfo.Version</dd>
                     <dt>@L["System.Database"]</dt><dd class="mat-mono">@Model.Database</dd>
                     <dt>@L["Users.Title"]</dt><dd>@Model.Counts.Users</dd>
                     <dt>@L["Projects.Title"]</dt><dd>@Model.Counts.Projects</dd>
-                    <dt>@L["System.Floors"]</dt><dd>@Model.Counts.Floors</dd>
-                    <dt>@L["System.Renders"]</dt><dd>@Model.Counts.Renders</dd>
-                    <dt>@L["System.ChangedLast7Days"]</dt><dd>@Model.Counts.ProjectsChangedLast7Days</dd>
+                    <dt>@L["System.Files"]</dt><dd>@Model.Counts.Files</dd>
+                    <dt>@L["System.EditedLast7Days"]</dt><dd>@Model.Counts.FilesEditedLast7Days</dd>
+                    <dt>@L["System.SharedFiles"]</dt><dd>@Model.Counts.SharedFiles</dd>
+                    <dt>@L["System.Images"]</dt><dd>@Model.Counts.Images</dd>
                     <dt>@L["System.AiRuns"]</dt><dd>@Model.Counts.AiRunsThisMonth</dd>
                     <dt>@L["System.Mail"]</dt><dd>@(Model.MailText ?? L["System.Mail.Off"].Value)</dd>
                 </dl>

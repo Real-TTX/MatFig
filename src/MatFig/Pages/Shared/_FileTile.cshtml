@@ -1,0 +1,26 @@
+@model (FileRow File, string Meta, bool ShowProject)
+@*
+    A design file in a gallery: its thumbnail (the first screen, made on the server), the name, the project and when it changed. A click opens the editor.
+*@
+@{
+    var f = Model.File;
+}
+<a class="mat-tile mf-file" href="/Design/@f.Id">
+    <span class="mat-tile__media mf-file__media">
+        <img src="@f.Thumb.Url" alt="" loading="lazy" />
+        @if (f.Shared)
+        {
+            <span class="mf-file__badge" title="@L["Files.Shared"]">@Ui.Icon("share")</span>
+        }
+    </span>
+    <span class="mat-tile__body">
+        <span class="mat-tile__title">@f.Name</span>
+        <span class="mat-tile__meta">
+            @if (Model.ShowProject)
+            {
+                <span class="mat-dot" data-colour="@f.ProjectColor"></span> <span>@f.ProjectName</span><span aria-hidden="true"> · </span>
+            }
+            <span>@Model.Meta</span>
+        </span>
+    </span>
+</a>

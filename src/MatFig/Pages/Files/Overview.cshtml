@@ -1,0 +1,144 @@
+@page "/Files/{id:long}"
+@model MatFig.Pages.Files.OverviewModel
+@{
+    var d = Model.Details;
+    var s = d.Summary;
+    ViewData["Title"] = d.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (d.ProjectName, $"/Projects/{d.ProjectId}/Files"), (d.Name, null) };
+    ViewData["Width"] = "wide";
+    ViewData["ActiveFile"] = d.Id;
+}
+
+<partial name="_FileHead" model='(Model.Head, "overview")' />
+
+<section class="mat-card mf-overview">
+    <a class="mf-overview__preview" href="/Design/@d.Id" aria-label="@L["Files.OpenNamed", d.Name]">
+        <img src="/Files/@d.Id?handler=Page&index=@Model.HeroPage&v=@d.Revision" alt="@L["Overview.PreviewOf", d.Name]" />
+    </a>
+    <div class="mf-overview__facts">
+        <div>
+            <h2 class="mf-overview__title">@d.Name</h2>
+            <p class="mf-muted mf-overview__meta">
+                <a href="/Projects/@d.ProjectId/Files"><span class="mat-dot" data-colour="@d.ProjectColor"></span> @d.ProjectName</a>
+                <span aria-hidden="true"> · </span>@L["Files.ChangedAt", Dates.Stamp(d.UpdateDate, Model.Zone)]
+            </p>
+        </div>
+        <div class="mat-stats mf-overview__stats">
+            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Pages"]</span><span class="mat-stat__value">@s.Pages</span></div>
+            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Screens"]</span><span class="mat-stat__value">@s.Frames</span></div>
+            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Layers"]</span><span class="mat-stat__value">@s.Nodes</span></div>
+            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Components"]</span><span class="mat-stat__value">@s.Components</span></div>
+            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Styles"]</span><span class="mat-stat__value">@s.Styles</span></div>
+            <div class="mat-stat"><span class="mat-stat__label">@L["Overview.Links"]</span><span class="mat-stat__value">@s.Interactions</span></div>
+        </div>
+        <ul class="mf-overview__notes">
+            <li>@Ui.Icon("share")<span>@(d.Shared ? L["Overview.LinkOn"] : L["Overview.LinkOff"])</span> <a href="/Files/@d.Id/Share">@L["Overview.LinkManage"]</a></li>
+            <li>@Ui.Icon("message-circle")<span>@(d.OpenComments == 1 ? L["Overview.CommentsOne"] : L["Overview.CommentsMany", d.OpenComments])</span> <a href="/Files/@d.Id/Comments">@L["Overview.CommentsShow"]</a></li>
+            <li>@Ui.Icon("history")<span>@(d.Versions == 1 ? L["Overview.VersionsOne"] : L["Overview.VersionsMany", d.Versions])</span> <a href="/Files/@d.Id/Versions">@L["Overview.VersionsShow"]</a></li>
+        </ul>
+        <div class="mat-btn-row mat-btn-row--plain">
+            <a class="mat-btn mat-btn--primary" href="/Design/@d.Id">@Ui.Icon("pen-tool")<span>@L["Files.OpenEditor"]</span></a>
+            <a class="mat-btn mat-btn--secondary" href="/Files/@d.Id/Share">@Ui.Icon("share")<span>@L["Overview.Share"]</span></a>
+        </div>
+    </div>
+</section>
+
+@for (var i = 0; i < s.PageList.Count; i++)
+{
+    var p = s.PageList[i];
+    <section class="mf-overview__section" aria-labelledby="page-@p.Id">
+        <div class="mf-overview__head">
+            <h2 class="mf-section-title" id="page-@p.Id">@Ui.Icon("files")<span>@p.Name</span></h2>
+            @if (p.Frames.Count > 0 || !Model.Filled.Contains(p.Id))
+            {
+                <span class="mf-muted">@(p.Frames.Count == 1 ? L["Overview.ScreensOne"] : L["Overview.ScreensMany", p.Frames.Count])</span>
+            }
+        </div>
+        @if (p.Frames.Count == 0 && Model.Filled.Contains(p.Id))
+        {
+            <a class="mf-page-preview" href="/Design/@d.Id#page=@Uri.EscapeDataString(p.Id)"><img src="/Files/@d.Id?handler=Page&index=@i&v=@d.Revision" alt="@L["Overview.PageOf", p.Name]" loading="lazy" /></a>
+        }
+        else if (p.Frames.Count == 0)
+        {
+            <p class="mf-muted mf-overview__empty">@L["Overview.NoScreens"]</p>
+        }
+        else
+        {
+            <div class="mf-screens">
+                @foreach (var f in p.Frames)
+                {
+                    <a class="mf-screen" href="/Design/@d.Id#node=@Uri.EscapeDataString(f.Id)">
+                        <span class="mf-screen__media"><img src="@Model.FrameUrl(p, f)" alt="" loading="lazy" /></span>
+                        <span class="mf-screen__name">@f.Name</span>
+                        <span class="mf-screen__size mat-mono">@MatFig.Pages.Files.OverviewModel.Size(f)</span>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+}
+
+@if (Model.Colors.Count + Model.Texts.Count + Model.Effects.Count > 0)
+{
+    <section class="mf-overview__section" aria-labelledby="styles-title">
+        <div class="mf-overview__head">
+            <h2 class="mf-section-title" id="styles-title">@Ui.Icon("swatch-book")<span>@L["Overview.DesignSystem"]</span></h2>
+            <a class="mat-btn mat-btn--ghost mat-btn--sm" href="/Files/@d.Id/Export">@Ui.Icon("braces")<span>@L["Overview.Tokens"]</span></a>
+        </div>
+        <div class="mf-styles">
+            @if (Model.Colors.Count > 0)
+            {
+                <div class="mat-card mf-styles__colors">
+                    <div class="mat-card__head"><h3 class="mat-card__title">@Ui.Icon("palette")@L["Overview.Colors"]</h3></div>
+                    <div class="mat-card__body">
+                        <ul class="mf-swatches">
+                            @foreach (var c in Model.Colors)
+                            {
+                                <li class="mf-swatch">
+                                    @Html.Raw(c.Svg)
+                                    <span class="mf-swatch__name">@c.Name</span>
+                                    <span class="mf-swatch__value mat-mono">@c.Value</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+            @if (Model.Texts.Count > 0)
+            {
+                <div class="mat-card mf-styles__texts">
+                    <div class="mat-card__head"><h3 class="mat-card__title">@Ui.Icon("type")@L["Overview.TextStyles"]</h3></div>
+                    <div class="mat-card__body">
+                        <ul class="mf-typelist">
+                            @foreach (var t in Model.Texts)
+                            {
+                                <li>
+                                    <div class="mf-typelist__label"><strong>@t.Name</strong><span class="mf-muted mat-mono">@t.Description</span></div>
+                                    @Html.Raw(t.Svg)
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+            @if (Model.Effects.Count > 0)
+            {
+                <div class="mat-card mf-styles__effects">
+                    <div class="mat-card__head"><h3 class="mat-card__title">@Ui.Icon("shadow")@L["Overview.Effects"]</h3></div>
+                    <div class="mat-card__body">
+                        <ul class="mf-effects">
+                            @foreach (var e in Model.Effects)
+                            {
+                                <li class="mf-effect">
+                                    @Html.Raw(e.Svg)
+                                    <span class="mf-effect__name">@e.Name</span>
+                                    <span class="mf-effect__value mat-mono">@e.Value</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}

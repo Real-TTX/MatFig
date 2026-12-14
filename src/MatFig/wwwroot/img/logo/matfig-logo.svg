@@ -1,9 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 40" width="170" height="40" role="img" aria-label="MatFig">
-  <rect x="2" y="2" width="36" height="36" rx="8" fill="#8B5E3C"/>
-  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M17.6 31H10.4a1.4 1.4 0 0 1-1.4-1.4V10.4A1.4 1.4 0 0 1 10.4 9h19.2a1.4 1.4 0 0 1 1.4 1.4v19.2a1.4 1.4 0 0 1-1.4 1.4h-3.8" stroke-width="3.2"/>
-    <path d="M21.2 9v9.6H31" stroke-width="2.3"/>
-    <path d="M25.6 31v-8" stroke-width="1.8"/>
-  </g>
-  <text x="46" y="28.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#1F1E1B">Mat<tspan fill="#8B5E3C">Room</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="40" viewBox="0 0 126 40" role="img" aria-label="MatFig">
+  <!-- MatFig word mark for light surfaces, made by tools/icons.js from branding/icon.svg – do not edit by hand. -->
+  <svg x="2" y="2" width="36" height="36" viewBox="16 16 224 224">
+    <defs>
+      <linearGradient id="tile" x1="0" y1="0" x2="0.55" y2="1">
+        <stop offset="0" stop-color="#AF74EF"/>
+        <stop offset="1" stop-color="#7E28AD"/>
+      </linearGradient>
+      <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="1" stop-color="#F6EBFF"/>
+      </linearGradient>
+      <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+        <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#34024D" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#tile)"/>
+    <rect x="58" y="62" width="140" height="132" rx="20" fill="url(#paper)" filter="url(#lift)"/>
+    <path d="M88 164C88 116 128 92 172 92" fill="none" stroke="#6F099E" stroke-width="12" stroke-linecap="round"/>
+    <path d="M88 164V124" stroke="#6F099E" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="88" cy="116" r="10" fill="#FFFFFF" stroke="#6F099E" stroke-width="7"/>
+    <rect x="74" y="150" width="28" height="28" rx="6" fill="#6F099E"/>
+    <rect x="46" y="50" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#6F099E" stroke-width="7"/>
+    <rect x="186" y="50" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#6F099E" stroke-width="7"/>
+    <rect x="46" y="182" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#6F099E" stroke-width="7"/>
+    <rect x="186" y="182" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#6F099E" stroke-width="7"/>
+  </svg>
+  <text x="46" y="28.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#1C1A21">Mat<tspan fill="#8F3FBF">Fig</tspan></text>
 </svg>

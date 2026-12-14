@@ -17,7 +17,7 @@
     }
     else
     {
-        <mr-table caption="@L["Ai.Tab.Runs"]">
+        <mf-table caption="@L["Ai.Tab.Runs"]">
             <thead>
                 <tr>
                     <th scope="col">@L["Ai.Runs.Col.Request"]</th>
@@ -34,11 +34,11 @@
                 {
                     <tr>
                         <td data-label="@L["Ai.Runs.Col.Request"]">
-                            <a class="mr-name" href="/Admin/Ai/Runs/Details?id=@r.Id">@Ui.Icon(r.Action == AiAction.Test ? "play" : "sparkles")<span>@(string.IsNullOrEmpty(r.Prompt) ? L["Ai.Action." + r.Action].Value : r.Prompt.Length > 90 ? r.Prompt[..90] + " …" : r.Prompt)</span></a>
-                            @if (r.Error is { } err) { <small class="mr-muted mr-block-line">@(err.Length > 140 ? err[..140] + " …" : err)</small> }
+                            <a class="mf-name" href="/Admin/Ai/Runs/Details?id=@r.Id">@Ui.Icon(r.Action switch { AiAction.Test => "play", AiAction.Generate => "frame", AiAction.FromImage => "image-up", _ => "wand" })<span>@(string.IsNullOrEmpty(r.Prompt) ? L["Ai.Action." + r.Action].Value : r.Prompt.Length > 90 ? r.Prompt[..90] + " …" : r.Prompt)</span></a>
+                            @if (r.Error is { } err) { <small class="mf-muted mf-block-line">@(err.Length > 140 ? err[..140] + " …" : err)</small> }
                         </td>
                         <td data-label="@L["Ai.Runs.Col.Person"]" class="mat-hide-sm">@(r.UserName ?? "–")</td>
-                        <td data-label="@L["Ai.Runs.Col.Profile"]" class="mat-hide-md">@r.ProfileName <small class="mat-mono mr-muted mr-block-line">@r.Model</small></td>
+                        <td data-label="@L["Ai.Runs.Col.Profile"]" class="mat-hide-md">@r.ProfileName <small class="mat-mono mf-muted mf-block-line">@r.Model</small></td>
                         <td data-label="@L["Common.Status"]"><span class="mat-pill @(r.Status switch { AiRunStatus.Done => "mat-pill--ok", AiRunStatus.Running => "mat-pill--busy", AiRunStatus.LimitReached or AiRunStatus.Cancelled => "mat-pill--warn", _ => "mat-pill--error" })">@L["Ai.Status." + r.Status]</span></td>
                         <td data-label="@L["Ai.Runs.Col.Tokens"]" class="mat-num mat-mono mat-hide-sm">@(r.Estimated ? "≈" : "")@r.Tokens.ToString("N0", System.Globalization.CultureInfo.CurrentUICulture)</td>
                         <td data-label="@L["Ai.Runs.Col.Started"]" class="mat-mono mat-hide-md">@Dates.Stamp(r.StartDate, Model.Zone)</td>
@@ -50,7 +50,7 @@
                     </tr>
                 }
             </tbody>
-        </mr-table>
+        </mf-table>
     }
 
     <partial name="_Pager" model="Model.Pager" />

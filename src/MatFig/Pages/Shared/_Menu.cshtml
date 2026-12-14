@@ -2,43 +2,47 @@
 @inject CurrentUser Me
 @*
     The menus (SHELL-01 .. SHELL-19): one panel per menu of the switcher at the foot (SHELL-15), the one of the page shown.
-    - projects: the main action first, all projects, the shared ones and the projects changed last
+    - designs:  the main action first (a new file), the recent files, the shared ones, all projects and the files opened last
     - settings: profile, password, my data
     - admin:    users, AI, connections, system (administrators only)
-    A page names what it belongs to: ViewData["ActiveProject"] (the id of a project).
+    A page names what it belongs to: ViewData["ActiveProject"] (the id of a project), ViewData["ActiveFile"] (the id of a file).
 *@
 @{
     var m = Model.Menu;
     var path = Context.Request.Path.Value ?? "/";
     var filter = Context.Request.Query["filter"].ToString();
-    var active = ViewData["ActiveProject"] as long?;
+    var activeFile = ViewData["ActiveFile"] as long?;
 
     bool Under(string prefix) => path.Equals(prefix, StringComparison.OrdinalIgnoreCase) || path.StartsWith(prefix + "/", StringComparison.OrdinalIgnoreCase);
     string Cls(bool on) => "mat-nav__item" + (on ? " is-active" : string.Empty);
     string Cur(bool on) => on ? "page" : null!;
     string Badge(int n) => n > 99 ? "99+" : n.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    var onList = path.Equals("/Projects", StringComparison.OrdinalIgnoreCase);
+    var onFiles = path.Equals("/Files", StringComparison.OrdinalIgnoreCase);
 }
 <nav class="mat-nav__scroll" aria-label="@L["Shell.Area.Projects"]" data-nav-panel="projects" hidden="@(Model.Area != "projects")">
     <ul class="mat-nav__list">
         <li>
-            <a class="mat-nav__item mat-nav__item--primary" href="/Projects/New">@Ui.Icon("plus")<span>@L["Projects.New"]</span></a>
+            <a class="mat-nav__item mat-nav__item--primary" href="/Files/New">@Ui.Icon("plus")<span>@L["Files.New"]</span></a>
         </li>
         <li>
-            @{ var all = onList && filter.Length == 0; }
-            <a class="@Cls(all)" href="/Projects" aria-current="@Cur(all)">@Ui.Icon("home")<span>@L["Projects.All"]</span>@if (m.Count > 0) { <span class="mat-nav__badge mat-nav__badge--plain">@Badge(m.Count)</span> }</a>
+            @{ var recent = onFiles && filter.Length == 0; }
+            <a class="@Cls(recent)" href="/Files" aria-current="@Cur(recent)">@Ui.Icon("clock")<span>@L["Files.Recent"]</span>@if (m.Files > 0) { <span class="mat-nav__badge mat-nav__badge--plain">@Badge(m.Files)</span> }</a>
         </li>
         <li>
-            @{ var shared = onList && filter == "shared"; }
-            <a class="@Cls(shared)" href="/Projects?filter=shared" aria-current="@Cur(shared)">@Ui.Icon("share")<span>@L["Projects.Filter.Shared"]</span></a>
+            @{ var shared = onFiles && filter == "shared"; }
+            <a class="@Cls(shared)" href="/Files?filter=shared" aria-current="@Cur(shared)">@Ui.Icon("share")<span>@L["Files.Filter.Shared"]</span></a>
+        </li>
+        <li>
+            @{ var projects = Under("/Projects"); }
+            <a class="@Cls(projects)" href="/Projects" aria-current="@Cur(projects)">@Ui.Icon("folder")<span>@L["Projects.All"]</span>@if (m.Projects > 0) { <span class="mat-nav__badge mat-nav__badge--plain">@Badge(m.Projects)</span> }</a>
         </li>
 
         @if (m.Recent.Count > 0)
         {
             <li class="mat-nav__group" role="presentation">@L["Menu.Recent"]</li>
-            @foreach (var p in m.Recent)
+            @foreach (var f in m.Recent)
             {
-                <li><a class="@Cls(active == p.Id)" href="/Projects/Overview?id=@p.Id" aria-current="@Cur(active == p.Id)">@Ui.Icon("layout")<span>@p.Name</span></a></li>
+                <li><a class="@Cls(activeFile == f.Id)" href="/Design/@f.Id" aria-current="@Cur(activeFile == f.Id)">@Ui.Icon("layout")<span>@f.Name</span></a></li>
             }
         }
     </ul>

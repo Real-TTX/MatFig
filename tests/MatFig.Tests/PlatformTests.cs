@@ -28,7 +28,7 @@ public sealed partial class PlatformTests
     {
         var sprite = MatPlatformValidator.ReadSprite(Path.Combine(Web, "wwwroot", "matui", "matui-icons.svg"));
         Assert.Empty(MatPlatformValidator.Validate(MatPlatformBuilder.Build(MatFigPlatform.Describe, language), sprite));
-        Assert.Empty(MatPlatformValidator.Validate(MatPlatformBuilder.Build(o => MatFigPlatform.Describe(o, "https://room.example.com"), language), sprite));
+        Assert.Empty(MatPlatformValidator.Validate(MatPlatformBuilder.Build(o => MatFigPlatform.Describe(o, "https://fig.example.com"), language), sprite));
     }
 
     [Fact]
@@ -43,12 +43,12 @@ public sealed partial class PlatformTests
 
         var contributes = definition.Contributes!;
         var launcher = Assert.Single(contributes.Launchers);
-        Assert.Equal(("projects", "MatFig", "/Projects"), (launcher.Id, launcher.Label, launcher.Url));
+        Assert.Equal(("files", "MatFig", "/Files"), (launcher.Id, launcher.Label, launcher.Url));
         Assert.True(File.Exists(Path.Combine(Web, "wwwroot", launcher.Icon.TrimStart('/'))), launcher.Icon);
 
-        // the quick actions are the main views of the menu: a new project, a new one from a sketch, all of them
-        Assert.Equal(["/Projects/New", "/Projects/New?template=sketch", "/Projects"], contributes.QuickActions.Select(q => q.Url));
-        Assert.All(contributes.QuickActions, q => Assert.Equal("projects", q.Launcher));
+        // the quick actions are the main views of the menu: a new file, the recent files, all projects
+        Assert.Equal(["/Files/New", "/Files", "/Projects"], contributes.QuickActions.Select(q => q.Url));
+        Assert.All(contributes.QuickActions, q => Assert.Equal("files", q.Launcher));
 
         // every address leads to a real page of the app
         var routes = Routes();
@@ -56,9 +56,9 @@ public sealed partial class PlatformTests
         Assert.All(addresses, url => Assert.Contains(url.Split('?')[0], routes));
 
         // widgets only from the tiles that exist, only for administrators (the numbers of the whole installation)
-        Assert.Equal(["projects", "users"], contributes.Widgets.Select(w => w.Id));
+        Assert.Equal(["files", "users"], contributes.Widgets.Select(w => w.Id));
         Assert.All(contributes.Widgets, w => Assert.Equal(MatAudience.Admin, w.Audience));
-        Assert.Equal(["projects", "floors", "renders", "projectsLast7Days"], contributes.Widgets[0].Items);
+        Assert.Equal(["files", "filesLast7Days", "projects", "sharedFiles"], contributes.Widgets[0].Items);
         var tiles = definition.Pages.Single(p => p.Id == "overview").Sections.Where(s => s.Kind == "tiles").SelectMany(s => s.Items).ToHashSet();
         Assert.All(contributes.Widgets.SelectMany(w => w.Items), key => Assert.Contains(key, tiles));
 
@@ -70,7 +70,7 @@ public sealed partial class PlatformTests
     public void MAT_PUBLIC_URL_fixes_the_public_address()
     {
         Assert.Null(MatPlatformBuilder.Build(MatFigPlatform.Describe, "en").Configure.Single(f => f.Key == "publicUrl").Fixed);
-        var field = MatPlatformBuilder.Build(o => MatFigPlatform.Describe(o, "https://room.example.com"), "en").Configure.Single(f => f.Key == "publicUrl");
+        var field = MatPlatformBuilder.Build(o => MatFigPlatform.Describe(o, "https://fig.example.com"), "en").Configure.Single(f => f.Key == "publicUrl");
         Assert.True(field.Fixed);
         Assert.Contains("MAT_PUBLIC_URL", field.Hint, StringComparison.Ordinal);
     }
@@ -86,9 +86,10 @@ public sealed partial class PlatformTests
     [GeneratedRegex("""^@page "(?<route>/[^"{]*?)/?"\s*$""", RegexOptions.Multiline)]
     private static partial Regex PageRegex();
 
-    internal static string Root()
+    /// <summary>The folder of the repository: found from this source file (the build output may lie anywhere, e.g. with <c>--artifacts-path</c>), else from the output.</summary>
+    internal static string Root([System.Runtime.CompilerServices.CallerFilePath] string source = "")
     {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        var dir = File.Exists(source) ? new DirectoryInfo(Path.GetDirectoryName(source)!) : new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "MatFig.slnx")))
         {
             dir = dir.Parent;
@@ -116,7 +117,7 @@ public sealed partial class PlatformAppTests
         Assert.Equal(2, definition.GetProperty("contract").GetInt32());
         Assert.Equal(["identity.oidc", "mail.smtp", "ai.openai"], definition.GetProperty("consumes").EnumerateArray().Select(c => c.GetProperty("capability").GetString()));
         var contributes = definition.GetProperty("contributes");
-        Assert.Equal("projects", contributes.GetProperty("launchers")[0].GetProperty("id").GetString());
+        Assert.Equal("files", contributes.GetProperty("launchers")[0].GetProperty("id").GetString());
         Assert.Equal(3, contributes.GetProperty("quickActions").GetArrayLength());
         Assert.Equal(2, contributes.GetProperty("widgets").GetArrayLength());
 
@@ -143,7 +144,7 @@ public sealed partial class PlatformAppTests
         Assert.Equal(["identity.oidc", "mail.smtp", "ai.openai"], uses.Select(u => u.GetProperty("capability").GetString()));
         Assert.All(uses, u => Assert.Equal("none", u.GetProperty("source").GetString()));
         Assert.Empty(connections.GetProperty("offers").EnumerateArray());
-        Assert.Equal("projects", connections.GetProperty("contributes").GetProperty("launchers")[0].GetProperty("id").GetString());
+        Assert.Equal("files", connections.GetProperty("contributes").GetProperty("launchers")[0].GetProperty("id").GetString());
     }
 
     [DbFact]
@@ -158,7 +159,7 @@ public sealed partial class PlatformAppTests
         Assert.Equal(HttpStatusCode.OK, page.StatusCode);
         var html = await page.Content.ReadAsStringAsync();
         Assert.Contains("data-connections", html, StringComparison.Ordinal);
-        Assert.Contains("New project", html, StringComparison.Ordinal);
+        Assert.Contains("New file", html, StringComparison.Ordinal);
         Assert.Contains("href=\"/Admin/Connections\"", html, StringComparison.Ordinal);
 
         using var user = await app.SignInAsync("user@example.com");
@@ -171,7 +172,7 @@ public sealed partial class PlatformAppTests
     [DbFact]
     public async Task MAT_PUBLIC_URL_fixes_the_public_address_and_leaves_the_stored_one_alone()
     {
-        await using var app = await TestApp.StartAsync(("MAT_PUBLIC_URL", "https://room.example.com/"));
+        await using var app = await TestApp.StartAsync(("MAT_PUBLIC_URL", "https://fig.example.com/"));
         app.Database.Db.SystemSettings.Add(new SystemSetting { Id = 1, PublicUrl = "https://stored.example.com" });
         await app.Database.Db.SaveChangesAsync();
 
@@ -181,7 +182,7 @@ public sealed partial class PlatformAppTests
         Assert.True(field.GetProperty("fixed").GetBoolean());
 
         var values = (await api.GetFromJsonAsync<JsonElement>("/api/configure")).GetProperty("values");
-        Assert.Equal("https://room.example.com", values.GetProperty("publicUrl").GetString());
+        Assert.Equal("https://fig.example.com", values.GetProperty("publicUrl").GetString());
         var refused = await api.PutAsync("/api/configure", Json("""{"values":{"publicUrl":"https://other.example.com"}}"""));
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
 
@@ -190,7 +191,7 @@ public sealed partial class PlatformAppTests
         using var admin = await app.SignInAsync("admin@example.com");
         var html = await admin.GetStringAsync("/Admin/System");
         Assert.Contains("Set by the variable MAT_PUBLIC_URL", html, StringComparison.Ordinal);
-        Assert.Contains("value=\"https://room.example.com\"", html, StringComparison.Ordinal);
+        Assert.Contains("value=\"https://fig.example.com\"", html, StringComparison.Ordinal);
         var saved = await admin.PostAsync("/Admin/System", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             ["RegistrationOpen"] = "false",
@@ -212,10 +213,10 @@ public sealed partial class PlatformAppTests
         var field = definition.GetProperty("configure").EnumerateArray().Single(f => f.GetProperty("key").GetString() == "publicUrl");
         Assert.False(field.TryGetProperty("fixed", out _));
 
-        var saved = await api.PutAsync("/api/configure", Json("""{"values":{"publicUrl":"https://room.example.com/"}}"""));
+        var saved = await api.PutAsync("/api/configure", Json("""{"values":{"publicUrl":"https://fig.example.com/"}}"""));
         Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
         var values = (await api.GetFromJsonAsync<JsonElement>("/api/configure")).GetProperty("values");
-        Assert.Equal("https://room.example.com", values.GetProperty("publicUrl").GetString());
+        Assert.Equal("https://fig.example.com", values.GetProperty("publicUrl").GetString());
     }
 
     private static StringContent Json(string body) => new(body, Encoding.UTF8, "application/json");

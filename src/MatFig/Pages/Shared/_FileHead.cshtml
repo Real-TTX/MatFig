@@ -1,0 +1,28 @@
+@model (FileHeader Head, string Tab)
+@*
+    The head of every page of a design file: the tabs (Overview, General, Versions, Comments, Share, Export: pages of their own) and the bar under them
+    with the project, the state of the link and the main action, the editor.
+*@
+@{
+    var h = Model.Head;
+}
+<mf-tabs label="@L["Files.One"]">
+    <mf-tab href="/Files/@h.Id" active="@(Model.Tab == "overview")">@Ui.Icon("layout")<span>@L["FileTabs.Overview"]</span></mf-tab>
+    <mf-tab href="/Files/Edit/@h.Id" active="@(Model.Tab == "general")">@Ui.Icon("settings")<span>@L["FileTabs.General"]</span></mf-tab>
+    <mf-tab href="/Files/@h.Id/Versions" active="@(Model.Tab == "versions")">@Ui.Icon("history")<span>@L["FileTabs.Versions"]</span>@if (h.Versions > 0) { <span class="mf-tab-count">@h.Versions</span> }</mf-tab>
+    <mf-tab href="/Files/@h.Id/Comments" active="@(Model.Tab == "comments")">@Ui.Icon("message-circle")<span>@L["FileTabs.Comments"]</span>@if (h.OpenComments > 0) { <span class="mf-tab-count">@h.OpenComments</span> }</mf-tab>
+    <mf-tab href="/Files/@h.Id/Share" active="@(Model.Tab == "share")">@Ui.Icon("share")<span>@L["FileTabs.Share"]</span>@if (h.Shared) { <span class="mf-tab-dot" title="@L["Files.Shared"]"></span> }</mf-tab>
+    <mf-tab href="/Files/@h.Id/Export" active="@(Model.Tab == "export")">@Ui.Icon("code-xml")<span>@L["FileTabs.Export"]</span></mf-tab>
+</mf-tabs>
+
+<div class="mf-statebar">
+    <a class="mf-statebar__project" href="/Projects/@h.ProjectId/Files"><span class="mat-dot" data-colour="@h.ProjectColor"></span><span>@h.ProjectName</span></a>
+    @if (h.Shared)
+    {
+        <a class="mat-pill mat-pill--info" href="/Files/@h.Id/Share">@L["Files.Shared"]</a>
+    }
+    <span class="mf-statebar__text">@L["FileTabs.Hint"]</span>
+    <div class="mf-statebar__action">
+        <a class="mat-btn mat-btn--primary mat-btn--sm" href="/Design/@h.Id">@Ui.Icon("pen-tool")<span>@L["Files.OpenEditor"]</span></a>
+    </div>
+</div>

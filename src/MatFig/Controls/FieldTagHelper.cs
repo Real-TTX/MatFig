@@ -10,14 +10,14 @@ namespace MatFig.Controls;
 public sealed record Choice(string Value, string Label, string? Hint = null, string? Colour = null, string? Icon = null);
 
 /// <summary>
-/// The one code base of a form field (label above, hint below, the error at the field): <c>&lt;mr-field name="Title" label="Title" required /&gt;</c>.
+/// The one code base of a form field (label above, hint below, the error at the field): <c>&lt;mf-field name="Title" label="Title" required /&gt;</c>.
 /// The kinds: text, email, password, number, url, tel, search, textarea, select (the native one, for six choices and more), radios (up to five exclusive choices, FORM-12),
 /// choices (exclusive choices as cards with an icon and a sentence each: the kind of a question), stepper (a number with - and +),
 /// picker (the toolkit's select with a search), date and time (the toolkit's pickers, FORM-15: never a native or a text field for them), tags, colour, switch, check, otp (a code input).
 /// An optional date or time can be cleared. The message of the server (<c>ModelState</c>) is shown at the field, and the id of a field is its name, so the
 /// summary at the top of the form can link to it. A field can depend on another (<c>show-if="#Kind"</c> <c>show-value="Link"</c>): it is only shown when it is needed.
 /// </summary>
-[HtmlTargetElement("mr-field", TagStructure = TagStructure.WithoutEndTag)]
+[HtmlTargetElement("mf-field", TagStructure = TagStructure.WithoutEndTag)]
 public sealed class FieldTagHelper : TagHelper
 {
     [HtmlAttributeName("name")] public string Name { get; set; } = string.Empty;
@@ -268,14 +268,14 @@ public sealed class FieldTagHelper : TagHelper
         }
 
         var cards = Kind == "choices";
-        sb.Append($"><legend class=\"mat-legend\">{E(Label)}</legend><div class=\"{(cards ? "mat-choices mr-choices" : "mat-checks mat-checks--inline")}\">");
+        sb.Append($"><legend class=\"mat-legend\">{E(Label)}</legend><div class=\"{(cards ? "mat-choices mf-choices" : "mat-checks mat-checks--inline")}\">");
         var i = 0;
         foreach (var o in Options ?? [])
         {
             var checkedAttr = o.Value == value ? " checked" : string.Empty;
             if (cards)
             {
-                var icon = o.Icon is null ? string.Empty : MatFig.Services.Ui.Icon(o.Icon, "mr-choice__icon").ToString();
+                var icon = o.Icon is null ? string.Empty : MatFig.Services.Ui.Icon(o.Icon, "mf-choice__icon").ToString();
                 sb.Append($"<label class=\"mat-choice\"><input type=\"radio\" id=\"{id}-{i++}\" name=\"{E(Name)}\" value=\"{E(o.Value)}\"{checkedAttr}{(Disabled ? " disabled" : string.Empty)} />");
                 sb.Append($"<span class=\"mat-choice__text\"><strong>{icon}{E(o.Label)}</strong>{(o.Hint is null ? string.Empty : $"<small>{E(o.Hint)}</small>")}</span></label>");
                 continue;

@@ -1,0 +1,35 @@
+{
+  "Js.Canvas.Label": { "en": "Canvas", "de": "Zeichenfläche" },
+  "Js.Canvas.TextEditor": { "en": "Text", "de": "Text" },
+  "Js.Canvas.FrameName": { "en": "Name of the frame", "de": "Name des Rahmens" },
+  "Js.Canvas.Image": { "en": "Image", "de": "Bild" },
+
+  "Js.Canvas.Hint.Frame": { "en": "Drag to draw a frame, or click to place one · Shift keeps it square · Alt draws from the centre", "de": "Ziehen zeichnet einen Rahmen, ein Klick setzt einen · Umschalt hält ihn quadratisch · Alt zeichnet von der Mitte aus" },
+  "Js.Canvas.Hint.FramePreset": { "en": "Click to place a {0} frame, or drag to draw your own size", "de": "Ein Klick setzt einen Rahmen „{0}“, Ziehen zeichnet eine eigene Größe" },
+  "Js.Canvas.Hint.Shape": { "en": "Drag to draw · Shift keeps the proportions · Alt draws from the centre", "de": "Ziehen zum Zeichnen · Umschalt hält die Proportionen · Alt zeichnet von der Mitte aus" },
+  "Js.Canvas.Hint.Line": { "en": "Drag to draw · Shift snaps to 45°", "de": "Ziehen zum Zeichnen · Umschalt rastet auf 45° ein" },
+  "Js.Canvas.Hint.Pen": { "en": "Click for a corner, drag for a curve · click the first point to close · Enter finishes", "de": "Klicken für eine Ecke, ziehen für eine Kurve · Klick auf den ersten Punkt schließt · Eingabe beendet" },
+  "Js.Canvas.Hint.Text": { "en": "Click to write, or drag a box for text that wraps", "de": "Klicken zum Schreiben oder einen Kasten ziehen für umbrechenden Text" },
+  "Js.Canvas.Hint.Comment": { "en": "Click where your comment goes", "de": "Dorthin klicken, wo der Kommentar hingehört" },
+  "Js.Canvas.Hint.Image": { "en": "Choose a picture to place", "de": "Ein Bild zum Einfügen wählen" },
+  "Js.Canvas.Hint.Hand": { "en": "Drag to move the view", "de": "Ziehen verschiebt die Ansicht" },
+  "Js.Canvas.Hint.Editing": { "en": "Esc finishes the text", "de": "Esc beendet den Text" },
+  "Js.Canvas.Hint.Points": { "en": "Drag points and handles · click a line to add a point · double-click a point for a corner or a curve · Delete removes · Enter finishes", "de": "Punkte und Griffe ziehen · Klick auf eine Linie fügt einen Punkt hinzu · Doppelklick auf einen Punkt wechselt Ecke und Kurve · Entf löscht · Eingabe beendet" },
+
+  "Js.Canvas.Uploading": { "en": "Uploading {0} …", "de": "{0} wird hochgeladen …" },
+  "Js.Canvas.ImageTooLarge": { "en": "The picture is too large: 15 MB and 8000 pixels at most.", "de": "Das Bild ist zu groß: höchstens 15 MB und 8000 Pixel." },
+  "Js.Canvas.ImageInvalid": { "en": "Only pictures can be placed: PNG, JPEG, WebP or GIF.", "de": "Nur Bilder lassen sich einfügen: PNG, JPEG, WebP oder GIF." },
+  "Js.Canvas.ImageFailed": { "en": "The picture could not be uploaded. Please try again.", "de": "Das Bild ließ sich nicht hochladen. Bitte noch einmal versuchen." },
+  "Js.Canvas.ImageOffline": { "en": "Pictures can be placed again once you are online.", "de": "Bilder lassen sich wieder einfügen, sobald du online bist." },
+
+  "Js.Canvas.Step.Resize": { "en": "Resize", "de": "Größe ändern" },
+  "Js.Canvas.Step.Rotate": { "en": "Rotate", "de": "Drehen" },
+  "Js.Canvas.Step.Draw": { "en": "Draw {0}", "de": "{0} zeichnen" },
+  "Js.Canvas.Step.AddText": { "en": "Add text", "de": "Text hinzufügen" },
+  "Js.Canvas.Step.EditText": { "en": "Edit text", "de": "Text bearbeiten" },
+  "Js.Canvas.Step.Pen": { "en": "Draw a path", "de": "Pfad zeichnen" },
+  "Js.Canvas.Step.EditPoints": { "en": "Edit points", "de": "Punkte bearbeiten" },
+  "Js.Canvas.Step.PlaceImage": { "en": "Place picture", "de": "Bild einfügen" },
+  "Js.Canvas.Step.PlaceComponent": { "en": "Place instance", "de": "Instanz einfügen" },
+  "Js.Canvas.Step.Rename": { "en": "Rename", "de": "Umbenennen" }
+}

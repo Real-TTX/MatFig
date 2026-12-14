@@ -1,0 +1,44 @@
+@page "/Files/New"
+@model MatFig.Pages.Files.NewModel
+@{
+    ViewData["Title"] = L["Files.New"].Value;
+    ViewData["PageSub"] = L["Files.New.Sub"].Value;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Files.Recent"].Value, "/Files"), (L["Files.New"].Value, null) };
+    ViewData["NoNewButton"] = true;
+}
+
+<form class="mat-form mf-new" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <fieldset class="mf-templates" aria-describedby="template-hint">
+        <legend class="mat-sr-only">@L["Files.Template"]</legend>
+        @foreach (var t in Model.Templates)
+        {
+            <label class="mf-template">
+                <input type="radio" name="Template" value="@t.Value" checked="@(Model.Template == t.Value)" />
+                <span class="mf-template__media">@if (t.Value == FileTemplates.Empty) { <span class="mf-template__blank">@Ui.Icon("plus")</span> } else { <img src="/Files/New?handler=Preview&template=@t.Value" alt="" loading="lazy" /> }</span>
+                <span class="mf-template__text"><strong>@if (t.Icon is not null) { @Ui.Icon(t.Icon, "mf-choice__icon") }@t.Label</strong><small>@t.Hint</small></span>
+            </label>
+        }
+    </fieldset>
+    <p class="mat-hint" id="template-hint">@L["Files.Template.Hint"]</p>
+
+    <div class="mat-card mf-new__details">
+        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("file")@L["Files.Section.General"]</h2></div>
+        <div class="mat-card__body mat-form">
+            <mf-field name="Name" label="@L["Common.Name"]" value="@Model.Name" maxlength="200" optional placeholder="@L["Files.Name.Placeholder"]" />
+            @if (Model.Projects.Count > 0)
+            {
+                <mf-field name="project" kind="select" label="@L["Files.Col.Project"]" value="@Model.ProjectId.ToString(System.Globalization.CultureInfo.InvariantCulture)" options="Model.Projects" />
+            }
+            else
+            {
+                <p class="mf-muted">@L["Files.New.FirstProject"]</p>
+            }
+        </div>
+    </div>
+
+    <div class="mat-btn-row">
+        <button type="submit" class="mat-btn mat-btn--primary">@Ui.Icon("pen-tool")<span>@L["Files.Create"]</span></button>
+        <a class="mat-btn mat-btn--secondary" href="@Model.BackUrl">@Ui.Icon("back")<span>@L["Common.Back"]</span></a>
+    </div>
+</form>

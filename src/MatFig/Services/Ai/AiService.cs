@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using MatFig.Data;
 using MatFig.Localization;
@@ -7,7 +8,8 @@ namespace MatFig.Services.Ai;
 
 /// <summary>
 /// One call of the AI with the boundary around it: switched on, the brake per address, the token budgets (all checked before anything is sent), the transport (the active profile, or the
-/// profile being tested), one JSON object as the answer, read leniently, at most two nudges when the answer has another shape. Every step is written to the run.
+/// profile being tested), one JSON object as the answer, read leniently, at most two nudges when the answer has another shape. Every step is written to the run; for a run
+/// on a design file only its size (the instruction and the answer hold the person's design, and an administrator has no access to it).
 /// </summary>
 public static class AiService
 {
@@ -17,10 +19,17 @@ public static class AiService
         public const string NotConfigured = "not-configured";
         public const string Limit = "limit";
         public const string Failed = "failed";
+
+        /// <summary>The model cannot read the pictures the action needs (a profile with a vision model fixes it).</summary>
+        public const string NoVision = "no-vision";
     }
 
-    /// <summary>What a run is asked: the action, the messages (system first), the field the JSON answer must have, what it works on, who asks and from where.</summary>
-    public sealed record Call(AiAction Action, IReadOnlyList<AiMessage> Messages, string RequiredField, long? ProjectId, long? FloorId, long? UserId, string? Address, string? Prompt, long? ProfileId = null);
+    /// <summary>
+    /// What a run is asked: the action, the messages (system first), the field the JSON answer must have (alternatives separated by <c>|</c>: one of them is enough),
+    /// what it works on, who asks and from where. <c>NeedsAttachments</c>: an answer given without seeing the attached pictures (the model cannot read them) is useless.
+    /// </summary>
+    public sealed record Call(AiAction Action, IReadOnlyList<AiMessage> Messages, string RequiredField, long? ProjectId, long? FileId, long? UserId, string? Address, string? Prompt,
+        long? ProfileId = null, bool NeedsAttachments = false);
 
     public sealed record Outcome(AiRun Run, JsonElement? Result, string? Error, string? Code = null)
     {
@@ -39,7 +48,7 @@ public static class AiService
         {
             Action = call.Action,
             ProjectId = call.ProjectId,
-            FloorId = call.FloorId,
+            FileId = call.FileId,
             UserId = call.UserId,
             AddressHash = call.Address is null ? null : limiter.Hash(call.Address),
             StartDate = now,
@@ -89,7 +98,10 @@ public static class AiService
         run.ProfileName = transport.Name;
         run.Model = transport.Model;
         var messages = call.Messages.ToList();
-        Step(AiStepKind.Message, string.Join("\n\n---\n\n", messages.Select(m => $"[{m.Role}]\n{m.Content}" + AttachmentLine(m))));
+        var fields = call.RequiredField.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        // a run on a design file keeps only sizes in its log: the instruction and the answer hold the person's design, which no administrator may read
+        var designRun = call.FileId is not null;
+        Step(AiStepKind.Message, string.Join("\n\n---\n\n", messages.Select(m => $"[{m.Role}]\n" + (designRun ? Size(m.Content) : m.Content) + AttachmentLine(m))));
 
         try
         {
@@ -105,17 +117,33 @@ public static class AiService
                     return await End(AiRunStatus.Error, response.Error ?? Text.T("Ai.NoAnswer"), Codes.Failed);
                 }
 
-                Step(AiStepKind.Result, response.Text ?? string.Empty);
+                Step(AiStepKind.Result, designRun ? Size(response.Text) : response.Text ?? string.Empty);
+                if (response.AttachmentsDropped && call.NeedsAttachments)
+                {
+                    // it answered without the picture it was asked about: nothing of that is worth storing
+                    return await End(AiRunStatus.Error, Text.T("Ai.NoVision", run.Model ?? string.Empty), Codes.NoVision);
+                }
                 if (response.Note is { Length: > 0 } note)
                 {
                     Step(AiStepKind.Warning, note);
                 }
 
-                var obj = LenientJson.FirstObject(response.Text);
-                if (obj is { } o && o.TryGetProperty(call.RequiredField, out _))
+                // the first object with one of the required fields (a model may put a small object into a sentence before the real one)
+                var found = LenientJson.Objects(response.Text).Take(4).Select(o => (JsonElement?)o).FirstOrDefault(o => fields.Any(f => o!.Value.TryGetProperty(f, out _)));
+                if (found is { } o)
                 {
-                    run.ResultJson = JsonSerializer.Serialize(o);
+                    if (!designRun)
+                    {
+                        run.ResultJson = o.GetRawText();
+                    }
+
                     return await End(AiRunStatus.Done, null, null, o);
+                }
+
+                if (response.Truncated)
+                {
+                    // cut off at the length cap: a nudge would only be cut off again
+                    return await End(AiRunStatus.Stuck, Text.T("Ai.Truncated", settings.MaxTokens.ToString("N0", Languages.UiCulture(Languages.Current))), Codes.Failed);
                 }
 
                 if (attempt >= 2)
@@ -124,7 +152,7 @@ public static class AiService
                 }
 
                 messages.Add(AiMessage.Assistant(response.Text ?? string.Empty));
-                messages.Add(AiMessage.User($"Answer with exactly ONE JSON object that has the field \"{call.RequiredField}\" – no other text, no Markdown."));
+                messages.Add(AiMessage.User($"Answer with exactly ONE JSON object that has the field \"{fields[0]}\" – no other text, no Markdown."));
                 Step(AiStepKind.Warning, "No JSON object with the required field: nudged.");
             }
         }
@@ -166,6 +194,9 @@ public static class AiService
         return null;
     }
 
+    /// <summary>For the log of a run on a design file: how long a text was, never the text.</summary>
+    private static string Size(string? text) => $"({(text ?? string.Empty).Length.ToString("N0", CultureInfo.InvariantCulture)} characters, not kept: design content)";
+
     /// <summary>For the log of a run: the names, types and sizes of the attachments of a message (never their content).</summary>
     private static string AttachmentLine(AiMessage m) => m.Attachments.Count == 0
         ? string.Empty
@@ -173,7 +204,7 @@ public static class AiService
 
     /// <summary>
     /// The transport of a call: the profile with this id (the one being tested, active or not), else the active profile when it is complete (a key, a ChatGPT sign-in),
-    /// else the relay MatAi (the capability <c>ai.openai</c>: <c>MATAI_URL</c>, <c>MATAI_KEY</c>, <c>MATAI_MODEL</c>, the virtual model <c>vision</c> for a sketch). Null when there is none.
+    /// else the relay MatAi (the capability <c>ai.openai</c>: <c>MATAI_URL</c>, <c>MATAI_KEY</c>, <c>MATAI_MODEL</c>, the virtual model <c>vision</c> for a picture). Null when there is none.
     /// An own connection always wins: the app works fully without the relay.
     /// </summary>
     public static async Task<Transport?> TransportAsync(AppDbContext db, IServiceProvider services, AiSettings settings, long? profileId, CancellationToken ct, AiAction action = AiAction.Test)
@@ -222,7 +253,7 @@ public static class AiService
             return null;
         }
 
-        var model = action == AiAction.Sketch ? "vision" : binding["model"] ?? "default";
+        var model = action == AiAction.FromImage ? "vision" : binding["model"] ?? "default";
         var http = services.GetRequiredService<IHttpClientFactory>();
         return new Transport("MatAi", model, (r, c) =>
             ChatCompletionsClient.CompleteAsync(http.CreateClient("ai"), url.TrimEnd('/'), key, model, r, settings.MaxTokens, m => logger.LogWarning("{Message}", m.Replace(key, "***")), c, settings.TimeoutSeconds));

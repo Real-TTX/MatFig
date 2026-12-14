@@ -1,0 +1,96 @@
+@page "/Design/{id:long}"
+@model MatFig.Pages.Design.IndexModel
+@{
+    Layout = "_LayoutEditor";
+    ViewData["Title"] = Model.FileName;
+}
+
+@* The editor (docs/EDITOR.md): the bar, the tool bar, the panels on the left (pages, layers, assets) and on the right (Design, Prototype, Inspect), the canvas.
+   The bar and the tools are drawn here for the first paint; editor.js and panels*.js give them their behaviour and draw the panels. *@
+<div class="mf-ed" id="mf-editor" data-file-id="@Model.Id" data-project-id="@Model.ProjectId">
+    <header class="mf-bar">
+        <div class="mf-bar__start">
+            <a class="mat-btn mat-btn--ghost mat-btn--icon mf-bar__back" href="/Projects/@Model.ProjectId/Files" aria-label="@L["Editor.Back"]" data-tip="@L["Editor.Back"]" data-tip-place="below" data-tip-align="start">@Ui.Icon("chevron-left")</a>
+            <button type="button" class="mf-bar__menu" data-action="main-menu" aria-haspopup="menu" aria-expanded="false" aria-label="@L["Editor.Menu"]" data-tip="@L["Editor.Menu"]" data-tip-place="below" data-tip-align="start">
+                <span class="mf-bar__mark">@Ui.Icon("matfig")</span>@Ui.Icon("chevron-down", "mf-bar__caret")
+            </button>
+            <div class="mf-title">
+                <a class="mf-title__project" href="/Projects/@Model.ProjectId/Files">@Model.ProjectName</a>
+                <span class="mf-title__sep" aria-hidden="true">/</span>
+                <button type="button" class="mf-title__name" data-action="rename-file" aria-label="@L["Editor.RenameFile"]" data-file-name>@Model.FileName</button>
+            </div>
+        </div>
+
+        <div class="mf-tools" role="toolbar" aria-label="@L["Editor.Tools"]" data-tools>
+            <div class="mf-tool-group" data-group="move">
+                <button type="button" class="mf-tool" data-tool="move" aria-pressed="true" aria-label="@L["Editor.Tool.Move"]" data-tip="@L["Editor.Tool.Move"] · V" data-tip-place="below">@Ui.Icon("mouse-pointer-2")</button>
+                <button type="button" class="mf-tool-caret" data-tool-menu="move" aria-haspopup="menu" aria-label="@L["Editor.Tool.MoreMove"]">@Ui.Icon("chevron-down")</button>
+            </div>
+            <div class="mf-tool-group" data-group="frame">
+                <button type="button" class="mf-tool" data-tool="frame" aria-pressed="false" aria-label="@L["Editor.Tool.Frame"]" data-tip="@L["Editor.Tool.Frame"] · F" data-tip-place="below">@Ui.Icon("frame")</button>
+                <button type="button" class="mf-tool-caret" data-tool-menu="frame" aria-haspopup="menu" aria-label="@L["Editor.Tool.Presets"]">@Ui.Icon("chevron-down")</button>
+            </div>
+            <div class="mf-tool-group" data-group="shape">
+                <button type="button" class="mf-tool" data-tool="rect" aria-pressed="false" aria-label="@L["Editor.Tool.Rectangle"]" data-tip="@L["Editor.Tool.Rectangle"] · R" data-tip-place="below">@Ui.Icon("square")</button>
+                <button type="button" class="mf-tool-caret" data-tool-menu="shape" aria-haspopup="menu" aria-label="@L["Editor.Tool.Shapes"]">@Ui.Icon("chevron-down")</button>
+            </div>
+            <button type="button" class="mf-tool" data-tool="pen" aria-pressed="false" aria-label="@L["Editor.Tool.Pen"]" data-tip="@L["Editor.Tool.Pen"] · P" data-tip-place="below">@Ui.Icon("pen-tool")</button>
+            <button type="button" class="mf-tool" data-tool="text" aria-pressed="false" aria-label="@L["Editor.Tool.Text"]" data-tip="@L["Editor.Tool.Text"] · T" data-tip-place="below">@Ui.Icon("type")</button>
+            <button type="button" class="mf-tool" data-tool="comment" aria-pressed="false" aria-label="@L["Editor.Tool.Comment"]" data-tip="@L["Editor.Tool.Comment"] · C" data-tip-place="below">@Ui.Icon("message-circle")</button>
+        </div>
+
+        <div class="mf-bar__end">
+            <span class="mf-save" data-save-state data-state="saved" role="status" aria-live="polite"><span class="mf-save__dot" aria-hidden="true"></span><span class="mf-save__text">@L["Editor.Saved"]</span></span>
+            <div class="mf-bar__history">
+                <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mf-bar__btn" data-action="undo" aria-label="@L["Editor.Undo"]" data-tip="@L["Editor.Undo"]" data-tip-place="below" disabled>@Ui.Icon("undo")</button>
+                <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mf-bar__btn" data-action="redo" aria-label="@L["Editor.Redo"]" data-tip="@L["Editor.Redo"]" data-tip-place="below" disabled>@Ui.Icon("redo")</button>
+            </div>
+            <button type="button" class="mf-zoom" data-action="zoom-menu" aria-haspopup="menu" aria-label="@L["Editor.Zoom"]" data-tip="@L["Editor.Zoom"]" data-tip-place="below"><span data-zoom-label>100%</span>@Ui.Icon("chevron-down")</button>
+            <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mf-bar__btn" data-action="present" aria-label="@L["Editor.Present"]" data-tip="@L["Editor.Present"]" data-tip-place="below">@Ui.Icon("play")</button>
+            <button type="button" class="mat-btn mat-btn--ghost mf-bar__ai" data-action="ai" hidden="@(!Model.AiAvailable)" aria-label="@L["Editor.Ai"]" data-tip="@L["Editor.AiTip"]" data-tip-place="below">@Ui.Icon("sparkles")<span>@L["Editor.Ai"]</span></button>
+            <button type="button" class="mat-btn mat-btn--primary mf-bar__share" data-action="share" aria-haspopup="dialog" aria-label="@L["Editor.Share"]">@Ui.Icon("share-2")<span>@L["Editor.Share"]</span></button>
+            <button type="button" class="mf-avatar" data-action="account-menu" aria-haspopup="menu" aria-label="@Model.UserName" data-tip="@Model.UserName" data-tip-place="below" data-tip-align="end">@Model.UserInitials</button>
+            <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mf-bar__more" data-action="more-menu" aria-haspopup="menu" aria-label="@L["Editor.More"]">@Ui.Icon("more-horizontal")</button>
+        </div>
+    </header>
+
+    <div class="mf-banner" data-banner hidden>
+        <span class="mf-banner__icon" data-banner-icon aria-hidden="true"></span>
+        <span class="mf-banner__text" data-banner-text></span>
+        <span class="mf-banner__actions" data-banner-actions></span>
+    </div>
+
+    <div class="mf-body" data-body>
+        <aside class="mf-left" data-left aria-label="@L["Editor.LeftPanel"]"></aside>
+        <div class="mf-left-resize" data-resize="left" role="separator" aria-orientation="vertical" aria-label="@L["Editor.ResizePanel"]" tabindex="0"></div>
+
+        <main class="mf-stage" data-stage>
+            <div class="mf-canvas" id="mf-canvas" data-canvas></div>
+            <div class="mf-status" data-status hidden></div>
+            <div class="mf-empty-hint" data-empty-hint hidden></div>
+        </main>
+
+        <div class="mf-right-resize" data-resize="right" role="separator" aria-orientation="vertical" aria-label="@L["Editor.ResizePanel"]" tabindex="0"></div>
+        <aside class="mf-right" data-right aria-label="@L["Editor.RightPanel"]"></aside>
+    </div>
+
+    @* phones and small tablets: the tools at the bottom, the panels as sheets *@
+    <nav class="mf-dock" data-dock aria-label="@L["Editor.Panels"]">
+        <button type="button" class="mf-dock__btn" data-sheet="left" aria-pressed="false" aria-label="@L["Editor.Layers"]">@Ui.Icon("layers")</button>
+        <button type="button" class="mf-dock__btn" data-sheet="right" aria-pressed="false" aria-label="@L["Editor.Properties"]">@Ui.Icon("sliders")</button>
+    </nav>
+    <div class="mf-scrim" data-scrim hidden></div>
+
+    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-input multiple hidden />
+
+    <script type="application/json" id="fig-data">@Html.Raw(Model.DataJson)</script>
+</div>
+
+@if (Model.AiAvailable)
+{
+    <partial name="_AiDialog" />
+}
+
+@section Scripts {
+    <script type="module" src="~/js/fig/editor.js" asp-append-version="true"></script>
+}

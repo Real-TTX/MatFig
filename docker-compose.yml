@@ -15,8 +15,9 @@ services:
     # Optional, none of them is needed; Mattiverse sets them when it installs MatFig:
     # environment:
     #   MAT_API_KEY: ""                    # the key of /api/* (platform contract)
-    #   MAT_PUBLIC_URL: ""                 # https://room.example.com: public address (links, mails); fixed on Administration -> System while set
+    #   MAT_PUBLIC_URL: ""                 # https://fig.example.com: public address (links, mails); fixed on Administration -> System while set
     #   MAT_FRAME_ANCESTORS: ""            # origins that may show MatFig in a frame (Mattiverse)
+    #   MATFIG_TRUSTED_PROXIES: ""        # addresses/networks of the reverse proxy whose X-Forwarded-* count (default: localhost and private networks, without Host)
     #   MATIDENTITY_AUTHORITY: ""          # https://id.example.com: sign-in through MatIdentity (identity.oidc)
     #   MATIDENTITY_CLIENT_ID: "matfig"
     #   MATIDENTITY_CLIENT_SECRET: ""

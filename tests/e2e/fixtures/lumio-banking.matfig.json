@@ -1,0 +1,5215 @@
+{
+ "format": "matfig",
+ "version": 1,
+ "name": "Lumio – Banking-App",
+ "exported": "2026-12-14T09:00:00Z",
+ "doc": {
+  "version": 1,
+  "pages": [
+   {
+    "id": "page-screens",
+    "name": "Screens",
+    "background": "#e6ecf0",
+    "children": [
+     {
+      "id": "unlock",
+      "type": "frame",
+      "name": "Entsperren",
+      "x": 0,
+      "y": 0,
+      "width": 393,
+      "height": 852,
+      "fills": [
+       {
+        "type": "linear",
+        "angle": 160,
+        "stops": [
+         {
+          "pos": 0,
+          "color": "#134e4a",
+          "opacity": 1
+         },
+         {
+          "pos": 1,
+          "color": "#0f766e",
+          "opacity": 1
+         }
+        ]
+       }
+      ],
+      "children": [
+       {
+        "id": "unlock-halo",
+        "type": "ellipse",
+        "name": "Lichtkreis",
+        "x": 96,
+        "y": -120,
+        "width": 420,
+        "height": 420,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#14b8a6",
+          "opacity": 0.18
+         }
+        ]
+       },
+       {
+        "id": "unlock-status",
+        "type": "frame",
+        "name": "Statusleiste",
+        "x": 0,
+        "y": 0,
+        "width": 393,
+        "height": 54,
+        "fills": [],
+        "children": [
+         {
+          "id": "unlock-status-time",
+          "type": "text",
+          "name": "Uhrzeit",
+          "x": 21,
+          "y": 16,
+          "width": 70,
+          "height": 22,
+          "characters": "9:41",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 17,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 22,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         },
+         {
+          "id": "unlock-status-signal-1",
+          "type": "rect",
+          "name": "Signal",
+          "x": 293,
+          "y": 27,
+          "width": 3,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "unlock-status-signal-2",
+          "type": "rect",
+          "name": "Signal",
+          "x": 298,
+          "y": 25,
+          "width": 3,
+          "height": 6,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "unlock-status-signal-3",
+          "type": "rect",
+          "name": "Signal",
+          "x": 303,
+          "y": 23,
+          "width": 3,
+          "height": 8,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "unlock-status-signal-4",
+          "type": "rect",
+          "name": "Signal",
+          "x": 308,
+          "y": 21,
+          "width": 3,
+          "height": 10,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "unlock-status-wifi",
+          "type": "path",
+          "name": "WLAN",
+          "x": 315,
+          "y": 20,
+          "width": 16,
+          "height": 11,
+          "path": {
+           "d": "M1 4.2a10.5 10.5 0 0 1 14 0M3.7 7.2a6.4 6.4 0 0 1 8.6 0M6.4 10.2a2.4 2.4 0 0 1 3.2 0",
+           "w": 16,
+           "h": 11
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokeWidth": 1.8
+         },
+         {
+          "id": "unlock-status-battery",
+          "type": "rect",
+          "name": "Akku",
+          "x": 335,
+          "y": 18,
+          "width": 25,
+          "height": 13,
+          "fills": [],
+          "cornerRadius": 4,
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.35
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside"
+         },
+         {
+          "id": "unlock-status-level",
+          "type": "rect",
+          "name": "Ladestand",
+          "x": 337,
+          "y": 20,
+          "width": 21,
+          "height": 9,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "cornerRadius": 2.5
+         },
+         {
+          "id": "unlock-status-cap",
+          "type": "rect",
+          "name": "Pol",
+          "x": 361.5,
+          "y": 22.5,
+          "width": 1.5,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "cornerRadius": 1,
+          "opacity": 0.4
+         }
+        ],
+        "clipContent": false,
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "top"
+        }
+       },
+       {
+        "id": "unlock-logo",
+        "type": "frame",
+        "name": "Logo",
+        "x": 164.5,
+        "y": 104,
+        "width": 64,
+        "height": 64,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.16
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-logo-sun",
+          "type": "ellipse",
+          "name": "Sonne",
+          "x": 18,
+          "y": 18,
+          "width": 28,
+          "height": 28,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         },
+         {
+          "id": "unlock-logo-ray",
+          "type": "ellipse",
+          "name": "Ring",
+          "x": 10,
+          "y": 10,
+          "width": 44,
+          "height": 44,
+          "fills": [],
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.5
+           }
+          ],
+          "strokeWidth": 2
+         }
+        ],
+        "cornerRadius": 20
+       },
+       {
+        "id": "unlock-brand",
+        "type": "text",
+        "name": "Marke",
+        "x": 24,
+        "y": 184,
+        "width": 345,
+        "height": 36,
+        "characters": "lumio",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 30,
+         "fontWeight": 700,
+         "italic": false,
+         "lineHeight": 36,
+         "letterSpacing": -0.5,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ]
+       },
+       {
+        "id": "unlock-hello",
+        "type": "text",
+        "name": "Begrüßung",
+        "x": 24,
+        "y": 224,
+        "width": 345,
+        "height": 24,
+        "characters": "Schön, dass du da bist, Jana",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 16,
+         "fontWeight": 400,
+         "italic": false,
+         "lineHeight": 24,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.8
+         }
+        ]
+       },
+       {
+        "id": "unlock-pin-label",
+        "type": "text",
+        "name": "PIN",
+        "x": 24,
+        "y": 292,
+        "width": 345,
+        "height": 16,
+        "characters": "PIN EINGEBEN",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 12,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 16,
+         "letterSpacing": 1.2,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.7
+         }
+        ]
+       },
+       {
+        "id": "unlock-dot-1",
+        "type": "ellipse",
+        "name": "Punkt",
+        "x": 147.5,
+        "y": 322,
+        "width": 14,
+        "height": 14,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ]
+       },
+       {
+        "id": "unlock-dot-2",
+        "type": "ellipse",
+        "name": "Punkt",
+        "x": 175.5,
+        "y": 322,
+        "width": 14,
+        "height": 14,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ]
+       },
+       {
+        "id": "unlock-dot-3",
+        "type": "ellipse",
+        "name": "Punkt",
+        "x": 203.5,
+        "y": 322,
+        "width": 14,
+        "height": 14,
+        "fills": [],
+        "strokes": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.55
+         }
+        ],
+        "strokeWidth": 2,
+        "strokeAlign": "inside"
+       },
+       {
+        "id": "unlock-dot-4",
+        "type": "ellipse",
+        "name": "Punkt",
+        "x": 231.5,
+        "y": 322,
+        "width": 14,
+        "height": 14,
+        "fills": [],
+        "strokes": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.55
+         }
+        ],
+        "strokeWidth": 2,
+        "strokeAlign": "inside"
+       },
+       {
+        "id": "unlock-key-1",
+        "type": "frame",
+        "name": "Taste 1",
+        "x": 52.5,
+        "y": 380,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-1-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "1",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-2",
+        "type": "frame",
+        "name": "Taste 2",
+        "x": 160.5,
+        "y": 380,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-2-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "2",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-3",
+        "type": "frame",
+        "name": "Taste 3",
+        "x": 268.5,
+        "y": 380,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-3-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "3",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-4",
+        "type": "frame",
+        "name": "Taste 4",
+        "x": 52.5,
+        "y": 468,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-4-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "4",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-5",
+        "type": "frame",
+        "name": "Taste 5",
+        "x": 160.5,
+        "y": 468,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-5-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "5",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-6",
+        "type": "frame",
+        "name": "Taste 6",
+        "x": 268.5,
+        "y": 468,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-6-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "6",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-7",
+        "type": "frame",
+        "name": "Taste 7",
+        "x": 52.5,
+        "y": 556,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-7-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "7",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-8",
+        "type": "frame",
+        "name": "Taste 8",
+        "x": 160.5,
+        "y": 556,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-8-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "8",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-9",
+        "type": "frame",
+        "name": "Taste 9",
+        "x": 268.5,
+        "y": 556,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-9-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "9",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-face",
+        "type": "frame",
+        "name": "Face ID",
+        "x": 52.5,
+        "y": 644,
+        "width": 72,
+        "height": 72,
+        "fills": [],
+        "children": [
+         {
+          "id": "unlock-face",
+          "type": "path",
+          "name": "Symbol",
+          "x": 22,
+          "y": 22,
+          "width": 28,
+          "height": 28,
+          "path": {
+           "d": "M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v4h-1M9 16a4 4 0 0 0 6 0",
+           "w": 24,
+           "h": 24
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokeWidth": 2
+         }
+        ],
+        "cornerRadius": 36,
+        "prototype": {
+         "interactions": [
+          {
+           "trigger": "click",
+           "action": "navigate",
+           "targetId": "overview",
+           "transition": "dissolve",
+           "duration": 350
+          }
+         ]
+        }
+       },
+       {
+        "id": "unlock-key-0",
+        "type": "frame",
+        "name": "Taste 0",
+        "x": 160.5,
+        "y": 644,
+        "width": 72,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.12
+         }
+        ],
+        "children": [
+         {
+          "id": "unlock-key-0-digit",
+          "type": "text",
+          "name": "Ziffer",
+          "x": 0,
+          "y": 19,
+          "width": 72,
+          "height": 34,
+          "characters": "0",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 28,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 34,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-key-delete",
+        "type": "frame",
+        "name": "Löschen",
+        "x": 268.5,
+        "y": 644,
+        "width": 72,
+        "height": 72,
+        "fills": [],
+        "children": [
+         {
+          "id": "unlock-delete",
+          "type": "path",
+          "name": "Symbol",
+          "x": 22,
+          "y": 22,
+          "width": 28,
+          "height": 28,
+          "path": {
+           "d": "M21 6H9l-6 6 6 6h12zM17 9l-6 6M11 9l6 6",
+           "w": 24,
+           "h": 24
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokeWidth": 1.8
+         }
+        ],
+        "cornerRadius": 36
+       },
+       {
+        "id": "unlock-forgot",
+        "type": "text",
+        "name": "PIN vergessen",
+        "x": 24,
+        "y": 750,
+        "width": 345,
+        "height": 20,
+        "characters": "PIN vergessen?",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 14,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff",
+          "opacity": 0.8
+         }
+        ]
+       },
+       {
+        "id": "unlock-home",
+        "type": "rect",
+        "name": "Home-Indikator",
+        "x": 130,
+        "y": 838,
+        "width": 133,
+        "height": 5,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ],
+        "cornerRadius": 3,
+        "constraints": {
+         "horizontal": "center",
+         "vertical": "bottom"
+        }
+       }
+      ]
+     },
+     {
+      "id": "overview",
+      "type": "frame",
+      "name": "Übersicht",
+      "x": 473,
+      "y": 0,
+      "width": 393,
+      "height": 852,
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#f4f7f9"
+       }
+      ],
+      "children": [
+       {
+        "id": "overview-status",
+        "type": "frame",
+        "name": "Statusleiste",
+        "x": 0,
+        "y": 0,
+        "width": 393,
+        "height": 54,
+        "fills": [],
+        "children": [
+         {
+          "id": "overview-status-time",
+          "type": "text",
+          "name": "Uhrzeit",
+          "x": 21,
+          "y": 16,
+          "width": 70,
+          "height": 22,
+          "characters": "9:41",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 17,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 22,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ]
+         },
+         {
+          "id": "overview-status-signal-1",
+          "type": "rect",
+          "name": "Signal",
+          "x": 293,
+          "y": 27,
+          "width": 3,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "overview-status-signal-2",
+          "type": "rect",
+          "name": "Signal",
+          "x": 298,
+          "y": 25,
+          "width": 3,
+          "height": 6,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "overview-status-signal-3",
+          "type": "rect",
+          "name": "Signal",
+          "x": 303,
+          "y": 23,
+          "width": 3,
+          "height": 8,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "overview-status-signal-4",
+          "type": "rect",
+          "name": "Signal",
+          "x": 308,
+          "y": 21,
+          "width": 3,
+          "height": 10,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "overview-status-wifi",
+          "type": "path",
+          "name": "WLAN",
+          "x": 315,
+          "y": 20,
+          "width": 16,
+          "height": 11,
+          "path": {
+           "d": "M1 4.2a10.5 10.5 0 0 1 14 0M3.7 7.2a6.4 6.4 0 0 1 8.6 0M6.4 10.2a2.4 2.4 0 0 1 3.2 0",
+           "w": 16,
+           "h": 11
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "strokeWidth": 1.8
+         },
+         {
+          "id": "overview-status-battery",
+          "type": "rect",
+          "name": "Akku",
+          "x": 335,
+          "y": 18,
+          "width": 25,
+          "height": 13,
+          "fills": [],
+          "cornerRadius": 4,
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a",
+            "opacity": 0.35
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside"
+         },
+         {
+          "id": "overview-status-level",
+          "type": "rect",
+          "name": "Ladestand",
+          "x": 337,
+          "y": 20,
+          "width": 21,
+          "height": 9,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 2.5
+         },
+         {
+          "id": "overview-status-cap",
+          "type": "rect",
+          "name": "Pol",
+          "x": 361.5,
+          "y": 22.5,
+          "width": 1.5,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1,
+          "opacity": 0.4
+         }
+        ],
+        "clipContent": false,
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "top"
+        }
+       },
+       {
+        "id": "overview-hello",
+        "type": "text",
+        "name": "Gruß",
+        "x": 24,
+        "y": 66,
+        "width": 260,
+        "height": 20,
+        "characters": "Guten Morgen",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 14,
+         "fontWeight": 500,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "left",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#64748b"
+         }
+        ]
+       },
+       {
+        "id": "overview-name",
+        "type": "text",
+        "name": "Name",
+        "x": 24,
+        "y": 86,
+        "width": 260,
+        "height": 32,
+        "characters": "Jana Hoffmann",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 26,
+         "fontWeight": 700,
+         "italic": false,
+         "lineHeight": 32,
+         "letterSpacing": -0.5,
+         "align": "left",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "textStyleId": "t-title"
+       },
+       {
+        "id": "overview-avatar",
+        "type": "frame",
+        "name": "Avatar",
+        "x": 325,
+        "y": 72,
+        "width": 44,
+        "height": 44,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#fef3c7"
+         }
+        ],
+        "children": [
+         {
+          "id": "overview-avatar-initials",
+          "type": "text",
+          "name": "Initialen",
+          "x": 0,
+          "y": 12,
+          "width": 44,
+          "height": 20,
+          "characters": "JH",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 15,
+           "fontWeight": 700,
+           "italic": false,
+           "lineHeight": 20,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#b45309"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 22
+       },
+       {
+        "id": "overview-card",
+        "type": "frame",
+        "name": "Kontokarte",
+        "x": 24,
+        "y": 140,
+        "width": 345,
+        "height": 176,
+        "fills": [
+         {
+          "type": "linear",
+          "angle": 135,
+          "stops": [
+           {
+            "pos": 0,
+            "color": "#134e4a",
+            "opacity": 1
+           },
+           {
+            "pos": 1,
+            "color": "#14b8a6",
+            "opacity": 1
+           }
+          ]
+         }
+        ],
+        "children": [
+         {
+          "id": "overview-card-c1",
+          "type": "ellipse",
+          "name": "Kreis",
+          "x": 205,
+          "y": -70,
+          "width": 200,
+          "height": 200,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.08
+           }
+          ]
+         },
+         {
+          "id": "overview-card-c2",
+          "type": "ellipse",
+          "name": "Kreis",
+          "x": 262,
+          "y": 96,
+          "width": 140,
+          "height": 140,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.06
+           }
+          ]
+         },
+         {
+          "id": "overview-card-kind",
+          "type": "text",
+          "name": "Konto",
+          "x": 20,
+          "y": 20,
+          "width": 200,
+          "height": 20,
+          "characters": "Girokonto",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 14,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 20,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.8
+           }
+          ]
+         },
+         {
+          "id": "overview-card-balance",
+          "type": "text",
+          "name": "Kontostand",
+          "x": 20,
+          "y": 44,
+          "width": 280,
+          "height": 40,
+          "characters": "4.218,56 €",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 34,
+           "fontWeight": 700,
+           "italic": false,
+           "lineHeight": 40,
+           "letterSpacing": -0.8,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         },
+         {
+          "id": "overview-card-iban",
+          "type": "text",
+          "name": "IBAN",
+          "x": 20,
+          "y": 90,
+          "width": 260,
+          "height": 18,
+          "characters": "DE89 3704 0044 •••• 4821",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 13,
+           "fontWeight": 500,
+           "italic": false,
+           "lineHeight": 18,
+           "letterSpacing": 0.5,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.7
+           }
+          ]
+         },
+         {
+          "id": "overview-card-plus",
+          "type": "text",
+          "name": "Eingang",
+          "x": 20,
+          "y": 126,
+          "width": 200,
+          "height": 16,
+          "characters": "DIESEN MONAT",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 11,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 16,
+           "letterSpacing": 1,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.65
+           }
+          ]
+         },
+         {
+          "id": "overview-card-in",
+          "type": "text",
+          "name": "Saldo Monat",
+          "x": 20,
+          "y": 142,
+          "width": 200,
+          "height": 20,
+          "characters": "+ 1.284,30 €",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 15,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 20,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ]
+         },
+         {
+          "id": "overview-card-brand-1",
+          "type": "ellipse",
+          "name": "Kartenmarke",
+          "x": 279,
+          "y": 132,
+          "width": 28,
+          "height": 28,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.45
+           }
+          ]
+         },
+         {
+          "id": "overview-card-brand-2",
+          "type": "ellipse",
+          "name": "Kartenmarke",
+          "x": 297,
+          "y": 132,
+          "width": 28,
+          "height": 28,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff",
+            "opacity": 0.8
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 24,
+        "clipContent": true,
+        "effects": [
+         {
+          "type": "dropShadow",
+          "color": "#0f766e",
+          "opacity": 0.35,
+          "x": 0,
+          "y": 12,
+          "blur": 28,
+          "spread": -8
+         }
+        ],
+        "effectStyleId": "e-raised"
+       },
+       {
+        "id": "overview-actions",
+        "type": "frame",
+        "name": "Schnellaktionen",
+        "x": 24,
+        "y": 340,
+        "width": 345,
+        "height": 80,
+        "fills": [],
+        "children": [
+         {
+          "id": "overview-action-send",
+          "type": "frame",
+          "name": "Aktion/Senden",
+          "x": 0,
+          "y": 0,
+          "width": 72,
+          "height": 80,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-action-send-circle",
+            "type": "frame",
+            "name": "Kreis",
+            "x": 8,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f766e"
+             }
+            ],
+            "children": [
+             {
+              "id": "overview-action-send-glyph",
+              "type": "path",
+              "name": "Symbol",
+              "x": 16,
+              "y": 16,
+              "width": 24,
+              "height": 24,
+              "path": {
+               "d": "M7 17L17 7M9 7h8v8",
+               "w": 24,
+               "h": 24
+              },
+              "strokes": [
+               {
+                "type": "solid",
+                "color": "#ffffff"
+               }
+              ],
+              "strokeWidth": 2
+             }
+            ],
+            "cornerRadius": 28,
+            "effects": [
+             {
+              "type": "dropShadow",
+              "color": "#0f172a",
+              "opacity": 0.08,
+              "x": 0,
+              "y": 8,
+              "blur": 24,
+              "spread": -6
+             }
+            ],
+            "effectStyleId": "e-card"
+           },
+           {
+            "id": "overview-action-send-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 64,
+            "width": 72,
+            "height": 16,
+            "characters": "Senden",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 12,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 8,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          },
+          "prototype": {
+           "interactions": [
+            {
+             "trigger": "click",
+             "action": "navigate",
+             "targetId": "transfer",
+             "transition": "slideLeft",
+             "duration": 300
+            }
+           ]
+          }
+         },
+         {
+          "id": "overview-action-request",
+          "type": "frame",
+          "name": "Aktion/Anfordern",
+          "x": 91,
+          "y": 0,
+          "width": 72,
+          "height": 80,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-action-request-circle",
+            "type": "frame",
+            "name": "Kreis",
+            "x": 8,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#ffffff"
+             }
+            ],
+            "children": [
+             {
+              "id": "overview-action-request-glyph",
+              "type": "path",
+              "name": "Symbol",
+              "x": 16,
+              "y": 16,
+              "width": 24,
+              "height": 24,
+              "path": {
+               "d": "M17 7L7 17M15 17H7V9",
+               "w": 24,
+               "h": 24
+              },
+              "strokes": [
+               {
+                "type": "solid",
+                "color": "#0f766e"
+               }
+              ],
+              "strokeWidth": 2
+             }
+            ],
+            "cornerRadius": 28,
+            "effects": [
+             {
+              "type": "dropShadow",
+              "color": "#0f172a",
+              "opacity": 0.08,
+              "x": 0,
+              "y": 8,
+              "blur": 24,
+              "spread": -6
+             }
+            ],
+            "effectStyleId": "e-card"
+           },
+           {
+            "id": "overview-action-request-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 64,
+            "width": 72,
+            "height": 16,
+            "characters": "Anfordern",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 12,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 8,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         },
+         {
+          "id": "overview-action-topup",
+          "type": "frame",
+          "name": "Aktion/Aufladen",
+          "x": 182,
+          "y": 0,
+          "width": 72,
+          "height": 80,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-action-topup-circle",
+            "type": "frame",
+            "name": "Kreis",
+            "x": 8,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#ffffff"
+             }
+            ],
+            "children": [
+             {
+              "id": "overview-action-topup-glyph",
+              "type": "path",
+              "name": "Symbol",
+              "x": 16,
+              "y": 16,
+              "width": 24,
+              "height": 24,
+              "path": {
+               "d": "M12 5v14M5 12h14",
+               "w": 24,
+               "h": 24
+              },
+              "strokes": [
+               {
+                "type": "solid",
+                "color": "#0f766e"
+               }
+              ],
+              "strokeWidth": 2
+             }
+            ],
+            "cornerRadius": 28,
+            "effects": [
+             {
+              "type": "dropShadow",
+              "color": "#0f172a",
+              "opacity": 0.08,
+              "x": 0,
+              "y": 8,
+              "blur": 24,
+              "spread": -6
+             }
+            ],
+            "effectStyleId": "e-card"
+           },
+           {
+            "id": "overview-action-topup-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 64,
+            "width": 72,
+            "height": 16,
+            "characters": "Aufladen",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 12,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 8,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         },
+         {
+          "id": "overview-action-more",
+          "type": "frame",
+          "name": "Aktion/Mehr",
+          "x": 273,
+          "y": 0,
+          "width": 72,
+          "height": 80,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-action-more-circle",
+            "type": "frame",
+            "name": "Kreis",
+            "x": 8,
+            "y": 0,
+            "width": 56,
+            "height": 56,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#ffffff"
+             }
+            ],
+            "children": [
+             {
+              "id": "overview-action-more-dot-1",
+              "type": "ellipse",
+              "name": "Punkt",
+              "x": 20,
+              "y": 26,
+              "width": 4,
+              "height": 4,
+              "fills": [
+               {
+                "type": "solid",
+                "color": "#0f766e"
+               }
+              ]
+             },
+             {
+              "id": "overview-action-more-dot-2",
+              "type": "ellipse",
+              "name": "Punkt",
+              "x": 26,
+              "y": 26,
+              "width": 4,
+              "height": 4,
+              "fills": [
+               {
+                "type": "solid",
+                "color": "#0f766e"
+               }
+              ]
+             },
+             {
+              "id": "overview-action-more-dot-3",
+              "type": "ellipse",
+              "name": "Punkt",
+              "x": 32,
+              "y": 26,
+              "width": 4,
+              "height": 4,
+              "fills": [
+               {
+                "type": "solid",
+                "color": "#0f766e"
+               }
+              ]
+             }
+            ],
+            "cornerRadius": 28,
+            "effects": [
+             {
+              "type": "dropShadow",
+              "color": "#0f172a",
+              "opacity": 0.08,
+              "x": 0,
+              "y": 8,
+              "blur": 24,
+              "spread": -6
+             }
+            ],
+            "effectStyleId": "e-card"
+           },
+           {
+            "id": "overview-action-more-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 64,
+            "width": 72,
+            "height": 16,
+            "characters": "Mehr",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 12,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 8,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         }
+        ],
+        "clipContent": false,
+        "layout": {
+         "mode": "horizontal",
+         "gap": 0,
+         "padding": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "align": "space-between",
+         "crossAlign": "start",
+         "wrap": false
+        },
+        "sizing": {
+         "horizontal": "fixed",
+         "vertical": "hug"
+        }
+       },
+       {
+        "id": "overview-section",
+        "type": "text",
+        "name": "Abschnitt",
+        "x": 24,
+        "y": 444,
+        "width": 220,
+        "height": 24,
+        "characters": "Letzte Umsätze",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 18,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 24,
+         "letterSpacing": -0.2,
+         "align": "left",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "textStyleId": "t-heading"
+       },
+       {
+        "id": "overview-all",
+        "type": "text",
+        "name": "Alle",
+        "x": 229,
+        "y": 446,
+        "width": 140,
+        "height": 20,
+        "characters": "Alle anzeigen",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 14,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "right",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f766e"
+         }
+        ]
+       },
+       {
+        "id": "overview-list",
+        "type": "frame",
+        "name": "Umsätze",
+        "x": 24,
+        "y": 478,
+        "width": 345,
+        "height": 264,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ],
+        "children": [
+         {
+          "id": "overview-tx-1",
+          "type": "instance",
+          "name": "REWE Markt",
+          "x": 16,
+          "y": 4,
+          "width": 313,
+          "height": 64,
+          "fills": [],
+          "clipContent": false,
+          "componentId": "tx",
+          "overrides": {
+           "tx-icon": {
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#ffe4e6"
+             }
+            ]
+           },
+           "tx-initial": {
+            "characters": "R",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#e11d48"
+             }
+            ]
+           },
+           "tx-name": {
+            "characters": "REWE Markt"
+           },
+           "tx-detail": {
+            "characters": "Lebensmittel · 09:14"
+           },
+           "tx-amount": {
+            "characters": "−54,20 €",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          },
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         },
+         {
+          "id": "overview-tx-2",
+          "type": "instance",
+          "name": "Gehalt Mai",
+          "x": 16,
+          "y": 68,
+          "width": 313,
+          "height": 64,
+          "fills": [],
+          "clipContent": false,
+          "componentId": "tx",
+          "overrides": {
+           "tx-icon": {
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#d1fae5"
+             }
+            ]
+           },
+           "tx-initial": {
+            "characters": "N",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#059669"
+             }
+            ]
+           },
+           "tx-name": {
+            "characters": "Gehalt Mai"
+           },
+           "tx-detail": {
+            "characters": "Nordwind GmbH"
+           },
+           "tx-amount": {
+            "characters": "+3.150,00 €",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#059669"
+             }
+            ]
+           }
+          },
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         },
+         {
+          "id": "overview-tx-3",
+          "type": "instance",
+          "name": "Spotify",
+          "x": 16,
+          "y": 132,
+          "width": 313,
+          "height": 64,
+          "fills": [],
+          "clipContent": false,
+          "componentId": "tx",
+          "overrides": {
+           "tx-icon": {
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#ede9fe"
+             }
+            ]
+           },
+           "tx-initial": {
+            "characters": "S",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#7c3aed"
+             }
+            ]
+           },
+           "tx-name": {
+            "characters": "Spotify"
+           },
+           "tx-detail": {
+            "characters": "Abo · 28. Mai"
+           },
+           "tx-amount": {
+            "characters": "−10,99 €",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          },
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         },
+         {
+          "id": "overview-tx-4",
+          "type": "instance",
+          "name": "Deutsche Bahn",
+          "x": 16,
+          "y": 196,
+          "width": 313,
+          "height": 64,
+          "fills": [],
+          "clipContent": false,
+          "componentId": "tx",
+          "overrides": {
+           "tx-icon": {
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#dbeafe"
+             }
+            ]
+           },
+           "tx-initial": {
+            "characters": "DB",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#2563eb"
+             }
+            ]
+           },
+           "tx-name": {
+            "characters": "Deutsche Bahn"
+           },
+           "tx-detail": {
+            "characters": "Reisen · 27. Mai"
+           },
+           "tx-amount": {
+            "characters": "−39,90 €",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          },
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         }
+        ],
+        "fillStyleId": "c-surface",
+        "cornerRadius": 20,
+        "effects": [
+         {
+          "type": "dropShadow",
+          "color": "#0f172a",
+          "opacity": 0.08,
+          "x": 0,
+          "y": 8,
+          "blur": 24,
+          "spread": -6
+         }
+        ],
+        "effectStyleId": "e-card",
+        "layout": {
+         "mode": "vertical",
+         "gap": 0,
+         "padding": [
+          4,
+          16,
+          4,
+          16
+         ],
+         "align": "start",
+         "crossAlign": "stretch",
+         "wrap": false
+        },
+        "sizing": {
+         "horizontal": "fixed",
+         "vertical": "hug"
+        }
+       },
+       {
+        "id": "overview-tabs",
+        "type": "frame",
+        "name": "Tab-Leiste",
+        "x": 0,
+        "y": 768,
+        "width": 393,
+        "height": 84,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ],
+        "children": [
+         {
+          "id": "overview-tab-1",
+          "type": "frame",
+          "name": "Tab/Start",
+          "x": 24,
+          "y": 10,
+          "width": 56,
+          "height": 44,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-tab-1-icon",
+            "type": "path",
+            "name": "Symbol",
+            "x": 16,
+            "y": 0,
+            "width": 24,
+            "height": 24,
+            "path": {
+             "d": "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z",
+             "w": 24,
+             "h": 24
+            },
+            "strokes": [
+             {
+              "type": "solid",
+              "color": "#0f766e"
+             }
+            ],
+            "strokeWidth": 2
+           },
+           {
+            "id": "overview-tab-1-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 28,
+            "width": 56,
+            "height": 16,
+            "characters": "Start",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 11,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f766e"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 4,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         },
+         {
+          "id": "overview-tab-2",
+          "type": "frame",
+          "name": "Tab/Karten",
+          "x": 120.33333333333334,
+          "y": 10,
+          "width": 56,
+          "height": 44,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-tab-2-icon",
+            "type": "path",
+            "name": "Symbol",
+            "x": 16,
+            "y": 0,
+            "width": 24,
+            "height": 24,
+            "path": {
+             "d": "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4",
+             "w": 24,
+             "h": 24
+            },
+            "strokes": [
+             {
+              "type": "solid",
+              "color": "#94a3b8"
+             }
+            ],
+            "strokeWidth": 2
+           },
+           {
+            "id": "overview-tab-2-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 28,
+            "width": 56,
+            "height": 16,
+            "characters": "Karten",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 11,
+             "fontWeight": 500,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#94a3b8"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 4,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         },
+         {
+          "id": "overview-tab-3",
+          "type": "frame",
+          "name": "Tab/Statistik",
+          "x": 216.66666666666669,
+          "y": 10,
+          "width": 56,
+          "height": 44,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-tab-3-icon",
+            "type": "path",
+            "name": "Symbol",
+            "x": 16,
+            "y": 0,
+            "width": 24,
+            "height": 24,
+            "path": {
+             "d": "M5 20V11M12 20V5M19 20v-6",
+             "w": 24,
+             "h": 24
+            },
+            "strokes": [
+             {
+              "type": "solid",
+              "color": "#94a3b8"
+             }
+            ],
+            "strokeWidth": 2
+           },
+           {
+            "id": "overview-tab-3-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 28,
+            "width": 56,
+            "height": 16,
+            "characters": "Statistik",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 11,
+             "fontWeight": 500,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#94a3b8"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 4,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         },
+         {
+          "id": "overview-tab-4",
+          "type": "frame",
+          "name": "Tab/Profil",
+          "x": 313,
+          "y": 10,
+          "width": 56,
+          "height": 44,
+          "fills": [],
+          "children": [
+           {
+            "id": "overview-tab-4-icon",
+            "type": "path",
+            "name": "Symbol",
+            "x": 16,
+            "y": 0,
+            "width": 24,
+            "height": 24,
+            "path": {
+             "d": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0",
+             "w": 24,
+             "h": 24
+            },
+            "strokes": [
+             {
+              "type": "solid",
+              "color": "#94a3b8"
+             }
+            ],
+            "strokeWidth": 2
+           },
+           {
+            "id": "overview-tab-4-label",
+            "type": "text",
+            "name": "Beschriftung",
+            "x": 0,
+            "y": 28,
+            "width": 56,
+            "height": 16,
+            "characters": "Profil",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 11,
+             "fontWeight": 500,
+             "italic": false,
+             "lineHeight": 16,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#94a3b8"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "layout": {
+           "mode": "vertical",
+           "gap": 4,
+           "padding": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "align": "start",
+           "crossAlign": "center",
+           "wrap": false
+          }
+         }
+        ],
+        "strokes": [
+         {
+          "type": "solid",
+          "color": "#e2e8f0"
+         }
+        ],
+        "strokeWidth": 1,
+        "strokeAlign": "inside",
+        "layout": {
+         "mode": "horizontal",
+         "gap": 0,
+         "padding": [
+          10,
+          24,
+          24,
+          24
+         ],
+         "align": "space-between",
+         "crossAlign": "start",
+         "wrap": false
+        },
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "bottom"
+        }
+       },
+       {
+        "id": "overview-home",
+        "type": "rect",
+        "name": "Home-Indikator",
+        "x": 130,
+        "y": 838,
+        "width": 133,
+        "height": 5,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "cornerRadius": 3,
+        "constraints": {
+         "horizontal": "center",
+         "vertical": "bottom"
+        }
+       }
+      ],
+      "fillStyleId": "c-canvas"
+     },
+     {
+      "id": "transfer",
+      "type": "frame",
+      "name": "Überweisen",
+      "x": 946,
+      "y": 0,
+      "width": 393,
+      "height": 852,
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#ffffff"
+       }
+      ],
+      "children": [
+       {
+        "id": "transfer-status",
+        "type": "frame",
+        "name": "Statusleiste",
+        "x": 0,
+        "y": 0,
+        "width": 393,
+        "height": 54,
+        "fills": [],
+        "children": [
+         {
+          "id": "transfer-status-time",
+          "type": "text",
+          "name": "Uhrzeit",
+          "x": 21,
+          "y": 16,
+          "width": 70,
+          "height": 22,
+          "characters": "9:41",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 17,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 22,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ]
+         },
+         {
+          "id": "transfer-status-signal-1",
+          "type": "rect",
+          "name": "Signal",
+          "x": 293,
+          "y": 27,
+          "width": 3,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "transfer-status-signal-2",
+          "type": "rect",
+          "name": "Signal",
+          "x": 298,
+          "y": 25,
+          "width": 3,
+          "height": 6,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "transfer-status-signal-3",
+          "type": "rect",
+          "name": "Signal",
+          "x": 303,
+          "y": 23,
+          "width": 3,
+          "height": 8,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "transfer-status-signal-4",
+          "type": "rect",
+          "name": "Signal",
+          "x": 308,
+          "y": 21,
+          "width": 3,
+          "height": 10,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "transfer-status-wifi",
+          "type": "path",
+          "name": "WLAN",
+          "x": 315,
+          "y": 20,
+          "width": 16,
+          "height": 11,
+          "path": {
+           "d": "M1 4.2a10.5 10.5 0 0 1 14 0M3.7 7.2a6.4 6.4 0 0 1 8.6 0M6.4 10.2a2.4 2.4 0 0 1 3.2 0",
+           "w": 16,
+           "h": 11
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "strokeWidth": 1.8
+         },
+         {
+          "id": "transfer-status-battery",
+          "type": "rect",
+          "name": "Akku",
+          "x": 335,
+          "y": 18,
+          "width": 25,
+          "height": 13,
+          "fills": [],
+          "cornerRadius": 4,
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a",
+            "opacity": 0.35
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside"
+         },
+         {
+          "id": "transfer-status-level",
+          "type": "rect",
+          "name": "Ladestand",
+          "x": 337,
+          "y": 20,
+          "width": 21,
+          "height": 9,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 2.5
+         },
+         {
+          "id": "transfer-status-cap",
+          "type": "rect",
+          "name": "Pol",
+          "x": 361.5,
+          "y": 22.5,
+          "width": 1.5,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1,
+          "opacity": 0.4
+         }
+        ],
+        "clipContent": false,
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "top"
+        }
+       },
+       {
+        "id": "transfer-back",
+        "type": "frame",
+        "name": "Zurück",
+        "x": 16,
+        "y": 62,
+        "width": 40,
+        "height": 40,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#f4f7f9"
+         }
+        ],
+        "children": [
+         {
+          "id": "transfer-back-glyph",
+          "type": "path",
+          "name": "Symbol",
+          "x": 8,
+          "y": 8,
+          "width": 24,
+          "height": 24,
+          "path": {
+           "d": "M15 6l-6 6 6 6",
+           "w": 24,
+           "h": 24
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "strokeWidth": 2
+         }
+        ],
+        "cornerRadius": 20,
+        "prototype": {
+         "interactions": [
+          {
+           "trigger": "click",
+           "action": "back",
+           "targetId": null,
+           "transition": "slideRight",
+           "duration": 300
+          }
+         ]
+        }
+       },
+       {
+        "id": "transfer-title",
+        "type": "text",
+        "name": "Titel",
+        "x": 64,
+        "y": 70,
+        "width": 265,
+        "height": 24,
+        "characters": "Geld senden",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 18,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 24,
+         "letterSpacing": -0.2,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "textStyleId": "t-heading"
+       },
+       {
+        "id": "transfer-recipient",
+        "type": "frame",
+        "name": "Empfänger",
+        "x": 24,
+        "y": 128,
+        "width": 345,
+        "height": 72,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#f4f7f9"
+         }
+        ],
+        "children": [
+         {
+          "id": "transfer-recipient-avatar",
+          "type": "frame",
+          "name": "Avatar",
+          "x": 14,
+          "y": 14,
+          "width": 44,
+          "height": 44,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ede9fe"
+           }
+          ],
+          "children": [
+           {
+            "id": "transfer-recipient-initials",
+            "type": "text",
+            "name": "Initialen",
+            "x": 0,
+            "y": 12,
+            "width": 44,
+            "height": 20,
+            "characters": "LK",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 15,
+             "fontWeight": 700,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "center",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#7c3aed"
+             }
+            ]
+           }
+          ],
+          "cornerRadius": 22
+         },
+         {
+          "id": "transfer-recipient-name",
+          "type": "text",
+          "name": "Name",
+          "x": 70,
+          "y": 15,
+          "width": 190,
+          "height": 22,
+          "characters": "Lena Krüger",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 16,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 22,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ]
+         },
+         {
+          "id": "transfer-recipient-iban",
+          "type": "text",
+          "name": "IBAN",
+          "x": 70,
+          "y": 39,
+          "width": 220,
+          "height": 18,
+          "characters": "DE21 5001 0517 •••• 3906",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 13,
+           "fontWeight": 400,
+           "italic": false,
+           "lineHeight": 18,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#64748b"
+           }
+          ]
+         },
+         {
+          "id": "transfer-recipient-change",
+          "type": "text",
+          "name": "Ändern",
+          "x": 251,
+          "y": 26,
+          "width": 80,
+          "height": 20,
+          "characters": "Ändern",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 14,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 20,
+           "letterSpacing": 0,
+           "align": "right",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f766e"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 18
+       },
+       {
+        "id": "transfer-amount-label",
+        "type": "text",
+        "name": "Betrag",
+        "x": 24,
+        "y": 236,
+        "width": 345,
+        "height": 16,
+        "characters": "BETRAG",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 12,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 16,
+         "letterSpacing": 1.2,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#64748b"
+         }
+        ],
+        "textStyleId": "t-caption"
+       },
+       {
+        "id": "transfer-amount",
+        "type": "text",
+        "name": "Summe",
+        "x": 24,
+        "y": 256,
+        "width": 345,
+        "height": 52,
+        "characters": "120,00 €",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 44,
+         "fontWeight": 700,
+         "italic": false,
+         "lineHeight": 52,
+         "letterSpacing": -1,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "textStyleId": "t-amount"
+       },
+       {
+        "id": "transfer-available",
+        "type": "text",
+        "name": "Verfügbar",
+        "x": 24,
+        "y": 312,
+        "width": 345,
+        "height": 20,
+        "characters": "Verfügbar: 4.218,56 €",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 14,
+         "fontWeight": 400,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#64748b"
+         }
+        ],
+        "textStyleId": "t-small"
+       },
+       {
+        "id": "transfer-chips",
+        "type": "frame",
+        "name": "Beträge",
+        "x": 24,
+        "y": 356,
+        "width": 345,
+        "height": 36,
+        "fills": [],
+        "children": [
+         {
+          "id": "transfer-chip-1",
+          "type": "instance",
+          "name": "Chip 50 €",
+          "x": 0,
+          "y": 0,
+          "width": 78,
+          "height": 36,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#e2e8f0"
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside",
+          "cornerRadius": 18,
+          "clipContent": true,
+          "componentId": "chip",
+          "overrides": {
+           "chip-label": {
+            "characters": "50 €"
+           }
+          }
+         },
+         {
+          "id": "transfer-chip-2",
+          "type": "instance",
+          "name": "Chip 120 €",
+          "x": 89,
+          "y": 0,
+          "width": 78,
+          "height": 36,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f766e"
+           }
+          ],
+          "strokes": [],
+          "strokeWidth": 1,
+          "strokeAlign": "inside",
+          "cornerRadius": 18,
+          "clipContent": true,
+          "componentId": "chip",
+          "overrides": {
+           "chip-label": {
+            "characters": "120 €",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#ffffff"
+             }
+            ]
+           }
+          }
+         },
+         {
+          "id": "transfer-chip-3",
+          "type": "instance",
+          "name": "Chip 250 €",
+          "x": 178,
+          "y": 0,
+          "width": 78,
+          "height": 36,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#e2e8f0"
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside",
+          "cornerRadius": 18,
+          "clipContent": true,
+          "componentId": "chip",
+          "overrides": {
+           "chip-label": {
+            "characters": "250 €"
+           }
+          }
+         },
+         {
+          "id": "transfer-chip-4",
+          "type": "instance",
+          "name": "Chip Andere",
+          "x": 267,
+          "y": 0,
+          "width": 78,
+          "height": 36,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#e2e8f0"
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside",
+          "cornerRadius": 18,
+          "clipContent": true,
+          "componentId": "chip",
+          "overrides": {
+           "chip-label": {
+            "characters": "Andere"
+           }
+          }
+         }
+        ],
+        "clipContent": false,
+        "layout": {
+         "mode": "horizontal",
+         "gap": 0,
+         "padding": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "align": "space-between",
+         "crossAlign": "center",
+         "wrap": false
+        },
+        "sizing": {
+         "horizontal": "fixed",
+         "vertical": "hug"
+        }
+       },
+       {
+        "id": "transfer-ref-label",
+        "type": "text",
+        "name": "Verwendungszweck",
+        "x": 24,
+        "y": 424,
+        "width": 345,
+        "height": 20,
+        "characters": "Verwendungszweck",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 14,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "left",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ]
+       },
+       {
+        "id": "transfer-ref",
+        "type": "frame",
+        "name": "Feld",
+        "x": 24,
+        "y": 450,
+        "width": 345,
+        "height": 52,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ],
+        "children": [
+         {
+          "id": "transfer-ref-value",
+          "type": "text",
+          "name": "Wert",
+          "x": 16,
+          "y": 14,
+          "width": 313,
+          "height": 24,
+          "characters": "Konzertkarten Freitag",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 16,
+           "fontWeight": 400,
+           "italic": false,
+           "lineHeight": 24,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "textStyleId": "t-body"
+         }
+        ],
+        "cornerRadius": 14,
+        "strokes": [
+         {
+          "type": "solid",
+          "color": "#e2e8f0"
+         }
+        ],
+        "strokeWidth": 1,
+        "strokeAlign": "inside"
+       },
+       {
+        "id": "transfer-instant",
+        "type": "text",
+        "name": "Echtzeit",
+        "x": 24,
+        "y": 534,
+        "width": 260,
+        "height": 22,
+        "characters": "Echtzeit-Überweisung",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 16,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 22,
+         "letterSpacing": 0,
+         "align": "left",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ]
+       },
+       {
+        "id": "transfer-instant-hint",
+        "type": "text",
+        "name": "Hinweis",
+        "x": 24,
+        "y": 558,
+        "width": 260,
+        "height": 18,
+        "characters": "Kommt in Sekunden an · kostenlos",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 13,
+         "fontWeight": 400,
+         "italic": false,
+         "lineHeight": 18,
+         "letterSpacing": 0,
+         "align": "left",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#64748b"
+         }
+        ]
+       },
+       {
+        "id": "transfer-toggle",
+        "type": "frame",
+        "name": "Schalter",
+        "x": 317,
+        "y": 539,
+        "width": 52,
+        "height": 32,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f766e"
+         }
+        ],
+        "children": [
+         {
+          "id": "transfer-toggle-knob",
+          "type": "ellipse",
+          "name": "Knopf",
+          "x": 23,
+          "y": 3,
+          "width": 26,
+          "height": 26,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "effects": [
+           {
+            "type": "dropShadow",
+            "color": "#0f172a",
+            "opacity": 0.2,
+            "x": 0,
+            "y": 2,
+            "blur": 6,
+            "spread": 0
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 16
+       },
+       {
+        "id": "transfer-send",
+        "type": "instance",
+        "name": "Senden",
+        "x": 24,
+        "y": 742,
+        "width": 345,
+        "height": 52,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f766e"
+         }
+        ],
+        "cornerRadius": 16,
+        "effects": [
+         {
+          "type": "dropShadow",
+          "color": "#0f766e",
+          "opacity": 0.35,
+          "x": 0,
+          "y": 12,
+          "blur": 28,
+          "spread": -8
+         }
+        ],
+        "fillStyleId": "c-primary",
+        "effectStyleId": "e-raised",
+        "clipContent": true,
+        "componentId": "btn-primary",
+        "overrides": {
+         "btn-primary-label": {
+          "characters": "120,00 € senden"
+         }
+        },
+        "prototype": {
+         "interactions": [
+          {
+           "trigger": "click",
+           "action": "navigate",
+           "targetId": "done",
+           "transition": "slideUp",
+           "duration": 350
+          }
+         ]
+        }
+       },
+       {
+        "id": "transfer-home",
+        "type": "rect",
+        "name": "Home-Indikator",
+        "x": 130,
+        "y": 838,
+        "width": 133,
+        "height": 5,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "cornerRadius": 3,
+        "constraints": {
+         "horizontal": "center",
+         "vertical": "bottom"
+        }
+       }
+      ]
+     },
+     {
+      "id": "done",
+      "type": "frame",
+      "name": "Gesendet",
+      "x": 1419,
+      "y": 0,
+      "width": 393,
+      "height": 852,
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#ffffff"
+       }
+      ],
+      "children": [
+       {
+        "id": "done-glow",
+        "type": "ellipse",
+        "name": "Schein",
+        "x": -60,
+        "y": -110,
+        "width": 513,
+        "height": 440,
+        "fills": [
+         {
+          "type": "radial",
+          "stops": [
+           {
+            "pos": 0,
+            "color": "#d1fae5",
+            "opacity": 1
+           },
+           {
+            "pos": 1,
+            "color": "#ffffff",
+            "opacity": 0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "done-status",
+        "type": "frame",
+        "name": "Statusleiste",
+        "x": 0,
+        "y": 0,
+        "width": 393,
+        "height": 54,
+        "fills": [],
+        "children": [
+         {
+          "id": "done-status-time",
+          "type": "text",
+          "name": "Uhrzeit",
+          "x": 21,
+          "y": 16,
+          "width": 70,
+          "height": 22,
+          "characters": "9:41",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 17,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 22,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ]
+         },
+         {
+          "id": "done-status-signal-1",
+          "type": "rect",
+          "name": "Signal",
+          "x": 293,
+          "y": 27,
+          "width": 3,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "done-status-signal-2",
+          "type": "rect",
+          "name": "Signal",
+          "x": 298,
+          "y": 25,
+          "width": 3,
+          "height": 6,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "done-status-signal-3",
+          "type": "rect",
+          "name": "Signal",
+          "x": 303,
+          "y": 23,
+          "width": 3,
+          "height": 8,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "done-status-signal-4",
+          "type": "rect",
+          "name": "Signal",
+          "x": 308,
+          "y": 21,
+          "width": 3,
+          "height": 10,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1
+         },
+         {
+          "id": "done-status-wifi",
+          "type": "path",
+          "name": "WLAN",
+          "x": 315,
+          "y": 20,
+          "width": 16,
+          "height": 11,
+          "path": {
+           "d": "M1 4.2a10.5 10.5 0 0 1 14 0M3.7 7.2a6.4 6.4 0 0 1 8.6 0M6.4 10.2a2.4 2.4 0 0 1 3.2 0",
+           "w": 16,
+           "h": 11
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "strokeWidth": 1.8
+         },
+         {
+          "id": "done-status-battery",
+          "type": "rect",
+          "name": "Akku",
+          "x": 335,
+          "y": 18,
+          "width": 25,
+          "height": 13,
+          "fills": [],
+          "cornerRadius": 4,
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#0f172a",
+            "opacity": 0.35
+           }
+          ],
+          "strokeWidth": 1,
+          "strokeAlign": "inside"
+         },
+         {
+          "id": "done-status-level",
+          "type": "rect",
+          "name": "Ladestand",
+          "x": 337,
+          "y": 20,
+          "width": 21,
+          "height": 9,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 2.5
+         },
+         {
+          "id": "done-status-cap",
+          "type": "rect",
+          "name": "Pol",
+          "x": 361.5,
+          "y": 22.5,
+          "width": 1.5,
+          "height": 4,
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "cornerRadius": 1,
+          "opacity": 0.4
+         }
+        ],
+        "clipContent": false,
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "top"
+        }
+       },
+       {
+        "id": "done-badge",
+        "type": "frame",
+        "name": "Erfolg",
+        "x": 148.5,
+        "y": 168,
+        "width": 96,
+        "height": 96,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#059669"
+         }
+        ],
+        "children": [
+         {
+          "id": "done-check",
+          "type": "path",
+          "name": "Haken",
+          "x": 24,
+          "y": 24,
+          "width": 48,
+          "height": 48,
+          "path": {
+           "d": "M5 12.5l4.5 4.5L19 7",
+           "w": 24,
+           "h": 24
+          },
+          "strokes": [
+           {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          ],
+          "strokeWidth": 2.4
+         }
+        ],
+        "cornerRadius": 48,
+        "effects": [
+         {
+          "type": "dropShadow",
+          "color": "#059669",
+          "opacity": 0.35,
+          "x": 0,
+          "y": 12,
+          "blur": 28,
+          "spread": -8
+         }
+        ]
+       },
+       {
+        "id": "done-title",
+        "type": "text",
+        "name": "Titel",
+        "x": 24,
+        "y": 296,
+        "width": 345,
+        "height": 34,
+        "characters": "Geld gesendet",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 28,
+         "fontWeight": 700,
+         "italic": false,
+         "lineHeight": 34,
+         "letterSpacing": -0.5,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ]
+       },
+       {
+        "id": "done-text",
+        "type": "text",
+        "name": "Text",
+        "x": 24,
+        "y": 338,
+        "width": 345,
+        "height": 24,
+        "characters": "120,00 € sind unterwegs zu Lena Krüger.",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 16,
+         "fontWeight": 400,
+         "italic": false,
+         "lineHeight": 24,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#64748b"
+         }
+        ]
+       },
+       {
+        "id": "done-details",
+        "type": "frame",
+        "name": "Details",
+        "x": 24,
+        "y": 400,
+        "width": 345,
+        "height": 196,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#f4f7f9"
+         }
+        ],
+        "children": [
+         {
+          "id": "done-row-1",
+          "type": "frame",
+          "name": "Empfänger",
+          "x": 20,
+          "y": 8,
+          "width": 305,
+          "height": 45,
+          "fills": [],
+          "children": [
+           {
+            "id": "done-row-1-key",
+            "type": "text",
+            "name": "Bezeichnung",
+            "x": 0,
+            "y": 12,
+            "width": 120,
+            "height": 20,
+            "characters": "Empfänger",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 400,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "left",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#64748b"
+             }
+            ]
+           },
+           {
+            "id": "done-row-1-value",
+            "type": "text",
+            "name": "Wert",
+            "x": 125,
+            "y": 12,
+            "width": 180,
+            "height": 20,
+            "characters": "Lena Krüger",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "right",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           },
+           {
+            "id": "done-row-1-line",
+            "type": "rect",
+            "name": "Linie",
+            "x": 0,
+            "y": 44,
+            "width": 305,
+            "height": 1,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#e2e8f0"
+             }
+            ],
+            "constraints": {
+             "horizontal": "stretch",
+             "vertical": "bottom"
+            }
+           }
+          ],
+          "clipContent": false,
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         },
+         {
+          "id": "done-row-2",
+          "type": "frame",
+          "name": "Betrag",
+          "x": 20,
+          "y": 53,
+          "width": 305,
+          "height": 45,
+          "fills": [],
+          "children": [
+           {
+            "id": "done-row-2-key",
+            "type": "text",
+            "name": "Bezeichnung",
+            "x": 0,
+            "y": 12,
+            "width": 120,
+            "height": 20,
+            "characters": "Betrag",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 400,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "left",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#64748b"
+             }
+            ]
+           },
+           {
+            "id": "done-row-2-value",
+            "type": "text",
+            "name": "Wert",
+            "x": 125,
+            "y": 12,
+            "width": 180,
+            "height": 20,
+            "characters": "120,00 €",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "right",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           },
+           {
+            "id": "done-row-2-line",
+            "type": "rect",
+            "name": "Linie",
+            "x": 0,
+            "y": 44,
+            "width": 305,
+            "height": 1,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#e2e8f0"
+             }
+            ],
+            "constraints": {
+             "horizontal": "stretch",
+             "vertical": "bottom"
+            }
+           }
+          ],
+          "clipContent": false,
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         },
+         {
+          "id": "done-row-3",
+          "type": "frame",
+          "name": "Ausführung",
+          "x": 20,
+          "y": 98,
+          "width": 305,
+          "height": 45,
+          "fills": [],
+          "children": [
+           {
+            "id": "done-row-3-key",
+            "type": "text",
+            "name": "Bezeichnung",
+            "x": 0,
+            "y": 12,
+            "width": 120,
+            "height": 20,
+            "characters": "Ausführung",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 400,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "left",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#64748b"
+             }
+            ]
+           },
+           {
+            "id": "done-row-3-value",
+            "type": "text",
+            "name": "Wert",
+            "x": 125,
+            "y": 12,
+            "width": 180,
+            "height": 20,
+            "characters": "Echtzeit · heute, 10:42",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "right",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           },
+           {
+            "id": "done-row-3-line",
+            "type": "rect",
+            "name": "Linie",
+            "x": 0,
+            "y": 44,
+            "width": 305,
+            "height": 1,
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#e2e8f0"
+             }
+            ],
+            "constraints": {
+             "horizontal": "stretch",
+             "vertical": "bottom"
+            }
+           }
+          ],
+          "clipContent": false,
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         },
+         {
+          "id": "done-row-4",
+          "type": "frame",
+          "name": "Referenz",
+          "x": 20,
+          "y": 143,
+          "width": 305,
+          "height": 45,
+          "fills": [],
+          "children": [
+           {
+            "id": "done-row-4-key",
+            "type": "text",
+            "name": "Bezeichnung",
+            "x": 0,
+            "y": 12,
+            "width": 120,
+            "height": 20,
+            "characters": "Referenz",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 400,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "left",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#64748b"
+             }
+            ]
+           },
+           {
+            "id": "done-row-4-value",
+            "type": "text",
+            "name": "Wert",
+            "x": 125,
+            "y": 12,
+            "width": 180,
+            "height": 20,
+            "characters": "LUM-2406-8841",
+            "text": {
+             "fontFamily": "Inter",
+             "fontSize": 14,
+             "fontWeight": 600,
+             "italic": false,
+             "lineHeight": 20,
+             "letterSpacing": 0,
+             "align": "right",
+             "decoration": "none",
+             "case": "none"
+            },
+            "autoResize": "height",
+            "fills": [
+             {
+              "type": "solid",
+              "color": "#0f172a"
+             }
+            ]
+           }
+          ],
+          "clipContent": false,
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "fixed"
+          }
+         }
+        ],
+        "cornerRadius": 20,
+        "layout": {
+         "mode": "vertical",
+         "gap": 0,
+         "padding": [
+          8,
+          20,
+          8,
+          20
+         ],
+         "align": "start",
+         "crossAlign": "stretch",
+         "wrap": false
+        },
+        "sizing": {
+         "horizontal": "fixed",
+         "vertical": "hug"
+        }
+       },
+       {
+        "id": "done-ok",
+        "type": "instance",
+        "name": "Fertig",
+        "x": 24,
+        "y": 682,
+        "width": 345,
+        "height": 52,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f766e"
+         }
+        ],
+        "cornerRadius": 16,
+        "effects": [
+         {
+          "type": "dropShadow",
+          "color": "#0f766e",
+          "opacity": 0.35,
+          "x": 0,
+          "y": 12,
+          "blur": 28,
+          "spread": -8
+         }
+        ],
+        "fillStyleId": "c-primary",
+        "effectStyleId": "e-raised",
+        "clipContent": true,
+        "componentId": "btn-primary",
+        "overrides": {
+         "btn-primary-label": {
+          "characters": "Fertig"
+         }
+        },
+        "prototype": {
+         "interactions": [
+          {
+           "trigger": "click",
+           "action": "navigate",
+           "targetId": "overview",
+           "transition": "dissolve",
+           "duration": 300
+          }
+         ]
+        }
+       },
+       {
+        "id": "done-share",
+        "type": "instance",
+        "name": "Beleg teilen",
+        "x": 24,
+        "y": 746,
+        "width": 345,
+        "height": 52,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ],
+        "strokes": [
+         {
+          "type": "solid",
+          "color": "#e2e8f0"
+         }
+        ],
+        "strokeWidth": 1.5,
+        "strokeAlign": "inside",
+        "cornerRadius": 16,
+        "clipContent": true,
+        "componentId": "btn-secondary",
+        "overrides": {
+         "btn-secondary-label": {
+          "characters": "Beleg teilen"
+         }
+        }
+       },
+       {
+        "id": "done-home",
+        "type": "rect",
+        "name": "Home-Indikator",
+        "x": 130,
+        "y": 838,
+        "width": 133,
+        "height": 5,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "cornerRadius": 3,
+        "constraints": {
+         "horizontal": "center",
+         "vertical": "bottom"
+        }
+       }
+      ]
+     }
+    ],
+    "startFrameId": "unlock"
+   },
+   {
+    "id": "page-components",
+    "name": "Komponenten",
+    "background": "#e6ecf0",
+    "children": [
+     {
+      "id": "components-title",
+      "type": "text",
+      "name": "Titel",
+      "x": 0,
+      "y": -64,
+      "width": 345,
+      "height": 36,
+      "characters": "Komponenten",
+      "text": {
+       "fontFamily": "Inter",
+       "fontSize": 30,
+       "fontWeight": 700,
+       "italic": false,
+       "lineHeight": 36,
+       "letterSpacing": -0.5,
+       "align": "left",
+       "decoration": "none",
+       "case": "none"
+      },
+      "autoResize": "height",
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#0f172a"
+       }
+      ]
+     },
+     {
+      "id": "btn-primary",
+      "type": "component",
+      "name": "Button/Primär",
+      "x": 0,
+      "y": 0,
+      "width": 345,
+      "height": 52,
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#0f766e"
+       }
+      ],
+      "fillStyleId": "c-primary",
+      "effects": [
+       {
+        "type": "dropShadow",
+        "color": "#0f766e",
+        "opacity": 0.35,
+        "x": 0,
+        "y": 12,
+        "blur": 28,
+        "spread": -8
+       }
+      ],
+      "effectStyleId": "e-raised",
+      "cornerRadius": 16,
+      "clipContent": true,
+      "layout": {
+       "mode": "horizontal",
+       "gap": 8,
+       "padding": [
+        14,
+        24,
+        14,
+        24
+       ],
+       "align": "center",
+       "crossAlign": "center",
+       "wrap": false
+      },
+      "sizing": {
+       "horizontal": "fixed",
+       "vertical": "fixed"
+      },
+      "children": [
+       {
+        "id": "btn-primary-label",
+        "type": "text",
+        "name": "Beschriftung",
+        "x": 24,
+        "y": 14,
+        "width": 297,
+        "height": 24,
+        "characters": "Weiter",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 16,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 24,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        ],
+        "textStyleId": "t-button",
+        "sizing": {
+         "horizontal": "fill",
+         "vertical": "hug"
+        },
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "center"
+        }
+       }
+      ]
+     },
+     {
+      "id": "btn-secondary",
+      "type": "component",
+      "name": "Button/Sekundär",
+      "x": 0,
+      "y": 92,
+      "width": 345,
+      "height": 52,
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#ffffff"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "solid",
+        "color": "#e2e8f0"
+       }
+      ],
+      "strokeWidth": 1.5,
+      "strokeAlign": "inside",
+      "cornerRadius": 16,
+      "clipContent": true,
+      "layout": {
+       "mode": "horizontal",
+       "gap": 8,
+       "padding": [
+        14,
+        24,
+        14,
+        24
+       ],
+       "align": "center",
+       "crossAlign": "center",
+       "wrap": false
+      },
+      "sizing": {
+       "horizontal": "fixed",
+       "vertical": "fixed"
+      },
+      "children": [
+       {
+        "id": "btn-secondary-label",
+        "type": "text",
+        "name": "Beschriftung",
+        "x": 24,
+        "y": 14,
+        "width": 297,
+        "height": 24,
+        "characters": "Abbrechen",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 16,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 24,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "textStyleId": "t-button",
+        "sizing": {
+         "horizontal": "fill",
+         "vertical": "hug"
+        },
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "center"
+        }
+       }
+      ]
+     },
+     {
+      "id": "tx",
+      "type": "component",
+      "name": "Umsatz",
+      "x": 0,
+      "y": 184,
+      "width": 313,
+      "height": 64,
+      "fills": [],
+      "clipContent": false,
+      "layout": {
+       "mode": "horizontal",
+       "gap": 12,
+       "padding": [
+        12,
+        0,
+        12,
+        0
+       ],
+       "align": "start",
+       "crossAlign": "center",
+       "wrap": false
+      },
+      "sizing": {
+       "horizontal": "fixed",
+       "vertical": "fixed"
+      },
+      "children": [
+       {
+        "id": "tx-icon",
+        "type": "frame",
+        "name": "Symbol",
+        "x": 0,
+        "y": 12,
+        "width": 40,
+        "height": 40,
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#ccfbf1"
+         }
+        ],
+        "children": [
+         {
+          "id": "tx-initial",
+          "type": "text",
+          "name": "Initialen",
+          "x": 0,
+          "y": 10,
+          "width": 40,
+          "height": 20,
+          "characters": "L",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 14,
+           "fontWeight": 700,
+           "italic": false,
+           "lineHeight": 20,
+           "letterSpacing": 0,
+           "align": "center",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f766e"
+           }
+          ]
+         }
+        ],
+        "cornerRadius": 20,
+        "constraints": {
+         "horizontal": "left",
+         "vertical": "center"
+        }
+       },
+       {
+        "id": "tx-text",
+        "type": "frame",
+        "name": "Text",
+        "x": 52,
+        "y": 12,
+        "width": 149,
+        "height": 40,
+        "fills": [],
+        "children": [
+         {
+          "id": "tx-name",
+          "type": "text",
+          "name": "Name",
+          "x": 0,
+          "y": 0,
+          "width": 149,
+          "height": 20,
+          "characters": "Empfänger",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 15,
+           "fontWeight": 600,
+           "italic": false,
+           "lineHeight": 20,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#0f172a"
+           }
+          ],
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "hug"
+          }
+         },
+         {
+          "id": "tx-detail",
+          "type": "text",
+          "name": "Detail",
+          "x": 0,
+          "y": 22,
+          "width": 149,
+          "height": 18,
+          "characters": "Kategorie · Datum",
+          "text": {
+           "fontFamily": "Inter",
+           "fontSize": 13,
+           "fontWeight": 400,
+           "italic": false,
+           "lineHeight": 18,
+           "letterSpacing": 0,
+           "align": "left",
+           "decoration": "none",
+           "case": "none"
+          },
+          "autoResize": "height",
+          "fills": [
+           {
+            "type": "solid",
+            "color": "#64748b"
+           }
+          ],
+          "sizing": {
+           "horizontal": "fill",
+           "vertical": "hug"
+          }
+         }
+        ],
+        "clipContent": false,
+        "layout": {
+         "mode": "vertical",
+         "gap": 2,
+         "padding": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "align": "start",
+         "crossAlign": "stretch",
+         "wrap": false
+        },
+        "sizing": {
+         "horizontal": "fill",
+         "vertical": "hug"
+        },
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "center"
+        }
+       },
+       {
+        "id": "tx-amount",
+        "type": "text",
+        "name": "Betrag",
+        "x": 213,
+        "y": 22,
+        "width": 100,
+        "height": 20,
+        "characters": "0,00 €",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 15,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "right",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "constraints": {
+         "horizontal": "right",
+         "vertical": "center"
+        }
+       }
+      ]
+     },
+     {
+      "id": "chip",
+      "type": "component",
+      "name": "Chip",
+      "x": 0,
+      "y": 288,
+      "width": 78,
+      "height": 36,
+      "fills": [
+       {
+        "type": "solid",
+        "color": "#ffffff"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "solid",
+        "color": "#e2e8f0"
+       }
+      ],
+      "strokeWidth": 1,
+      "strokeAlign": "inside",
+      "cornerRadius": 18,
+      "clipContent": true,
+      "layout": {
+       "mode": "horizontal",
+       "gap": 0,
+       "padding": [
+        8,
+        12,
+        8,
+        12
+       ],
+       "align": "center",
+       "crossAlign": "center",
+       "wrap": false
+      },
+      "sizing": {
+       "horizontal": "fixed",
+       "vertical": "fixed"
+      },
+      "children": [
+       {
+        "id": "chip-label",
+        "type": "text",
+        "name": "Beschriftung",
+        "x": 12,
+        "y": 8,
+        "width": 54,
+        "height": 20,
+        "characters": "50 €",
+        "text": {
+         "fontFamily": "Inter",
+         "fontSize": 14,
+         "fontWeight": 600,
+         "italic": false,
+         "lineHeight": 20,
+         "letterSpacing": 0,
+         "align": "center",
+         "decoration": "none",
+         "case": "none"
+        },
+        "autoResize": "height",
+        "fills": [
+         {
+          "type": "solid",
+          "color": "#0f172a"
+         }
+        ],
+        "sizing": {
+         "horizontal": "fill",
+         "vertical": "hug"
+        },
+        "constraints": {
+         "horizontal": "stretch",
+         "vertical": "center"
+        }
+       }
+      ]
+     }
+    ],
+    "startFrameId": null
+   }
+  ],
+  "styles": {
+   "colors": [
+    {
+     "id": "c-primary",
+     "name": "Marke/Primär",
+     "paint": {
+      "type": "solid",
+      "color": "#0f766e"
+     }
+    },
+    {
+     "id": "c-primary-dark",
+     "name": "Marke/Dunkel",
+     "paint": {
+      "type": "solid",
+      "color": "#134e4a"
+     }
+    },
+    {
+     "id": "c-primary-light",
+     "name": "Marke/Hell",
+     "paint": {
+      "type": "solid",
+      "color": "#14b8a6"
+     }
+    },
+    {
+     "id": "c-primary-soft",
+     "name": "Marke/Zart",
+     "paint": {
+      "type": "solid",
+      "color": "#ccfbf1"
+     }
+    },
+    {
+     "id": "c-positive",
+     "name": "Status/Eingang",
+     "paint": {
+      "type": "solid",
+      "color": "#059669"
+     }
+    },
+    {
+     "id": "c-negative",
+     "name": "Status/Warnung",
+     "paint": {
+      "type": "solid",
+      "color": "#e11d48"
+     }
+    },
+    {
+     "id": "c-ink",
+     "name": "Neutral/Tinte",
+     "paint": {
+      "type": "solid",
+      "color": "#0f172a"
+     }
+    },
+    {
+     "id": "c-muted",
+     "name": "Neutral/Gedämpft",
+     "paint": {
+      "type": "solid",
+      "color": "#64748b"
+     }
+    },
+    {
+     "id": "c-border",
+     "name": "Neutral/Rahmen",
+     "paint": {
+      "type": "solid",
+      "color": "#e2e8f0"
+     }
+    },
+    {
+     "id": "c-surface",
+     "name": "Neutral/Fläche",
+     "paint": {
+      "type": "solid",
+      "color": "#ffffff"
+     }
+    },
+    {
+     "id": "c-canvas",
+     "name": "Neutral/Hintergrund",
+     "paint": {
+      "type": "solid",
+      "color": "#f4f7f9"
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "t-amount",
+     "name": "Zahl/Betrag",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 44,
+      "fontWeight": 700,
+      "italic": false,
+      "lineHeight": 52,
+      "letterSpacing": -1,
+      "align": "center",
+      "decoration": "none",
+      "case": "none"
+     }
+    },
+    {
+     "id": "t-title",
+     "name": "Titel/Groß",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "italic": false,
+      "lineHeight": 32,
+      "letterSpacing": -0.5,
+      "align": "left",
+      "decoration": "none",
+      "case": "none"
+     }
+    },
+    {
+     "id": "t-heading",
+     "name": "Titel/Abschnitt",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "italic": false,
+      "lineHeight": 24,
+      "letterSpacing": -0.2,
+      "align": "left",
+      "decoration": "none",
+      "case": "none"
+     }
+    },
+    {
+     "id": "t-body",
+     "name": "Text/Normal",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "fontWeight": 400,
+      "italic": false,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "align": "left",
+      "decoration": "none",
+      "case": "none"
+     }
+    },
+    {
+     "id": "t-small",
+     "name": "Text/Klein",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": 400,
+      "italic": false,
+      "lineHeight": 20,
+      "letterSpacing": 0,
+      "align": "left",
+      "decoration": "none",
+      "case": "none"
+     }
+    },
+    {
+     "id": "t-button",
+     "name": "Beschriftung/Button",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "fontWeight": 600,
+      "italic": false,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "align": "center",
+      "decoration": "none",
+      "case": "none"
+     }
+    },
+    {
+     "id": "t-caption",
+     "name": "Beschriftung/Klein",
+     "text": {
+      "fontFamily": "Inter",
+      "fontSize": 12,
+      "fontWeight": 600,
+      "italic": false,
+      "lineHeight": 16,
+      "letterSpacing": 0.6,
+      "align": "left",
+      "decoration": "none",
+      "case": "none"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "id": "e-card",
+     "name": "Schatten/Karte",
+     "effects": [
+      {
+       "type": "dropShadow",
+       "color": "#0f172a",
+       "opacity": 0.08,
+       "x": 0,
+       "y": 8,
+       "blur": 24,
+       "spread": -6
+      }
+     ]
+    },
+    {
+     "id": "e-raised",
+     "name": "Schatten/Erhaben",
+     "effects": [
+      {
+       "type": "dropShadow",
+       "color": "#0f766e",
+       "opacity": 0.35,
+       "x": 0,
+       "y": 12,
+       "blur": 28,
+       "spread": -8
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "images": []
+}

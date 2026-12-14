@@ -58,12 +58,12 @@ public sealed partial class TextCatalogTests
 
     [Theory]
     [InlineData("Errors.NotFound.Title")]
-    [InlineData("Catalog.Item.sofaCorner")]
-    [InlineData("Catalog.Room.kids")]
-    [InlineData("Catalog.Floor.herringbone")]
-    [InlineData("Catalog.Opening.windowFloor")]
     [InlineData("Ai.Status.Waiting")]
-    [InlineData("Js.Ai.Working.furnish")]
+    [InlineData("Ai.Action.Test")]
+    [InlineData("Ai.Action.Generate")]
+    [InlineData("Ai.Action.FromImage")]
+    [InlineData("Ai.Action.Edit")]
+    [InlineData("Ai.Step.Warning")]
     [InlineData("About.Channel.Nightly")]
     public void Keys_built_at_run_time_exist(string key) => Assert.True(TextCatalog.Entries.ContainsKey(key), key);
 
@@ -79,20 +79,11 @@ public sealed partial class TextCatalogTests
         => string.Join(',', PlaceholderRegex().Matches(text).Select(m => m.Value).Distinct().Order(StringComparer.Ordinal));
 
     // L["Key"], L["Key", ...], Text.T("Key"), t('Js.Key'), and the keys written as plain strings in a ternary (L[x ? "A.B" : "C.D"]): every quoted Area.Thing of the catalog's areas
-    [GeneratedRegex("""["'](?<key>(Common|Shell|Menu|Settings|Password|Admin|Account|Share|ShareMail|Shared|About|Users|System|Connections|Lists|Landing|Errors|Js|Projects|Floors|Images|Gallery|Overview|Journal|Plan|Editor|Ai|Catalog|Data)\.[A-Za-z0-9.]+)["']""")]
+    [GeneratedRegex("""["'](?<key>(Common|Shell|Menu|Settings|Password|Admin|Account|Share|ShareMail|Shared|About|Users|System|Connections|Lists|Landing|Errors|Js|Projects|Files|Images|Versions|Comments|Journal|Editor|Ai|Data|FileTabs|Overview|Export|Import)\.[A-Za-z0-9.]+)["']""")]
     private static partial Regex KeyRegex();
 
     [GeneratedRegex(@"\{\d+\}")]
     private static partial Regex PlaceholderRegex();
 
-    private static string FindRoot()
-    {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "MatFig.slnx")))
-        {
-            dir = dir.Parent;
-        }
-
-        return dir?.FullName ?? throw new InvalidOperationException("MatFig.slnx not found.");
-    }
+    private static string FindRoot() => PlatformTests.Root();
 }

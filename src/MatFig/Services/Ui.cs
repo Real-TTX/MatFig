@@ -11,8 +11,8 @@ public static partial class Ui
     public const string AppId = "matfig";
     public const string AppName = "MatFig";
 
-    /// <summary>The accent: walnut (white text on it reaches 5.6:1; the nearest app colour, MatGit's bronze, is 0.56 away in OKLab x 10).</summary>
-    public const string Accent = "#8b5e3c";
+    /// <summary>The accent: orchid (white text on it reaches 5.8:1; links on dark surfaces use the light orchid <c>#d3a6f0</c>).</summary>
+    public const string Accent = "#8f3fbf";
 
     [GeneratedRegex("^[a-z0-9-]+$")]
     private static partial Regex NameRegex();
@@ -35,21 +35,19 @@ public static partial class Ui
 
     public static bool IsColour(string? value) => value is not null && ColourRegex().IsMatch(value);
 
-    /// <summary>The logo of the menu and the sign-in: the mark of MatFig (a room seen from above on the accent).</summary>
+    /// <summary>The logo of the menu and the sign-in: the mark of MatFig on the accent.</summary>
     public static IHtmlContent Logo(string size = "md")
-        => new HtmlString($"<span class=\"mat-logo mat-logo--{size} mr-logo\" role=\"img\" aria-label=\"{AppName}\"><svg class=\"mat-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#mat-i-matfig\"></use></svg></span>");
+        => new HtmlString($"<span class=\"mat-logo mat-logo--{size} mf-logo\" role=\"img\" aria-label=\"{AppName}\"><svg class=\"mat-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#mat-i-matfig\"></use></svg></span>");
 
+    /// <summary>The initials of a name: the first letter or digit of the first two words ("Clara (Lumio Bank)" → "CL"), "?" for none.</summary>
     public static string Initials(string name)
     {
-        var letters = string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+        var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(word => new string([.. word.SkipWhile(c => !char.IsLetterOrDigit(c))]))
+            .Where(word => word.Length > 0);
+        var letters = string.Concat(words.Take(2).Select(word => char.ToUpperInvariant(word[0])));
         return letters.Length == 0 ? "?" : letters;
     }
-
-    /// <summary>An area in square metres as it is shown: "18,4 m²".</summary>
-    public static string Area(double m2) => $"{Number(m2, 1)} m²";
-
-    /// <summary>A length in centimetres as it is shown: "4,25 m" from one metre on, else "85 cm".</summary>
-    public static string Length(double cm) => Math.Abs(cm) >= 100 ? $"{Number(cm / 100, 2)} m" : $"{Number(cm, 0)} cm";
 
     /// <summary>A number as it is shown: no decimals when it is whole, one or two otherwise (with the decimal sign of the language).</summary>
     public static string Number(double value, int decimals = 1)

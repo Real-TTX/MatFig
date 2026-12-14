@@ -6,6 +6,7 @@
     ViewData["Crumbs"] = new List<(string, string?)> { (L["Admin.Title"].Value, null), (L["Ai.Title"].Value, null) };
 }
 
+<link rel="stylesheet" href="~/css/ai-admin.css" asp-append-version="true" />
 <partial name="_AiTabs" model='"general"' />
 
 @if (!Model.Available)
@@ -20,33 +21,33 @@
             <div class="mat-card">
                 <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("sparkles")@L["Ai.Tab.General"]</h2></div>
                 <div class="mat-card__body mat-form">
-                    <mr-field name="Enabled" kind="switch" label="@L["Ai.Enabled"]" value="@Model.Enabled.ToString()" hint="@L["Ai.Enabled.Hint"]" />
-                    <mr-field name="Instruction" kind="textarea" label="@L["Ai.Instruction"]" value="@Model.Instruction" rows="6" maxlength="4000" optional placeholder="@Model.DefaultSite" hint="@L["Ai.Instruction.Hint"]" />
-                    <mr-field name="SendProjectDetails" kind="switch" label="@L["Ai.SendDetails"]" value="@Model.SendProjectDetails.ToString()" hint="@L["Ai.SendDetails.Hint"]" />
+                    <mf-field name="Enabled" kind="switch" label="@L["Ai.Enabled"]" value="@Model.Enabled.ToString()" hint="@L["Ai.Enabled.Hint"]" />
+                    <mf-field name="Instruction" kind="textarea" label="@L["Ai.Instruction"]" value="@Model.Instruction" rows="6" maxlength="4000" optional placeholder="@Model.DefaultSite" hint="@L["Ai.Instruction.Hint"]" />
+                    <mf-field name="SendProjectDetails" kind="switch" label="@L["Ai.SendDetails"]" value="@Model.SendProjectDetails.ToString()" hint="@L["Ai.SendDetails.Hint"]" />
                 </div>
             </div>
             <div class="mat-card">
                 <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("layers")@L["Ai.Actions"]</h2></div>
                 <div class="mat-card__body mat-form">
                     <p class="mat-hint">@L[Model.OperatorSet ? "Ai.Operator.Set" : "Ai.Operator.None"]</p>
-                    <mr-field name="SketchInstruction" kind="textarea" label="@L["Ai.Action.Sketch"]" value="@Model.SketchInstruction" rows="2" maxlength="2000" optional />
-                    <mr-field name="FurnishInstruction" kind="textarea" label="@L["Ai.Action.Furnish"]" value="@Model.FurnishInstruction" rows="2" maxlength="2000" optional />
-                    <mr-field name="EditInstruction" kind="textarea" label="@L["Ai.Action.Edit"]" value="@Model.EditInstruction" rows="2" maxlength="2000" optional />
+                    <mf-field name="GenerateInstruction" kind="textarea" label="@L["Ai.Action.Generate"]" value="@Model.GenerateInstruction" rows="2" maxlength="2000" optional />
+                    <mf-field name="FromImageInstruction" kind="textarea" label="@L["Ai.Action.FromImage"]" value="@Model.FromImageInstruction" rows="2" maxlength="2000" optional />
+                    <mf-field name="EditInstruction" kind="textarea" label="@L["Ai.Action.Edit"]" value="@Model.EditInstruction" rows="2" maxlength="2000" optional />
                 </div>
             </div>
             <div class="mat-card">
                 <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("shield")@L["Ai.Limits"]</h2></div>
                 <div class="mat-card__body mat-form">
                     <p class="mat-hint">@L["Ai.Limits.Hint"]</p>
-                    <mr-field name="UserDailyTokens" kind="number" label="@L["Ai.UserDailyTokens"]" value="@Model.UserDailyTokens" min="0" step="1000" />
-                    <mr-field name="UserMonthlyTokens" kind="number" label="@L["Ai.UserMonthlyTokens"]" value="@Model.UserMonthlyTokens" min="0" step="1000" />
-                    <mr-field name="MonthlyTokens" kind="number" label="@L["Ai.MonthlyTokens"]" value="@Model.MonthlyTokens" min="0" step="1000" />
-                    <mr-field name="PerMinutePerAddress" kind="number" label="@L["Ai.PerMinute"]" value="@Model.PerMinutePerAddress" min="0" />
-                    <mr-field name="MaxTokens" kind="number" label="@L["Ai.MaxTokens"]" value="@Model.MaxTokens" min="1000" max="128000" step="1000" hint="@L["Ai.MaxTokens.Hint"]" />
-                    <mr-field name="TimeoutSeconds" kind="number" label="@L["Ai.Timeout"]" value="@Model.TimeoutSeconds" min="20" max="900" />
+                    <mf-field name="UserDailyTokens" kind="number" label="@L["Ai.UserDailyTokens"]" value="@Model.UserDailyTokens" min="0" step="1000" />
+                    <mf-field name="UserMonthlyTokens" kind="number" label="@L["Ai.UserMonthlyTokens"]" value="@Model.UserMonthlyTokens" min="0" step="1000" />
+                    <mf-field name="MonthlyTokens" kind="number" label="@L["Ai.MonthlyTokens"]" value="@Model.MonthlyTokens" min="0" step="1000" />
+                    <mf-field name="PerMinutePerAddress" kind="number" label="@L["Ai.PerMinute"]" value="@Model.PerMinutePerAddress" min="0" />
+                    <mf-field name="MaxTokens" kind="number" label="@L["Ai.MaxTokens"]" value="@Model.MaxTokens" min="1000" max="128000" step="1000" hint="@L["Ai.MaxTokens.Hint"]" />
+                    <mf-field name="TimeoutSeconds" kind="number" label="@L["Ai.Timeout"]" value="@Model.TimeoutSeconds" min="20" max="900" />
                 </div>
             </div>
-            <mr-buttons save="@L["Common.Save"]" back="/Projects" />
+            <mf-buttons save="@L["Common.Save"]" back="/Files" />
         </form>
     </div>
     <div class="mat-col-12 mat-col-lg-5">
@@ -54,13 +55,13 @@
             <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("info")@L["Ai.About"]</h2></div>
             <div class="mat-card__body">
                 <p>@L["Ai.About.Text"]</p>
-                <dl class="mr-dl">
+                <dl class="mf-dl">
                     <dt>@L["Ai.ActiveProfile"]</dt><dd>@(Model.ActiveProfile ?? "–")</dd>
                     <dt>@L["Ai.TokensThisMonth"]</dt><dd class="mat-mono">@Model.TokensThisMonth.ToString("N0", System.Globalization.CultureInfo.CurrentUICulture)</dd>
                 </dl>
-                <details class="mr-details">
-                    <summary>@L["Ai.ShowInstruction"]</summary>
-                    <pre class="mr-pre">@Model.FullInstruction</pre>
+                <details class="mat-collapse">
+                    <summary>@Ui.Icon("eye")<span>@L["Ai.ShowInstruction"]</span>@Ui.Icon("chevron-down", "mat-accordion__chev")</summary>
+                    <div class="mat-accordion__body"><pre class="mat-code mf-ai-full" tabindex="0">@Model.FullInstruction</pre></div>
                 </details>
             </div>
         </div>

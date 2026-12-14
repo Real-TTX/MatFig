@@ -1,7 +1,8 @@
 /* Small helpers of the pages (no inline script: the CSP forbids it).
-   - [data-print]        prints the page (the exposé)
-   - [data-auto-submit]  a file input that sends its form as soon as a file is chosen (the upload of a sketch)
-   - [data-web-share]    the share sheet of the device (shown only where the browser has one) */
+   - [data-print]        prints the page
+   - [data-auto-submit]  a file input that sends its form as soon as a file is chosen
+   - [data-web-share]    the share sheet of the device (shown only where the browser has one)
+   - [data-select-all]   a read-only field (the address of a link) selects all of its text when it gets the focus, ready to copy */
 (function () {
   'use strict';
   document.addEventListener('click', function (e) {
@@ -16,6 +17,10 @@
   document.addEventListener('change', function (e) {
     var input = e.target.closest('[data-auto-submit]');
     if (input && input.files && input.files.length && input.form) { input.form.submit(); }
+  });
+  document.addEventListener('focusin', function (e) {
+    var field = e.target.closest && e.target.closest('[data-select-all]');
+    if (field && typeof field.select === 'function') { window.setTimeout(function () { field.select(); }, 0); }
   });
   if (navigator.share) {
     document.querySelectorAll('[data-web-share]').forEach(function (b) { b.hidden = false; });

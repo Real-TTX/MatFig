@@ -1,15 +1,15 @@
 using MatFig.Data;
 using MatFig.Localization;
-using MatFig.Services.Projects;
+using MatFig.Services.Designs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MatFig.Pages.Projects;
 
-/// <summary>The tab General of a project: name, description, address, the ceiling height of new floors; delete and copy.</summary>
+/// <summary>A new project, or the tab General of one: name, description and the tint of its tile; delete (with its files).</summary>
 public sealed class EditModel(AppDbContext db) : AppPageModel
 {
     [BindProperty(SupportsGet = true)]
-    public long Id { get; set; }
+    public long? Id { get; set; }
 
     [BindProperty]
     public string Name { get; set; } = string.Empty;
@@ -18,16 +18,22 @@ public sealed class EditModel(AppDbContext db) : AppPageModel
     public string Description { get; set; } = string.Empty;
 
     [BindProperty]
-    public string Address { get; set; } = string.Empty;
+    public string Color { get; set; } = ProjectService.Colors[0];
 
-    [BindProperty]
-    public int CeilingHeight { get; set; } = 250;
+    /// <summary>The head with the tabs; null for a new project.</summary>
+    public ProjectHeader? Head { get; private set; }
 
-    public ProjectHeader Head { get; private set; } = null!;
+    /// <summary>The tints offered by the colour field.</summary>
+    public string Swatches => "swatches=" + string.Join(',', ProjectService.Colors);
 
     public async Task<IActionResult> OnGetAsync()
     {
-        var project = await ProjectService.GetAsync(db, UserId, Id, HttpContext.RequestAborted);
+        if (Id is not { } id)
+        {
+            return Page();
+        }
+
+        var project = await ProjectService.GetAsync(db, UserId, id, HttpContext.RequestAborted);
         if (project is null || !await LoadHeadAsync())
         {
             return NotFound();
@@ -35,14 +41,27 @@ public sealed class EditModel(AppDbContext db) : AppPageModel
 
         Name = project.Name;
         Description = project.Description ?? string.Empty;
-        Address = project.Address ?? string.Empty;
-        CeilingHeight = project.CeilingHeight;
+        Color = project.Color;
         return Page();
     }
 
     public async Task<IActionResult> OnPostAsync()
     {
-        var result = await ProjectService.UpdateAsync(db, UserId, Id, new ProjectInput(Name, Description, Address, CeilingHeight), HttpContext.RequestAborted);
+        var input = new ProjectInput(Name, Description, Color);
+        if (Id is not { } id)
+        {
+            var created = await ProjectService.CreateAsync(db, UserId, input, HttpContext.RequestAborted);
+            if (!created.Ok)
+            {
+                ModelState.AddModelError(created.Field ?? string.Empty, created.Error!);
+                return Page();
+            }
+
+            Flash(Text.T("Projects.Created.Flash", created.Value!.Name));
+            return LocalRedirect($"/Projects/{created.Value.Id}/Files");
+        }
+
+        var result = await ProjectService.UpdateAsync(db, UserId, id, input, HttpContext.RequestAborted);
         if (result.NotAllowed)
         {
             return NotFound();
@@ -56,13 +75,18 @@ public sealed class EditModel(AppDbContext db) : AppPageModel
         }
 
         Flash(Text.T("Common.Saved"));
-        return LocalRedirect($"/Projects/Edit?id={Id}");
+        return LocalRedirect($"/Projects/Edit/{id}");
     }
 
     public async Task<IActionResult> OnPostDeleteAsync()
     {
-        var head = await ProjectService.HeaderAsync(db, UserId, Id, HttpContext.RequestAborted);
-        var result = await ProjectService.DeleteAsync(db, UserId, Id, HttpContext.RequestAborted);
+        if (Id is not { } id)
+        {
+            return NotFound();
+        }
+
+        var head = await ProjectService.HeaderAsync(db, UserId, id, HttpContext.RequestAborted);
+        var result = await ProjectService.DeleteAsync(db, UserId, id, HttpContext.RequestAborted);
         if (!result.Ok)
         {
             return NotFound();
@@ -72,27 +96,9 @@ public sealed class EditModel(AppDbContext db) : AppPageModel
         return LocalRedirect("/Projects");
     }
 
-    public async Task<IActionResult> OnPostDuplicateAsync()
-    {
-        var copy = await ProjectService.DuplicateAsync(db, UserId, Id, Text.T("Projects.CopyWord"), HttpContext.RequestAborted);
-        if (!copy.Ok)
-        {
-            return NotFound();
-        }
-
-        Flash(Text.T("Projects.Duplicated", copy.Value!.Name));
-        return LocalRedirect($"/Projects/Overview?id={copy.Value.Id}");
-    }
-
     private async Task<bool> LoadHeadAsync()
     {
-        var head = await ProjectService.HeaderAsync(db, UserId, Id, HttpContext.RequestAborted);
-        if (head is null)
-        {
-            return false;
-        }
-
-        Head = head;
-        return true;
+        Head = Id is { } id ? await ProjectService.HeaderAsync(db, UserId, id, HttpContext.RequestAborted) : null;
+        return Head is not null;
     }
 }

@@ -29,7 +29,7 @@ RUN BUILD_DATE="${BuildDate:-$(date -u +%Y%m%d)}" && \
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 
 LABEL org.opencontainers.image.title="MatFig" \
-      org.opencontainers.image.description="Raumplaner in 2D und 3D – Grundrisse zeichnen, einrichten, aus Skizzen mit KI; Ergebnisse als Bilder, Exposé und Link" \
+      org.opencontainers.image.description="Design-Werkzeug im Browser – Screens, Komponenten, Stile, Auto-Layout, Prototypen, KI; Übergabe per Link mit Inspect, Code und Kommentaren" \
       org.opencontainers.image.source="https://github.com/Real-TTX/MatFig"
 
 WORKDIR /app

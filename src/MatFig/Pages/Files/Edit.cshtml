@@ -1,0 +1,26 @@
+@page "/Files/Edit/{id:long}"
+@model MatFig.Pages.Files.EditModel
+@{
+    var h = Model.Head;
+    ViewData["Title"] = h.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (h.ProjectName, $"/Projects/{h.ProjectId}/Files"), (h.Name, $"/Files/{h.Id}"), (L["FileTabs.General"].Value, null) };
+    ViewData["Width"] = "narrow";
+    ViewData["ActiveFile"] = h.Id;
+}
+
+<partial name="_FileHead" model='(h, "general")' />
+
+<form class="mat-form" method="post" novalidate>
+    <partial name="_FormSummary" model="ViewData.ModelState" />
+    <div class="mat-card">
+        <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("file")@L["Files.Section.General"]</h2></div>
+        <div class="mat-card__body mat-form">
+            <mf-field name="Name" label="@L["Common.Name"]" required value="@Model.Name" maxlength="200" />
+            <mf-field name="ProjectId" kind="select" label="@L["Files.Col.Project"]" value="@Model.ProjectId.ToString(System.Globalization.CultureInfo.InvariantCulture)" options="Model.Projects" hint="@L["Files.Project.Hint"]" />
+        </div>
+    </div>
+
+    <mf-buttons save="@L["Common.Save"]" back="/Files/@h.Id" delete-handler="Delete" delete-label="@L["Files.Delete"]" delete-confirm="@L["Files.DeleteConfirm", h.Name]">
+        <button type="submit" class="mat-btn mat-btn--secondary mf-btn-collapse" formnovalidate formaction="/Files/Edit/@h.Id?handler=Duplicate" aria-label="@L["Files.Duplicate"]" data-tip="@L["Files.Duplicate"]">@Ui.Icon("copy")<span>@L["Files.Duplicate"]</span></button>
+    </mf-buttons>
+</form>

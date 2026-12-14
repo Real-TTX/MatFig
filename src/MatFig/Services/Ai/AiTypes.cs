@@ -63,6 +63,12 @@ public sealed class AiResponse
     public string? Model { get; set; }
 
     public string? Note { get; set; }
+
+    /// <summary>The answer stopped at the length cap (the text is cut off): asking again for the same thing will not help.</summary>
+    public bool Truncated { get; set; }
+
+    /// <summary>The model refused the attached pictures and was asked again without them: it answered without seeing them.</summary>
+    public bool AttachmentsDropped { get; set; }
 }
 
 /// <summary>The rough cost of a text when the provider gives no numbers: characters divided by four.</summary>

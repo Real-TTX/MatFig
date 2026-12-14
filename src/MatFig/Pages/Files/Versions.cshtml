@@ -1,0 +1,85 @@
+@page "/Files/{id:long}/Versions"
+@model MatFig.Pages.Files.VersionsModel
+@{
+    var h = Model.Head;
+    ViewData["Title"] = h.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (h.ProjectName, $"/Projects/{h.ProjectId}/Files"), (h.Name, $"/Files/{h.Id}"), (L["FileTabs.Versions"].Value, null) };
+    ViewData["ActiveFile"] = h.Id;
+}
+
+<partial name="_FileHead" model='(h, "versions")' />
+
+<div class="mat-list">
+    <partial name="_Toolbar" model="Model.Toolbar" />
+
+    @if (Model.Rows.Count == 0)
+    {
+        <partial name="_Empty" model="@(new EmptyStateModel("history", L[Model.Toolbar.Total == 0 ? "Versions.Empty.Title" : "Versions.NoMatch"].Value, L[Model.Toolbar.Total == 0 ? "Versions.Empty.Text" : "Lists.ChangeTools"].Value, Model.Toolbar.Total == 0, $"/Files/{h.Id}/Versions/Edit", L["Versions.New"].Value, Model.Toolbar.UrlReset()))" />
+    }
+    else
+    {
+        <mf-table caption="@L["FileTabs.Versions"]">
+            <thead>
+                <tr>
+                    <th scope="col" class="mf-col-thumb"><span class="mat-sr-only">@L["Versions.Col.Picture"]</span></th>
+                    <th scope="col">@L["Common.Name"]</th>
+                    <th scope="col" class="mat-hide-sm">@L["Versions.Kind"]</th>
+                    <th scope="col">@L["Versions.Col.Date"]</th>
+                    <th scope="col"><span class="mat-sr-only">@L["Common.Actions"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.Rows)
+                {
+                    <tr>
+                        <td data-label="@L["Versions.Col.Picture"]" class="mf-col-thumb">
+                            <span class="mf-vthumb"><img src="@MatFig.Pages.Files.VersionsModel.Thumb(v)" alt="" loading="lazy" /></span>
+                        </td>
+                        <td data-label="@L["Common.Name"]" class="mat-table__primary">
+                            @if (v.IsAuto)
+                            {
+                                <span class="mf-name">@v.Title</span>
+                            }
+                            else
+                            {
+                                <a class="mf-name" href="/Files/@h.Id/Versions/Edit/@v.Id">@v.Title</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(v.Description))
+                            {
+                                <span class="mf-block-line mf-muted">@v.Description</span>
+                            }
+                        </td>
+                        <td data-label="@L["Versions.Kind"]" class="mat-hide-sm">
+                            @if (v.IsAuto)
+                            {
+                                <span class="mat-pill">@L["Versions.Automatic"]</span>
+                            }
+                            else
+                            {
+                                <span class="mat-pill mat-pill--info">@L["Versions.Named"]</span>
+                            }
+                        </td>
+                        <td data-label="@L["Versions.Col.Date"]" class="mat-mono mat-table__keep-label">@Dates.Stamp(v.CreateDate, Model.Zone)</td>
+                        <td class="mat-table__cell-actions">
+                            <div class="mat-table__actions">
+                                <form method="post" asp-page-handler="Restore" asp-route-version="@v.Id">
+                                    <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" aria-label="@L["Versions.RestoreNamed", v.Title]" data-tip="@L["Versions.Restore"]" data-confirm="@L["Versions.RestoreConfirm", v.Title]" data-confirm-ok="@L["Versions.Restore"]">@Ui.Icon("restore")</button>
+                                </form>
+                                <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Files/@h.Id/Versions/Edit/@v.Id" aria-label="@L["Common.EditNamed", v.Title]" data-tip="@(v.IsAuto ? L["Versions.Keep"] : L["Common.Edit"])">@Ui.Icon(v.IsAuto ? "tag" : "edit")</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-version="@v.Id">
+                                    <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm mat-btn--danger" aria-label="@L["Versions.DeleteNamed", v.Title]" data-tip="@L["Common.Delete"]" data-confirm="@L["Versions.DeleteConfirm", v.Title]" data-confirm-ok="@L["Common.Delete"]">@Ui.Icon("trash")</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </mf-table>
+    }
+
+    <partial name="_Pager" model="Model.Pager" />
+
+    <div class="mat-actions">
+        <a class="mat-btn mat-btn--primary" href="/Files/@h.Id/Versions/Edit">@Ui.Icon("plus")<span>@L["Versions.New"]</span></a>
+    </div>
+</div>

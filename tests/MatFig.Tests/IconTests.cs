@@ -1,6 +1,4 @@
 using System.Text.RegularExpressions;
-using MatFig.Data;
-using MatFig.Services.Plans;
 
 namespace MatFig.Tests;
 
@@ -25,18 +23,21 @@ public sealed partial class IconTests
                         && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .SelectMany(f => IconRegex().Matches(File.ReadAllText(f)).Select(m => (File: Path.GetFileName(f), Name: m.Groups["name"].Value)))
             .ToList();
+        // icons named as data: Icon: "name" (the choices of a form)
+        used.AddRange(Directory.EnumerateFiles(Web, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .SelectMany(f => NamedIconRegex().Matches(File.ReadAllText(f)).Select(m => (File: Path.GetFileName(f), Name: m.Groups["name"].Value))));
         Assert.NotEmpty(used);
         Assert.Empty(used.Where(u => !sprite.Contains(u.Name)).Select(u => $"{u.File}: {u.Name}"));
     }
 
     [Fact]
-    public void The_icons_the_scripts_and_the_template_choices_name_are_in_the_sprite()
+    public void The_icons_the_scripts_name_are_in_the_sprite()
     {
         var sprite = Sprite();
         var scripts = Directory.EnumerateFiles(Path.Combine(PlatformTests.Root(), "src", "MatFig", "wwwroot", "js"), "*.js", SearchOption.AllDirectories).Select(File.ReadAllText);
-        var named = scripts.SelectMany(s => ScriptIconRegex().Matches(s).Select(m => m.Groups["name"].Value)).Concat(["compass", "room-rect", "house", "sparkles"]).Distinct().ToList();
-        Assert.NotEmpty(named);
-        Assert.Empty(named.Where(n => !sprite.Contains(n)));
+        var named = scripts.SelectMany(s => ScriptIconRegex().Matches(s).Select(m => m.Groups["name"].Value)).Distinct().ToList();
+        Assert.DoesNotContain(named, n => !sprite.Contains(n));
     }
 
     // icon('name') in the scripts
@@ -45,6 +46,10 @@ public sealed partial class IconTests
 
     [GeneratedRegex("id=\"mat-i-(?<name>[a-z0-9-]+)\"")]
     private static partial Regex SymbolRegex();
+
+    // Icon: "name" (a choice of a form)
+    [GeneratedRegex("Icon: \"(?<name>[a-z0-9-]+)\"")]
+    private static partial Regex NamedIconRegex();
 
     // Ui.Icon("name" ...)
     [GeneratedRegex("Ui\\.Icon\\(\"(?<name>[a-z0-9-]+)\"")]

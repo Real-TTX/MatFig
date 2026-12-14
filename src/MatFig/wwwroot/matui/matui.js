@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Version 0.14.0 of the toolkit MatUi (what changed in each version: CHANGELOG.md; how to update an app: docs/VERSIONING.md).
+   Version 0.18.1 of the toolkit MatUi (what changed in each version: CHANGELOG.md; how to update an app: docs/VERSIONING.md).
    `node tools/bump.js` writes the version here, in matui.boot.js and in MatUiVersion (Directory.Build.props); window.MatUi.version has it.
    MatUi · behaviour
    Dependency-free. Everything is wired by delegated listeners and data-attributes, so server-rendered and dynamically added
@@ -20,7 +20,7 @@
      data-look="depth|airy" (on <html>)     a look (COLOR-12): the script writes the colour of the header bar into <meta name="theme-color"> (the status bar of a phone, the bar of a
                                             browser), at the start and after a change of the theme, the scheme, the accent or the colours of the system
      data-theme-color="own" (on <html>)     the page keeps <meta name="theme-color"> itself (a shell of its own that paints its own bar, such as a home screen): under a
-                                            look the script leaves the metas alone
+                                            look the script leaves the metas alone; taken away, the script writes the colour at once
      data-nav-toggle / data-nav-close       open / close the menu drawer (phones)
      data-nav-branch="key"                  the parent of a submenu in the menu (aria-expanded; the choice is remembered per app)
      data-nav-set="id" / data-nav-panel="id"  the menu switcher: an entry of its menu shows the panel of items with the same id; an entry that is a link
@@ -48,12 +48,14 @@
      data-itemlist                         a list of rows (.mat-itemlist of .mat-item, LIST-15): the script adds sliding actions (a row with .mat-item__options: a swipe, the More
                                             button or the arrow keys; an option sends mat:item-action, data-item-action names it) and, with data-reorder, reordering by a
                                             .mat-item__handle (pointer, or Space + arrow keys; mat:reorder, data-item-key names a row). The texts: data-il-<name> on <html>
+                                            Until the list is-ready (the first frame, before the script) the CSS draws no options and keeps the room of the More button
      data-item-filter="id"                  a search field that hides the rows of the list with that id which do not contain its text (.mat-itemlist__empty is shown when none is left;
                                             data-item-search on a row replaces the text that is searched; mat:item-filter)
      data-stepper                           a number field with a button for less and one for more (FORM-20): <div class="mat-stepper" data-stepper> around an input type=number
                                             (min, max, step). data-unit="GB" shows a suffix, data-precision="2" the number of decimals shown. The texts: data-stp-<name> on <html>
      data-picker="select|date|daterange|time|timerange|colour|tags|slot"
-                                            a field that is filled in a panel (FORM-15); the real input inside is .mat-picker__input. Options of the wrapper:
+                                            a field that is filled in a panel (FORM-15); the real input inside is .mat-picker__input. The wrapper is-ready once the script
+                                            drew it; until then (the first frame) the CSS draws an empty field of its size in its place. Options of the wrapper:
                                             data-placeholder, data-clearable (a button that clears the value), data-min / data-max / data-week-start / data-flex (dates),
                                             data-step / data-hour12 (times), data-swatches (colours), data-search / data-multiple / data-sep (select; the options are
                                             .mat-picker__option with data-value), data-select-all (select with data-multiple: a first row "Select all" with a box in three
@@ -317,8 +319,8 @@
   // Under a look (data-look on <html>) the top of a page is tinted, so it is not the colour an app wrote into <meta name="theme-color">, which a phone paints behind its status bar
   // (an installed app on iOS) and a browser behind its tabs or title bar. The script writes the colour the header bar has now (or the page, where there is no header bar) into
   // every theme-color meta, at the start and after a change of the theme, the scheme, the accent or the colours of the system. A page without a look keeps the metas of its app,
-  // and so does a page that says it keeps them itself (data-theme-color="own" on <html>: a shell of its own whose bar is not the header bar of the toolkit). It is read at each
-  // sync, so the attribute may come and go.
+  // and so does a page that says it keeps them itself (data-theme-color="own" on <html>: a shell of its own whose bar is not the header bar of the toolkit). When that
+  // attribute goes, the script writes the colour at once; when it comes, the metas are left as they are, for the page to write.
   var barCanvas = null;
   // a computed colour can be oklab() or color(): painted into one pixel it is plain rgb; null for a colour that is not opaque
   function barHex(colour) {
@@ -361,6 +363,10 @@
   if (window.matchMedia) {
     var barDark = window.matchMedia('(prefers-color-scheme: dark)');
     if (barDark.addEventListener) { barDark.addEventListener('change', syncBarColourSoon); } else if (barDark.addListener) { barDark.addListener(syncBarColourSoon); }
+  }
+  // data-theme-color="own" taken away (or changed): the script takes the metas over again without waiting for the next change of the colours
+  if (window.MutationObserver) {
+    new MutationObserver(syncBarColour).observe(root, { attributes: true, attributeFilter: ['data-theme-color'] });
   }
 
   // ---------------------------------------------------------------------------------------------- menu drawer (phones)
@@ -2369,6 +2375,8 @@
     input.setAttribute('autocomplete', 'off');
     if (spec.inline) {
       spec.init(p);
+      // drawn: the empty field that stood in for it in the first frame goes (matui.pickers.css)
+      wrap.classList.add('is-ready');
       syncPicker(wrap);
       return;
     }
@@ -2381,6 +2389,7 @@
     trigger.setAttribute('aria-expanded', 'false');
     trigger.innerHTML = '<span class="mat-picker__value" id="' + trigger.id + '-value"></span>' + icon(spec.icon);
     wrap.insertBefore(trigger, input.nextSibling);
+    wrap.classList.add('is-ready');
     p.trigger = trigger;
     var lab = $('label[for="' + input.id + '"]');
     if (lab) {
@@ -8574,7 +8583,7 @@
   if (doc.readyState === 'loading') { doc.addEventListener('DOMContentLoaded', init); } else { init(); }
 
   window.MatUi = {
-    version: '0.14.0',
+    version: '0.18.1',
     dialog: { open: openDialog, close: closeDialog },
     confirm: confirmDialog,
     alert: alertDialog,

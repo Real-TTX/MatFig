@@ -1,17 +1,20 @@
 # MatFig
 
-> MatFig is a self-hosted room planner in the browser: floor plans in 2D and 3D, furniture from a catalog, pictures in high resolution and a read-only link to share a project. An AI (optional) turns a sketch or a photo of a plan into walls, doors, windows and rooms, furnishes a room, or changes the plan by a request in words. It is a Progressive Web App (installable; the planner keeps working offline and saves when the network is back).
+> MatFig is a self-hosted design tool in the browser for interfaces: frames, shapes, text, images, components, styles, auto layout and prototype links on an infinite canvas. A finished design is handed to a client by a link, where they can view it, inspect sizes, distances, colours and typography, copy CSS, HTML, JSX or design tokens, click through the prototype, comment and download assets. It is a Progressive Web App (installable; an opened file keeps working offline and is saved when the network is back).
 
-Everything except the start page needs an account or the secret link of a shared project; the pages of a link are not indexed. There is no public API for third parties beyond the platform contract of the Mat family (`/api`, for Mattiverse). The interface is available in English and German.
+Each installation is run by its owner (ASP.NET Core and PostgreSQL in Docker); there is no shared cloud service. Everything except the start page needs an account of that installation or the secret link of a shared file, and the pages of such a link are not indexed. There is no public API for third parties beyond the platform contract of the Mat family (`/api`, for Mattiverse). The interface is in English and German.
 
 ## What a person can do
 
-- Create a project (empty, a single room, a furnished sample flat, or from a sketch with the AI) with one or more floors.
-- Draw: rooms with their walls in one stroke, single walls (chained, exact lengths), doors and windows that slide along a wall, furniture from a catalog of about 50 pieces, floorings and wall colours; snapping, undo and redo, touch and pen.
-- Switch to 3D: a dollhouse view with daylight and shadows (time of day), a view from above, walking through at eye height, lowered walls.
-- Take pictures of the 3D view into the gallery, export the plan as PNG or SVG, print an exposé with the room schedule (areas, perimeters, living area).
-- Share a project by a read-only link (2D, 3D, room schedule, optionally the pictures; never the address of the project), by QR code or by mail.
-- Let the AI read a sketch, furnish a room or change the plan; every change of the AI can be undone, the newest first.
+- Organise designs in projects; start a file empty, from a phone or desktop frame, or from a small starter design system.
+- Draw frames (with presets for phones, tablets and desktops), rectangles, ellipses, lines and arrows, polygons, stars, paths with the pen, text and images; nest, group, lock and hide layers; align and distribute; snap to smart guides and see distances while moving.
+- Style with solid, gradient and image fills, strokes, corner radii, shadows and blurs, blend modes and opacity; keep colours, text styles and effects as shared styles.
+- Build components and use instances with overrides; lay out frames with auto layout (direction, gap, padding, alignment, hug or fill) and constraints; add layout grids.
+- Link frames into a prototype (click, hover or a delay; navigate, back, overlay, open a link; instant, dissolve, slide or push) and present it.
+- Export frames and layers as PNG, JPG or SVG, and the styles as design tokens (CSS custom properties, W3C design tokens JSON, a JavaScript module).
+- Keep named versions and restore them; discuss a design in comment threads pinned to frames.
+- Share a file by a link (optionally with an expiry): view, inspect with red measuring lines and generated code, prototype, comments and asset downloads can each be switched on or off; a new link makes the old one stop working.
+- Optionally let an AI generate a screen from a description or a picture, or change the selection; every change of the AI can be undone, the newest first.
 
 ## Links
 

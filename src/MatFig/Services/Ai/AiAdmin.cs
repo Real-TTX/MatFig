@@ -219,7 +219,8 @@ public static class AiAdmin
     }
 
     /// <summary>
-    /// The models of a provider (<c>GET /models</c>): an address and a key typed into the page but not saved yet may be used; without a typed key the saved one of the profile is taken.
+    /// The models of a provider (<c>GET /models</c>): an address and a key typed into the page but not saved yet may be used. Without a typed key the saved key of the profile
+    /// is taken, and only for the saved address of the profile: a saved key never goes to an address the caller names.
     /// "Free" only when the provider says so (OpenRouter: the price 0, or an id ending in <c>:free</c>).
     /// </summary>
     public static async Task<(List<ChatCompletionsClient.ModelInfo>? Models, string? Error)> ModelsAsync(AiContext c, long? id, AiProvider provider, string? baseUrl, string? typedKey, CancellationToken ct = default)
@@ -241,11 +242,34 @@ public static class AiAdmin
             return models.Count == 0 ? (null, Text.T("Ai.ChatGpt.NoModels")) : ([.. models.Select(m => new ChatCompletionsClient.ModelInfo(m.Slug, m.Name, false))], null);
         }
 
-        var key = !string.IsNullOrWhiteSpace(typedKey) ? typedKey.Trim()
-            : profile is null ? string.Empty : await c.Services.GetRequiredService<AiSecretStore>().LoadAsync(profile.SecretToken, AiSecretStore.ApiKey, ct) ?? string.Empty;
+        var storedUrl = profile?.BaseUrl ?? string.Empty;
+        var url = string.IsNullOrWhiteSpace(baseUrl) ? storedUrl : baseUrl.Trim();
+        string key;
+        if (!string.IsNullOrWhiteSpace(typedKey))
+        {
+            key = typedKey.Trim();
+        }
+        else if (profile is null)
+        {
+            key = string.Empty;
+        }
+        else if (!SameUrl(url, storedUrl))
+        {
+            // the saved key only ever goes to the saved address: another address needs its key typed in
+            return (null, Text.T("Ai.Models.TypeKey"));
+        }
+        else
+        {
+            key = await c.Services.GetRequiredService<AiSecretStore>().LoadAsync(profile.SecretToken, AiSecretStore.ApiKey, ct) ?? string.Empty;
+        }
+
         var http = c.Services.GetRequiredService<IHttpClientFactory>().CreateClient("ai");
-        return await ChatCompletionsClient.ListModelsAsync(http, string.IsNullOrWhiteSpace(baseUrl) ? profile?.BaseUrl ?? string.Empty : baseUrl, key, ct);
+        return await ChatCompletionsClient.ListModelsAsync(http, url, key, ct);
     }
+
+    /// <summary>Whether two provider addresses are the same (case and a closing slash do not count).</summary>
+    private static bool SameUrl(string a, string b) =>
+        string.Equals(a.Trim().TrimEnd('/'), b.Trim().TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
 
     // ---- the ChatGPT sign-in of a profile -------------------------------------------------------------------------------------
 
@@ -307,8 +331,8 @@ public static class AiAdmin
         settings.PerMinutePerAddress = Math.Max(0, settings.PerMinutePerAddress);
         settings.MaxTokens = Math.Clamp(settings.MaxTokens, 1000, 128_000);
         settings.TimeoutSeconds = Math.Clamp(settings.TimeoutSeconds, 20, 900);
-        settings.SketchInstruction = Clip(settings.SketchInstruction, 2000);
-        settings.FurnishInstruction = Clip(settings.FurnishInstruction, 2000);
+        settings.GenerateInstruction = Clip(settings.GenerateInstruction, 2000);
+        settings.FromImageInstruction = Clip(settings.FromImageInstruction, 2000);
         settings.EditInstruction = Clip(settings.EditInstruction, 2000);
         var row = await c.Services.GetRequiredService<AccountService>().SettingsAsync();
         row.AiSettings = settings.ToJson();

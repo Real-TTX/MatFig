@@ -105,9 +105,9 @@ public sealed class SystemSetting : Entity
     public string AiSettings { get; set; } = "{}";
 }
 
-// ---- projects and plans --------------------------------------------------------------------------------------------------------
+// ---- projects and design files -------------------------------------------------------------------------------------------------
 
-/// <summary>A home, a flat or a single room being planned: one or more floors, the pictures (renders and sketches) and the read-only link.</summary>
+/// <summary>A folder of design files of one person (an app, a website, a campaign). Only its owner sees it (an administrator has no access).</summary>
 public sealed class Project : SoftEntity
 {
     public long OwnerId { get; set; }
@@ -118,34 +118,17 @@ public sealed class Project : SoftEntity
 
     public string? Description { get; set; }
 
-    /// <summary>Where it is (street, town); personal data: it never goes to the AI unless the installation allows it (<c>AiSettings.SendProjectDetails</c>).</summary>
-    public string? Address { get; set; }
+    /// <summary>The tint of its tile (<c>#rrggbb</c>).</summary>
+    public string Color { get; set; } = "#8f3fbf";
 
-    /// <summary>The security key of the read-only link <c>/s/&lt;token&gt;</c>; a new one invalidates the old link.</summary>
-    public Guid Token { get; set; } = Guid.NewGuid();
-
-    /// <summary>Whether the link works at all.</summary>
-    public bool ShareEnabled { get; set; }
-
-    /// <summary>Whether the link shows the gallery (renders only, never the uploaded sketches).</summary>
-    public bool ShareGallery { get; set; } = true;
-
-    /// <summary>The picture of the project in lists and on the link; null = the plan of the first floor.</summary>
-    public long? CoverImageId { get; set; }
-
-    /// <summary>The default ceiling height of a new floor (cm).</summary>
-    public int CeilingHeight { get; set; } = 250;
-
-    /// <summary>Goes up with every change of a floor (the list sorts by it, the thumbnail address carries it).</summary>
-    public int Revision { get; set; }
-
-    public DateTime? LastOpenedDate { get; set; }
-
-    public List<Floor> Floors { get; set; } = [];
+    public List<DesignFile> Files { get; set; } = [];
 }
 
-/// <summary>One level of a project (ground floor, first floor, basement …) with its plan as JSON (docs/PLAN-FORMAT.md).</summary>
-public sealed class Floor : Entity
+/// <summary>
+/// One design document (docs/FIG-FORMAT.md): pages, frames, shapes, text, images, components, styles and prototype links in <see cref="Content"/> (jsonb, always checked by
+/// <c>Services.Designs.FileContent.Normalize</c>). Its link for a client (<c>/s/&lt;token&gt;</c>) works only while <see cref="ShareOn"/> is set and it has not expired.
+/// </summary>
+public sealed class DesignFile : SoftEntity
 {
     public long ProjectId { get; set; }
 
@@ -153,79 +136,140 @@ public sealed class Floor : Entity
 
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>0 = ground floor, 1 = first floor, −1 = basement: sorts the floors and stacks them in 3D.</summary>
-    public int Level { get; set; }
-
-    /// <summary>The height of the rooms (cm): the height of a wall without its own.</summary>
-    public int CeilingHeight { get; set; } = 250;
-
-    /// <summary>The thickness of a new wall drawn in the editor (cm).</summary>
-    public int WallThickness { get; set; } = 12;
-
-    /// <summary>The plan (jsonb), always checked by <c>Services.Plans.PlanContent</c>.</summary>
+    /// <summary>The document (jsonb).</summary>
     public string Content { get; set; } = "{}";
 
     /// <summary>Goes up with every save: a save names the revision it started from, a newer one in the database is a conflict.</summary>
-    public int Revision { get; set; }
+    public long Revision { get; set; }
+
+    /// <summary>The first top-level frame (or the first page) as a small SVG, made on the server at every save (<c>Services.Designs.FileSvg</c>).</summary>
+    public string? ThumbnailSvg { get; set; }
+
+    public DateTime? LastOpenedDate { get; set; }
+
+    /// <summary>The security key of the link for a client; a new one invalidates the old link.</summary>
+    public Guid Token { get; set; } = Guid.NewGuid();
+
+    /// <summary>Whether the link works at all.</summary>
+    public bool ShareOn { get; set; }
+
+    /// <summary>Whether the link shows the inspect mode (sizes, distances, colours, typography, code).</summary>
+    public bool ShareInspect { get; set; } = true;
+
+    /// <summary>Whether guests of the link may read and write comments.</summary>
+    public bool ShareComments { get; set; } = true;
+
+    /// <summary>Whether guests of the link may download assets (PNG, JPG, SVG of layers, the images).</summary>
+    public bool ShareExport { get; set; } = true;
+
+    /// <summary>Whether the link shows the prototype (the presentation player).</summary>
+    public bool SharePrototype { get; set; } = true;
+
+    /// <summary>When the link stops working (UTC); null = never.</summary>
+    public DateTime? ShareExpires { get; set; }
 }
 
-public enum ProjectImageKind
+/// <summary>A picture placed in a design file (an image paint names it by its id). The bytes are in the same row but never read by a list.</summary>
+public sealed class DesignImage : Entity
 {
-    /// <summary>A picture taken in the 3D view (the gallery, the link).</summary>
-    Render = 0,
+    public long FileId { get; set; }
 
-    /// <summary>An uploaded sketch or plan (the underlay of the editor, the AI reads it); never shown on the link.</summary>
-    Sketch = 1,
-}
-
-/// <summary>A picture of a project. The bytes are in the same row but never read by a list (the queries project the columns they need).</summary>
-public sealed class ProjectImage : Entity
-{
-    public long ProjectId { get; set; }
-
-    public Project? Project { get; set; }
-
-    public long? FloorId { get; set; }
-
-    public ProjectImageKind Kind { get; set; }
+    public DesignFile? File { get; set; }
 
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>image/png, image/jpeg or image/webp (checked by the magic bytes, never SVG).</summary>
+    /// <summary>image/png, image/jpeg, image/webp or image/gif (checked by the magic bytes, never SVG).</summary>
     public string ContentType { get; set; } = string.Empty;
 
     public int Width { get; set; }
 
     public int Height { get; set; }
 
-    public int Size { get; set; }
+    public byte[] Bytes { get; set; } = [];
 
-    public byte[] Data { get; set; } = [];
+    public int Size { get; set; }
+}
+
+/// <summary>A saved state of a design file: a named version (made by a person) or an automatic one (at most one per hour of editing, the newest 50 kept).</summary>
+public sealed class DesignVersion : Entity
+{
+    public long FileId { get; set; }
+
+    public DesignFile? File { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public string? Description { get; set; }
+
+    /// <summary>The document (jsonb).</summary>
+    public string Content { get; set; } = "{}";
+
+    /// <summary>The revision of the file this state had.</summary>
+    public long Revision { get; set; }
+
+    public bool IsAuto { get; set; }
 }
 
 /// <summary>
-/// A change of a floor that can be undone as a whole: the plan before and after one run of the AI. Undone the newest first (<c>Services.Plans.JournalService</c>);
+/// A comment on a design file: a root (<see cref="ParentId"/> null) is pinned to a place of a page – relative to a top-level frame (<see cref="NodeId"/>) or to the page –,
+/// a reply belongs to its root. Written by the owner (<see cref="AuthorUserId"/>) or by a guest of the link (<see cref="GuestName"/>, with a daily hash of the address, never the address).
+/// </summary>
+public sealed class DesignComment : SoftEntity
+{
+    public long FileId { get; set; }
+
+    public DesignFile? File { get; set; }
+
+    public long? ParentId { get; set; }
+
+    public string PageId { get; set; } = string.Empty;
+
+    /// <summary>The top-level frame the pin is on; null = on the page.</summary>
+    public string? NodeId { get; set; }
+
+    public double X { get; set; }
+
+    public double Y { get; set; }
+
+    public string Text { get; set; } = string.Empty;
+
+    public long? AuthorUserId { get; set; }
+
+    /// <summary>The name a guest of the link gave.</summary>
+    public string? GuestName { get; set; }
+
+    /// <summary>A hash of the guest's address that changes every day (the brake and a way to tell guests apart), never the address.</summary>
+    public string? GuestHash { get; set; }
+
+    public DateTime? ResolvedDate { get; set; }
+
+    public long? ResolvedUserId { get; set; }
+}
+
+/// <summary>
+/// A change of a design file that can be undone as a whole: the document before and after one run of the AI. Undone the newest first (<c>Services.Designs.JournalService</c>);
 /// an entry that was undone stays as a record with <see cref="UndoneDate"/>.
 /// </summary>
-public sealed class PlanJournal : Entity
+public sealed class DesignJournal : Entity
 {
-    public long ProjectId { get; set; }
+    public long FileId { get; set; }
 
-    public long FloorId { get; set; }
+    public DesignFile? File { get; set; }
 
-    public long? AiRunId { get; set; }
+    /// <summary>The run of the AI that made the change.</summary>
+    public long? RunId { get; set; }
 
-    /// <summary>What it was ("Sketch → plan", "Furnish living room", the request in a few words).</summary>
-    public string Title { get; set; } = string.Empty;
+    /// <summary>What it was ("Login screen", the request in a few words).</summary>
+    public string Label { get; set; } = string.Empty;
 
-    /// <summary>The plan before (jsonb).</summary>
+    /// <summary>The document before (jsonb).</summary>
     public string Before { get; set; } = "{}";
 
-    /// <summary>The plan after (jsonb).</summary>
+    /// <summary>The document after (jsonb).</summary>
     public string After { get; set; } = "{}";
 
-    /// <summary>The revision of the floor right after the change (a later save means the person changed it since).</summary>
-    public int AfterRevision { get; set; }
+    /// <summary>The revision of the file right after the change (a later save means the person changed it since).</summary>
+    public long AfterRevision { get; set; }
 
     public DateTime? UndoneDate { get; set; }
 
@@ -273,13 +317,13 @@ public enum AiAction
     /// <summary>A test of a profile from the administration.</summary>
     Test = 0,
 
-    /// <summary>A sketch, a photo or a scan of a plan becomes walls, openings and rooms.</summary>
-    Sketch = 1,
+    /// <summary>A request in words becomes a new screen (a top-level frame) of the file.</summary>
+    Generate = 1,
 
-    /// <summary>A room is furnished from the catalog.</summary>
-    Furnish = 2,
+    /// <summary>A picture (a screenshot, a sketch, a photo of a whiteboard) becomes an editable screen.</summary>
+    FromImage = 2,
 
-    /// <summary>A request in words changes the plan ("make the bathroom 50 cm wider").</summary>
+    /// <summary>A request in words changes the selection or the page ("make the buttons rounder").</summary>
     Edit = 3,
 }
 
@@ -303,7 +347,8 @@ public sealed class AiRun : Entity
 
     public long? ProjectId { get; set; }
 
-    public long? FloorId { get; set; }
+    /// <summary>The design file the run worked on.</summary>
+    public long? FileId { get; set; }
 
     public long? UserId { get; set; }
 

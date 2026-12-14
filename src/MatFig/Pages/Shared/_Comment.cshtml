@@ -1,0 +1,21 @@
+@model (CommentRow Comment, string Zone)
+@*
+    One comment of a thread (the root or a reply): who wrote it (a guest of the link is marked), when, and the text with its line breaks.
+*@
+@{
+    var c = Model.Comment;
+}
+<article class="mf-comment">
+    <span class="mat-avatar mat-avatar--sm @(c.IsGuest ? "mf-comment__guest" : "")" aria-hidden="true">@Ui.Initials(c.Author)</span>
+    <div class="mf-comment__body">
+        <div class="mf-comment__meta">
+            <strong>@c.Author</strong>
+            @if (c.IsGuest)
+            {
+                <span class="mat-badge mat-badge--soft">@L["Comments.Guest"]</span>
+            }
+            <time class="mf-muted" datetime="@c.CreateDate.ToString("O", System.Globalization.CultureInfo.InvariantCulture)">@Dates.Stamp(c.CreateDate, Model.Zone)</time>
+        </div>
+        <p class="mf-comment__text">@c.Text</p>
+    </div>
+</article>

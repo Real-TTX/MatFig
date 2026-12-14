@@ -4,78 +4,97 @@
 
 # MatFig
 
-**Der Raumplaner im Browser: Grundrisse in 2D zeichnen, mit einem Tipp in 3D ansehen, einrichten, durch die Wohnung gehen – und Skizzen von der KI in Pläne verwandeln lassen.**
+**Das Design-Werkzeug im Browser, selbst gehostet: Screens, Komponenten, Stile, Auto-Layout und Prototypen gestalten – und das Ergebnis per Link an den Kunden übergeben, der Maße, rote Abstandslinien, Farben, Schriften und fertigen Code sieht.**
 
 Ein App-Container und PostgreSQL. Port **7053**.
 
 </div>
 
-![Eine eingerichtete Wohnung im 3D-Puppenhaus](docs/images/editor-3d.png)
+![Der Editor: eine Banking-App mit vier Screens, die Kontokarte ausgewählt, rechts ihre Eigenschaften](docs/images/editor.png)
 
 ---
 
 ## Auf einen Blick
 
-**Zeichnen wie auf Papier (2D)**
-- **Räume** als Rechteck oder frei als Vieleck – die **Wände entstehen gleich mit**, ohne doppelte Wände an gemeinsamen Seiten
-- **Wände** einzeln und als Kette, mit **exakter Länge** (Zahl tippen + Enter), Ecken und T-Stöße sauber verschnitten; verschiebt man eine Wand, wachsen angrenzende Wände und Räume mit
-- **Türen** (einflügelig, doppelt, Schiebetür, Durchgang) und **Fenster** (auch bodentief) gleiten an der Wand entlang, Anschlag und Öffnungsrichtung umschaltbar
-- **Möbelkatalog** mit rund 50 Stücken in 8 Gruppen (Wohnen, Essen, Schlafen, Küche, Bad, Arbeiten, Deko, Bauteile): antippen und in den Plan tippen oder hineinziehen – in Wandnähe stellt sich ein Möbel mit dem Rücken an die Wand; drehen, skalieren, Farbe
-- **Bodenbeläge** (Eiche, Nussbaum, Esche, Fischgrät, Fliesen, Naturstein, Beton, Teppich, Vinyl) und **Wandfarben** pro Raum; **Fläche und Umfang** jedes Raums, **Wohnfläche** (Balkon zu einem Viertel, wie die WoFlV)
-- Ausrichten an Raster, Wandenden und 15°-Winkeln (Umschalt = frei), Maßlinien, Messen, **Rückgängig / Wiederholen**, Mehrfachauswahl, Tastenkürzel
-- **Skizze unterlegen**: ein Foto oder Scan liegt halbtransparent unter dem Plan zum Nachzeichnen, mit einstellbarem Maßstab
+**Entwerfen**
+- **Rahmen** (mit Geräte-Vorlagen wie iPhone, Android, Tablet, Desktop), **Rechteck, Ellipse, Linie, Pfeil, Polygon, Stern**, **Zeichenstift** mit Bézier-Punkten (Punkte verschieben, Griffe, Punkte einfügen und löschen), **Text** direkt auf der Fläche, **Bilder** (Hochladen, Ziehen, Einfügen)
+- **Intelligente Hilfslinien** in Rot mit Abständen, gleiche Abstände, Einrasten an Kanten, Mitten, Layout-Raster und ganzen Pixeln; **Alt** zeigt die Abstände zu allem darum herum
+- **Füllungen** (Farbe, linearer und radialer Verlauf, Bild), **Konturen**, **Effekte** (Schatten, innerer Schatten, Weichzeichner, Hintergrund-Unschärfe), Deckkraft, Mischmodi, Eckenradien, Drehen
+- **Auto-Layout** (Shift+A): Richtung, Abstand, Innenabstände, Ausrichtung, Hug / Fill / Fest, Umbruch; **Constraints** und **Layout-Raster** für feste Rahmen
+- **Ebenen** mit Umbenennen, Ausblenden, Sperren und Ziehen; **Seiten**; Rechnen in Zahlenfeldern (`100*2`, `+16`), Ziehen am Feldnamen, Tastenkürzel wie in den bekannten Werkzeugen, **Rückgängig / Wiederholen** über alles, Kopieren als PNG, SVG oder CSS
+- **Speichern von selbst**, mit Revision: wurde die Datei woanders geändert (anderer Tab, anderes Gerät), fragt MatFig, welcher Stand bleibt
 
-**Umschalten auf 3D**
-- **Puppenhaus**-Ansicht mit weichen Schatten, Tageslicht und **Tageszeit-Regler** (Morgen- und Abendsonne), echten Bodentexturen, Fensterglas, offenen Türen
-- **Begehen** in Augenhöhe (WASD/Pfeiltasten, ziehen zum Umsehen, Joystick am Touchscreen, Kollision mit Wänden), **von oben**, **Wände absenken** für den Blick in die Räume
-- Ein Klick auf ein Möbel in 3D wählt es aus – die Eigenschaften stehen rechts
+**Komponenten & Stile**
+- **Komponenten und Instanzen** mit Overrides (Texte, Farben, Sichtbarkeit), Komponente tauschen, Ablösen; verschachtelte Instanzen
+- **Farb-, Text- und Effektstile** als Designsystem der Datei; eine Ebene hängt an ihrem Stil, eine Änderung des Stils erreicht alle
+- **Assets**: die Komponenten und Bilder der Datei zum Ziehen auf die Fläche, dazu ihre Stile; der Reiter *Übersicht* einer Datei zeigt alle Screens und das Designsystem
+
+**Prototyp**
+- **Verbindungen** (Klick, Hover, nach Zeit → Navigieren, Overlay, Schließen, Zurück, Adresse öffnen) mit Übergängen (Überblenden, Schieben, Einschieben) – als Pfeile auf der Fläche
+- **Präsentieren** im Editor und auf dem Link: ein Screen nach dem anderen im Gerätrahmen, Hotspots, Rückweg, Liste der Screens, Vollbild
+
+**Übergabe an Kunden: Inspect, Abstände, Code**
+- Ein **Link** `/s/<token>` ohne Konto, nur lesend: **Ansehen**, **Inspect**, **Prototyp**, **Kommentare**, **Assets herunterladen** – jede Möglichkeit einzeln schaltbar, mit Ablaufdatum; ein neuer Link macht den alten ungültig; **QR-Code** (SVG, PNG), Teilen-Menü des Geräts, **per E-Mail** über MatSMTP
+- **Inspect** auf dem Link und im Editor: Maße, **rote Abstandslinien** zur Auswahl beim Darüberfahren, Farben (HEX / RGB / HSL), Verläufe, Effekte, Typografie, Textinhalt
+- **Code** der Auswahl: **CSS**, **HTML** (ein Rahmen mit Flexbox fürs Auto-Layout), **React (JSX)** und **Design-Tokens** – in px oder rem, zum Kopieren und Herunterladen
+- **Export** von Ebenen und Screens als **PNG, JPG, SVG** (Exporteinstellungen je Ebene, mehrere Größen, ZIP), Design-Tokens als **CSS, JSON (W3C-Format) oder JS**, die ganze Datei als `.matfig.json` (mit Bildern) zum Importieren
+
+**Kommentare & Versionen**
+- **Kommentare** an Stellen im Design: nummerierte Pins, Threads, Antworten, erledigt / wieder offen, löschen – im Editor, auf dem Link (auch von Kunden ohne Konto, mit selbst gewähltem Namen) und im Reiter *Kommentare*
+- **Versionen**: benannte und automatische Stände, Vorschau, Wiederherstellen (rückgängig machbar)
 
 **KI** (optional, eigene Verbindung oder MatAi)
-- **Aus der Skizze**: Handzeichnung, Foto eines Plans oder Makler-Grundriss → Wände, Türen, Fenster, Räume; die Skizze bleibt zum Vergleich unter dem Plan
-- **Einrichten**: einen Raum im gewünschten Stil möblieren lassen (Skandinavisch, Modern, Gemütlich …), mit Laufwegen, passenden Farben, Wandfarbe und Boden
-- **Ändern per Wunsch**: „Mach das Bad 50 cm breiter und setz ein Fenster in die Küche“
-- Jede Änderung der KI landet im **Journal** und lässt sich **rückgängig** machen (die neueste zuerst); „**Vollständige Anweisung anzeigen**“ zeigt genau den Text, der an das Modell geht
+- **Neuer Screen**: „Ein Einstellungs-Screen für die Habit-App, mobil“ – gebaut aus den Stilen und Komponenten der Datei
+- **Aus einem Bild**: Screenshot, Wireframe oder Skizze auf Papier → bearbeitbare Rahmen, Texte und Formen
+- **Ändern**: „Übersetze die Auswahl ins Deutsche“, „Mach die Karten kompakter“ – nur in der Auswahl
+- Jede Änderung der KI landet im **Verlauf** und lässt sich **rückgängig** machen (die neueste zuerst); „**Vollständige Anweisung an die KI anzeigen**“ zeigt genau den Text, der an das Modell geht
 
-**Ergebnisse schön zeigen**
-- **Bilder aus 3D** in hoher Auflösung (2400 × 1500) in die **Galerie** des Projekts oder direkt aufs Gerät; ein Bild wird zum **Titelbild**
-- **Exposé** je Projekt: Titelbild, Kennzahlen, je Geschoss der Grundriss und das **Raumbuch** (Raum, Bodenbelag, Fläche, Umfang, Summe) – **druckfertig**
-- Grundriss als **PNG** oder **SVG** mit Maßen und Flächen
-- **Link zum Ansehen** (2D, 3D, Raumbuch, auf Wunsch die Bilder; nie die Adresse des Projekts, nie die Skizzen), **QR-Code**, Teilen-Menü des Geräts, **per E-Mail** über MatSMTP
-
-**Projekte und Geschosse**
-- Vorlagen: **leer**, **ein Raum**, eine eingerichtete **Beispielwohnung** (≈ 75 m²) oder **aus einer Skizze**
-- Mehrere **Geschosse** (Ebene, Raumhöhe, Wandstärke); ein neues Obergeschoss kann die **Wände des Geschosses darunter** übernehmen
-- **Speichern von selbst**, mit Revision: wurde dasselbe Geschoss woanders geändert (anderer Tab, anderes Gerät), fragt MatFig, welcher Stand bleibt
-
-**Oberfläche**
-- Ein ruhiger, heller Planer wie eine native App: schwebende Glas-Bedienelemente, große Ziele, Inspektor rechts – am **Smartphone** Werkzeuge unten und der Inspektor als **Bottom Sheet**
-- **Deutsch und Englisch**, **hell / dunkel**; Design von [MatDesign](https://github.com/Real-TTX/MatDesign) (MatUi 0.14, Optik *airy*), der Planer als eigene Oberfläche darauf
-- **PWA**: installierbar; ein geöffneter Plan **funktioniert offline weiter** – die Änderungen bleiben auf dem Gerät und werden gespeichert, sobald das Netz zurück ist
+**Projekte, Oberfläche, PWA / Offline**
+- **Projekte** als Ordner mit Farbe; **Dateien** aus Vorlagen (**leer**, **Mobil**, **Web**, die **Startvorlage** mit kleinem Designsystem, Login- und Home-Screen) oder importiert; **Zuletzt geöffnet**, **Geteilt**, Suche, Sortierung, Galerie oder Liste
+- Je Datei die Reiter **Übersicht**, **Allgemein**, **Versionen**, **Kommentare**, **Teilen**, **Export**; ein Screen der Übersicht öffnet den Editor genau dort
+- Ein ruhiger Editor wie ein natives Werkzeug: Ebenen links, Design / Prototyp / Untersuchen rechts, Werkzeuge oben – am **Smartphone** Werkzeuge unten und die Panels als **Bottom Sheet**; **Deutsch und Englisch**, **hell / dunkel**; Design von [MatDesign](https://github.com/Real-TTX/MatDesign) (MatUi 0.18, Optik *airy*)
+- **PWA**: installierbar, eigene Offline-Seite, Safe Areas und Statusleiste auf iOS; eine einmal geöffnete Datei öffnet **offline** im Editor, Änderungen werden gespeichert, sobald das Netz zurück ist
 - **Deine Daten (DSGVO)**: alles als JSON herunterladen und das Konto endgültig löschen. Das erste Konto ist der Administrator
+
+**Mattiverse** (alles optional)
+- **MatIdentity**: Anmeldung über OpenID Connect, ein Konto für alle Mat-Apps
+- **MatSMTP**: den Link per E-Mail schicken
+- **MatAi**: die KI ohne eigenes Profil
+- Plattform-API (`/api`: Zustand, Einstellungen, Aktionen) und Beiträge zum Home-Screen – siehe [Plattform](#plattform-mattiverse-matidentity-matsmtp-matai)
 
 ## Screenshots
 
-| Planer 2D | Raum mit Bodenbelag und Wandfarbe |
+| Startseite | Dateien |
 |---|---|
-| ![Der Planer mit der Beispielwohnung](docs/images/editor-2d.png) | ![Ein ausgewählter Raum im Inspektor](docs/images/room.png) |
+| ![Die Startseite vor der Anmeldung](docs/images/landing.png) | ![Die zuletzt geöffneten Dateien als Galerie](docs/images/files.png) |
 
-| Möbelkatalog | Begehen in Augenhöhe |
+| Auto-Layout | Untersuchen: Code im Editor |
 |---|---|
-| ![Der Möbelkatalog](docs/images/catalog.png) | ![Der Blick in Augenhöhe](docs/images/walk.png) |
+| ![Eine Liste mit vertikalem Auto-Layout, rechts Richtung, Abstand und Innenabstände](docs/images/auto-layout.png) | ![Der Reiter Untersuchen mit dem CSS eines Buttons](docs/images/inspect.png) |
 
-| Exposé | Mit KI einrichten |
+| Prototyp-Verbindungen | Kommentare |
 |---|---|
-| ![Das Exposé eines Projekts](docs/images/overview.png) | ![Die KI richtet das Wohnzimmer ein](docs/images/ai-furnish.png) |
+| ![Die Verbindungen der vier Screens als Pfeile](docs/images/prototype.png) | ![Pins auf den Screens, rechts die Threads – auch der eines Kunden](docs/images/comments.png) |
 
-| Projekte | Geteilter Link (3D) |
+| Link: Inspect mit roten Abständen | Link: Prototyp |
 |---|---|
-| ![Die Projekte als Galerie](docs/images/projects.png) | ![Die Seite eines geteilten Projekts](docs/images/shared-3d.png) |
+| ![Der Kunde misst die Abstände eines Textes zur Karte und sieht Typografie und Code](docs/images/link-inspect.png) | ![Der Prototyp auf dem Link im Gerätrahmen](docs/images/link-prototype.png) |
 
-| Planer am Smartphone | Katalog am Smartphone | 3D am Smartphone | Dunkel |
-|---|---|---|---|
-| <img src="docs/images/phone-editor.png" width="200" alt="Der Planer auf dem Smartphone"> | <img src="docs/images/phone-catalog.png" width="200" alt="Der Katalog als Bottom Sheet"> | <img src="docs/images/phone-3d.png" width="200" alt="3D auf dem Smartphone"> | ![Der Planer im dunklen Design](docs/images/editor-dark.png) |
+| Teilen | Mit KI gestalten |
+|---|---|
+| ![Der Link mit seinen Optionen und dem QR-Code](docs/images/share.png) | ![Der Dialog der KI: ein neuer Screen aus einem Satz](docs/images/ai-dialog.png) |
 
-## Starten
+| Projekte | Dunkel |
+|---|---|
+| ![Die Projekte als Galerie](docs/images/projects.png) | ![Der Editor im dunklen Design](docs/images/editor-dark.png) |
+
+| Editor am Smartphone | Link am Smartphone |
+|---|---|
+| <img src="docs/images/phone-editor.png" width="240" alt="Der Editor auf dem Smartphone"> | <img src="docs/images/phone-link.png" width="240" alt="Inspect auf dem Link am Smartphone"> |
+
+Die Bilder macht `tests/e2e/screens.js` (siehe [Entwicklung](#entwicklung)) mit Demo-Inhalten: der Startvorlage „Orbit“, einer Website und der Banking-App „Lumio“ aus `tests/e2e/fixtures/lumio-banking.matfig.json`.
+
+## Installation
 
 ```bash
 docker compose up -d                                       # Release (Branch main, Image :latest)
@@ -91,17 +110,17 @@ Dann **http://localhost:7053** öffnen und registrieren – das erste Konto ist 
 | `docker-compose.dev.yml` | dev | `ghcr.io/real-ttx/matfig:nightly` | web, db, pgadmin |
 | `docker-compose.local.yml` | – | lokal gebaut (`matfig:local`) | web, db, pgadmin |
 
-Ein Stack je Datei (`matfig`, `matfig-dev`, `matfig-local`); Volumes je Stack: `web-data` (Schlüssel der Sitzungen, verschlüsselte KI-Schlüssel und -Anmeldungen) und `db-data` (PostgreSQL 17), bei dev/local zusätzlich `pgadmin-data`. Die Compose-Dateien brauchen **keine** Variablen. Für den Betrieb im Internet das Datenbank-Passwort ändern und einen TLS-Proxy (Caddy, Traefik) davorsetzen, der `X-Forwarded-Proto` / `X-Forwarded-Host` setzt.
+Ein Stack je Datei (`matfig`, `matfig-dev`, `matfig-local`); Volumes je Stack: `web-data` (Schlüssel der Sitzungen, verschlüsselte KI-Schlüssel und -Anmeldungen) und `db-data` (PostgreSQL 17), bei dev/local zusätzlich `pgadmin-data`. Die Compose-Dateien brauchen **keine** Variablen. Für den Betrieb im Internet das Datenbank-Passwort ändern und einen TLS-Proxy (Caddy, Traefik) davorsetzen, der `X-Forwarded-For` / `-Proto` setzt; läuft er nicht in einem privaten Netz oder soll auch `X-Forwarded-Host` gelten, seine Adresse in `MATFIG_TRUSTED_PROXIES` eintragen.
 
 ### KI einrichten
 
 *Administration → KI → Profile*: beliebig viele benannte Verbindungen, genau eine ist aktiv.
 
-- **API (OpenAI-kompatibel)**: OpenAI, **Mistral (EU)**, OpenRouter (auch kostenlose Modelle), DeepSeek oder ein eigener Server – Vorlage wählen, Schlüssel eintragen, „Modelle laden“. Für **Skizzen** braucht es ein Modell, das **Bilder** sieht.
+- **API (OpenAI-kompatibel)**: OpenAI, **Mistral (EU)**, OpenRouter (auch kostenlose Modelle), DeepSeek oder ein eigener Server – Vorlage wählen, Schlüssel eintragen, „Modelle laden“. Für **Screens aus Bildern** braucht es ein Modell, das **Bilder** sieht.
 - **ChatGPT-Konto**: Anmeldung per **Code** wie bei Codex (Adresse öffnen, anmelden, Code eingeben); der Zugang erneuert sich selbst.
-- Ohne eigenes Profil nutzt MatFig **MatAi** über Mattiverse (`ai.openai`), falls verbunden – für Skizzen das virtuelle Modell `vision`.
+- Ohne eigenes Profil nutzt MatFig **MatAi** über Mattiverse (`ai.openai`), falls verbunden – für Bilder das virtuelle Modell `vision`.
 
-Schlüssel und Anmeldungen liegen **nur verschlüsselt im Datenvolume**, nie in der Datenbank, einem Backup oder einer Seite. Die Anweisung an die KI hat Schichten: Vorgabe des Betreibers (`MATFIG_AI_OPERATOR`) plus Ergänzung je Aktion → Grundanweisung der Seite (leer = eingebauter Text) → fester Teil (Format, Katalog, Regeln) → die Lage (Geschoss, Plan, Raum, Wunsch). Name, Beschreibung und Adresse eines Projekts gehen **nur mit Schalter** an das Modell. Grenzen pro Person und Tag/Monat, für alle im Monat und pro Adresse und Minute (gespeichert wird nur ein täglich wechselnder Hash der Adresse). Bei Anbietern außerhalb der EU gehört die Übermittlung in die Datenschutzerklärung.
+Schlüssel und Anmeldungen liegen **nur verschlüsselt im Datenvolume**, nie in der Datenbank, einem Backup oder einer Seite. Die Anweisung an die KI hat Schichten: Vorgabe des Betreibers (`MATFIG_AI_OPERATOR`) plus Ergänzung je Aktion → Grundanweisung der Seite (leer = eingebauter Text) → fester Teil (Format, Regeln) → die Lage (Seite, Screens, Stile, Komponenten, Auswahl, Wunsch). Die Namen von Projekt und Datei gehen **nur mit Schalter** an das Modell. Grenzen pro Person und Tag/Monat, für alle im Monat und pro Adresse und Minute (gespeichert wird nur ein täglich wechselnder Hash der Adresse). Bei Anbietern außerhalb der EU gehört die Übermittlung in die Datenschutzerklärung.
 
 ### Einstellungen (Umgebung)
 
@@ -114,34 +133,39 @@ Keine davon ist nötig; ohne sie läuft MatFig allein mit eigenen Konten, ohne E
 | `MATFIG_AI_OPERATOR` | Vorgabe des Betreibers an die KI (die äußerste Schicht der Anweisung) |
 | `MAT_API_KEY` | Schlüssel für die Plattform-API `/api/*` (Header `X-Api-Key`) |
 | `MAT_PUBLIC_URL` | öffentliche Adresse (für die Links, den QR-Code und die E-Mails); solange sie gesetzt ist, steht sie auf *Administration → System* fest |
+| `MAT_INTERNAL_URL` | interne Adresse, unter der Mattiverse MatFig erreicht |
 | `MAT_FRAME_ANCESTORS` | Adressen, die MatFig in einem Frame zeigen dürfen (Mattiverse), durch Leerzeichen getrennt |
+| `MATFIG_TRUSTED_PROXIES` | Adressen oder Netze (`10.0.0.5, 172.18.0.0/16`) des Reverse-Proxys, dessen `X-Forwarded-For/-Proto/-Host` gelten. Ohne: nur dieser Rechner und die privaten Netze (Docker, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), und nur Adresse und Schema. Alle Grenzen pro Adresse hängen daran |
 | `MATIDENTITY_AUTHORITY`, `MATIDENTITY_CLIENT_ID`, `MATIDENTITY_CLIENT_SECRET`, `MATIDENTITY_INTERNAL_URL` | Anmeldung über MatIdentity |
-| `MATSMTP_HOST`, `MATSMTP_PORT`, `MATSMTP_USERNAME`, `MATSMTP_PASSWORD`, `MATSMTP_FROM`, `MATSMTP_TLS` | E-Mails über MatSMTP (ein Projekt per Mail teilen) |
+| `MATSMTP_HOST`, `MATSMTP_PORT`, `MATSMTP_USERNAME`, `MATSMTP_PASSWORD`, `MATSMTP_FROM`, `MATSMTP_TLS` | E-Mails über MatSMTP (einen Link per Mail schicken) |
 | `MATAI_URL`, `MATAI_KEY`, `MATAI_MODEL` | die KI über MatAi, wenn kein eigenes Profil eingerichtet ist |
 
 ## Plattform (Mattiverse, MatIdentity, MatSMTP, MatAi)
 
-MatFig erfüllt den Plattform-Vertrag 2 der Mat-Apps ([MatDesign `docs/PLATFORM.md`](https://github.com/Real-TTX/MatDesign/blob/main/docs/PLATFORM.md), das App-Modell in `docs/APP-MODEL.md`; Paket MatPlatform 2.5.0 in `src/MatFig/MatPlatform`, eine Kopie).
+MatFig erfüllt den Plattform-Vertrag 2 der Mat-Apps ([MatDesign `docs/PLATFORM.md`](https://github.com/Real-TTX/MatDesign/blob/main/docs/PLATFORM.md), das App-Modell in `docs/APP-MODEL.md`; Paket MatPlatform 2.6.0 in `src/MatFig/MatPlatform`, eine Kopie).
 
 | Endpunkt | Inhalt | Zugriff |
 |---|---|---|
 | `GET /api` | Beschreibung: Seiten *Übersicht* und *Einstellungen*, Kacheln, Felder, Schaltflächen, Rollen `admin`/`user`, was MatFig nutzt (`consumes`) und einem Home-Screen hinzufügt (`contributes`) | anonym |
 | `GET /api/health` | `ok` / `degraded` (kein aktiver Administrator) / `down` (Datenbank weg) | anonym |
-| `GET /api/state[/{key}]` | Kacheln: aktive Benutzer, Projekte, Geschosse, Bilder aus 3D, geändert in 7 Tagen, KI-Läufe im Monat, Registrierung, letzte Änderung | Schlüssel oder Token |
+| `GET /api/state[/{key}]` | Kacheln: aktive Benutzer, Projekte, Dateien, bearbeitet in 7 Tagen, geteilte Dateien, Bilder, KI-Läufe im Monat, Registrierung, letzte Änderung | Schlüssel oder Token |
 | `GET`/`PUT /api/configure` | Registrierung offen, öffentliche Adresse (fest, solange `MAT_PUBLIC_URL` gesetzt ist) | Schlüssel oder Token |
-| `POST /api/actions/cleanUp` | beendete Sitzungen und vor über 30 Tagen gelöschte Projekte endgültig entfernen | Schlüssel oder Token |
+| `POST /api/actions/cleanUp` | beendete Sitzungen, vor über 30 Tagen gelöschte Projekte und Dateien, ungenutzte Bilder und alte automatische Versionen endgültig entfernen | Schlüssel oder Token |
 | `GET /api/connections` | dasselbe wie die Seite *Verbindungen*, als JSON | Schlüssel oder Token |
 
-**Was MatFig nutzt** – alles optional: `identity.oidc` (Anmeldung über **MatIdentity**: OpenID Connect mit PKCE, Back-Channel-Logout; lokale Anmeldung unter `/Account/Login?local=1`), `mail.smtp` (Projekt per Mail über **MatSMTP**) und `ai.openai` (die KI über **MatAi**, wenn kein eigenes Profil aktiv ist). *Administration → Verbindungen* zeigt, was verbunden ist.
+**Was MatFig nutzt** – alles optional: `identity.oidc` (Anmeldung über **MatIdentity**: OpenID Connect mit PKCE, Back-Channel-Logout; lokale Anmeldung unter `/Account/Login?local=1`), `mail.smtp` (Links per Mail über **MatSMTP**) und `ai.openai` (die KI über **MatAi**, wenn kein eigenes Profil aktiv ist). *Administration → Verbindungen* zeigt, was verbunden ist.
 
-**Was MatFig einem Home-Screen hinzufügt**: das Symbol **MatFig** (`/Projects`) mit *Neues Projekt*, *Aus Skizze (KI)* und *Alle Projekte*; für Administratoren die Widgets **Projekte** und **Aktive Benutzer**.
+**Was MatFig einem Home-Screen hinzufügt**: das Symbol **MatFig** (`/Files`) mit *Neue Datei*, *Zuletzt geöffnet* und *Alle Projekte*; für Administratoren die Widgets **Dateien** und **Aktive Benutzer**.
 
 ## Entwicklung
 
-- .NET 10, ASP.NET Core **Razor Pages**, EF Core + **PostgreSQL**, MatUi-Toolkit von MatDesign (kopiert nach `wwwroot/matui`), **three.js** 0.187 (kopiert nach `wwwroot/lib/three`), eigenes JavaScript als ES-Module ohne Build-Schritt, QR-Codes mit QRCoder
-- Der Plan eines Geschosses ist **ein JSON-Dokument** ([docs/PLAN-FORMAT.md](docs/PLAN-FORMAT.md)), das der Server bei jedem Speichern prüft (`PlanContent`: Erlaubt-Listen, Wertebereiche, Bezüge); der Editor ist in [docs/EDITOR.md](docs/EDITOR.md) beschrieben
-- Geschäftslogik in statischen Klassen mit Rechteprüfung in jeder Funktion (`Services/Projects`, `Services/Plans`, `Services/Ai`, `Services/Accounts`); keine Datenbankabfragen in Seiten
+- .NET 10, ASP.NET Core **Razor Pages**, EF Core + **PostgreSQL**, MatUi-Toolkit von MatDesign (kopiert nach `wwwroot/matui`), eigenes JavaScript als ES-Module ohne Build-Schritt (`wwwroot/js/fig/`), QR-Codes mit QRCoder
+- Eine Datei ist **ein JSON-Dokument** ([docs/FIG-FORMAT.md](docs/FIG-FORMAT.md)), das der Server bei jedem Speichern prüft (`FileContent.Normalize`: Erlaubt-Listen, Wertebereiche, Bezüge); Editor und Link sind in [docs/EDITOR.md](docs/EDITOR.md) beschrieben, Daten, Geschäftslogik, Endpunkte und Seiten in [docs/SERVER.md](docs/SERVER.md)
+- Geschäftslogik in statischen Klassen mit Rechteprüfung in jeder Funktion (`Services/Designs`, `Services/Ai`, `Services/Accounts`); keine Datenbankabfragen in Seiten
 - `dotnet build MatFig.slnx`, `dotnet test` – mit `MATFIG_TEST_DB` (z. B. `Host=localhost;Port=7063;Username=matfig;Password=matfig;Database=postgres`) laufen auch die Datenbank-Tests, jeder in einer eigenen Datenbank
+- `node --test tests/js` – die Unit-Tests der JS-Module (Node 22+, ohne Pakete)
+- `node tests/e2e/flow.js <adresse> <ordner>` (mit `playwright-core` über `NODE_PATH`, Playwrights Headless-Shell) – der ganze Ablauf im Browser gegen eine App mit leerer Datenbank: Editor, Link als Gast, KI mit `tests/e2e/fake-ai.js`, Smartphone, dunkel, offline
+- `node tests/e2e/screens.js <adresse> [ordner]` – die Screenshots dieser Seite (Standard `docs/images`), ebenfalls gegen eine App mit leerer Datenbank: legt die Demo-Inhalte über die Oberfläche an (Import der Banking-App auf dem Reiter *Dateien* eines Projekts) und fotografiert Editor, Link, Smartphone und das dunkle Design
 - `./scripts/redeploy.ps1` baut den Container neu und startet den lokalen Stack (`-Clean` = leere Datenbank)
 - Migrationen: `dotnet ef migrations add <Name> -p src/MatFig -o Data/Migrations` (werden beim Start angewendet)
 - Texte: `src/MatFig/Resources/Texts/*.json` (`{"en": …, "de": …}`); ein Test prüft, dass jeder benutzte Schlüssel in beiden Sprachen existiert
@@ -164,4 +188,4 @@ Major/Minor stehen in `Directory.Build.props`; die GitHub Action `.github/workfl
 |---|---|---|---|---|---|
 | <img src="docs/logo/matfig-favicon.svg" width="32"> | <img src="docs/logo/matfig-mark.svg" width="64"> | <img src="docs/logo/matfig-maskable.svg" width="64"> | <img src="docs/logo/matfig-logo.svg" width="200"> | <img src="docs/logo/matfig-logo-dark.svg" width="200"> | <img src="docs/logo/matfig-mono.svg" width="64"> |
 
-Ein Grundriss von oben – Außenwände, eine Innenwand, die offene Tür mit ihrem Schwung und ein Fenster – auf **Walnuss #8B5E3C** (weiße Schrift darauf: 5,6 : 1; die nächste App-Farbe, MatGits Bronze, liegt 0,56 entfernt). Das Favicon lässt Schwung, Fenster und Bodentöne weg, damit es bei 16 px lesbar bleibt.
+Eine ausgewählte Zeichenfläche mit vier Anfassern, darauf ein Vektorpfad mit Ankerpunkt, Griff und Bézierkurve – auf **Orchidee #8F3FBF** (weiße Schrift darauf: 5,8 : 1; Links im dunklen Design #D3A6F0).

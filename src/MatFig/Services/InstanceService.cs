@@ -1,23 +1,25 @@
 using MatFig.Data;
 using MatFig.Localization;
+using MatFig.Services.Designs;
 using MatPlatform;
 using Microsoft.EntityFrameworkCore;
 
 namespace MatFig.Services;
 
-/// <summary>The numbers of the installation (the platform tiles, the admin page System). Nothing here says what a plan holds: only how many.</summary>
+/// <summary>The numbers of the installation (the platform tiles, the admin page System). Nothing here says what a design holds: only how many.</summary>
 public sealed record InstanceSnapshot(
     int Users,
     int Admins,
     int Projects,
-    int Floors,
-    int Renders,
-    int ProjectsChangedLast7Days,
+    int Files,
+    int FilesEditedLast7Days,
+    int SharedFiles,
+    int Images,
     int AiRunsThisMonth,
     DateTime? LastActivityUtc);
 
 /// <summary>What the housekeeping removed.</summary>
-public sealed record CleanUpResult(int Sessions, int Projects, int AiRuns);
+public sealed record CleanUpResult(int Sessions, int Projects, int Files, int Comments, int Images, int Versions, int AiRuns);
 
 /// <summary>
 /// The installation as a whole: its numbers, the few settings of the system (registration, public address), the state of the database and the housekeeping.
@@ -51,11 +53,12 @@ public sealed class InstanceService(AppDbContext db, AccountService accounts, Ma
             Users: await db.Users.CountAsync(u => u.IsActive, ct),
             Admins: await db.Users.CountAsync(u => u.IsActive && u.Role == UserRole.Admin, ct),
             Projects: await db.Projects.CountAsync(ct),
-            Floors: await db.Floors.CountAsync(f => f.Project!.UpdateState != SoftEntity.Deleted, ct),
-            Renders: await db.ProjectImages.CountAsync(i => i.Kind == ProjectImageKind.Render && i.Project!.UpdateState != SoftEntity.Deleted, ct),
-            ProjectsChangedLast7Days: await db.Projects.CountAsync(p => p.UpdateDate >= weekAgo, ct),
+            Files: await db.Files.CountAsync(f => f.Project!.UpdateState != SoftEntity.Deleted, ct),
+            FilesEditedLast7Days: await db.Files.CountAsync(f => f.Project!.UpdateState != SoftEntity.Deleted && f.UpdateDate >= weekAgo, ct),
+            SharedFiles: await db.Files.CountAsync(f => f.Project!.UpdateState != SoftEntity.Deleted && f.ShareOn && (f.ShareExpires == null || f.ShareExpires > now), ct),
+            Images: await db.Images.CountAsync(ct),
             AiRunsThisMonth: await db.AiRuns.CountAsync(r => r.StartDate >= new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc), ct),
-            LastActivityUtc: await db.Projects.MaxAsync(p => (DateTime?)p.UpdateDate, ct));
+            LastActivityUtc: await db.Files.MaxAsync(f => (DateTime?)f.UpdateDate, ct));
     }
 
     /// <summary>Has anybody registered yet?</summary>
@@ -117,8 +120,9 @@ public sealed class InstanceService(AppDbContext db, AccountService accounts, Ma
     public static bool IsPublicUrl(string url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https";
 
     /// <summary>
-    /// The housekeeping: ended and old sessions go, a project that was deleted more than 30 days ago is removed for good (with its floors, pictures and journal),
-    /// and the log of the AI keeps 180 days.
+    /// The housekeeping: ended and old sessions go; a project or a file that was deleted more than 30 days ago is removed for good (with its images, versions, comments
+    /// and journal), and so are comments deleted that long ago; images no state of their file uses any more go (<see cref="ImageService.DeleteUnusedAsync"/>), every file
+    /// keeps its newest 50 automatic versions, and the log of the AI keeps 180 days.
     /// </summary>
     public async Task<CleanUpResult> CleanUpAsync(CancellationToken ct = default)
     {
@@ -126,7 +130,11 @@ public sealed class InstanceService(AppDbContext db, AccountService accounts, Ma
         var limit = now.AddDays(-30);
         var sessions = await db.Sessions.Where(s => s.IsRevoked || s.ExpiresDate < now.AddDays(-1)).ExecuteDeleteAsync(ct);
         var projects = await db.Projects.IgnoreQueryFilters().Where(p => p.UpdateState == SoftEntity.Deleted && p.UpdateDate < limit).ExecuteDeleteAsync(ct);
+        var files = await db.Files.IgnoreQueryFilters().Where(f => f.UpdateState == SoftEntity.Deleted && f.UpdateDate < limit).ExecuteDeleteAsync(ct);
+        var comments = await db.Comments.IgnoreQueryFilters().Where(c => c.UpdateState == SoftEntity.Deleted && c.UpdateDate < limit).ExecuteDeleteAsync(ct);
+        var images = await ImageService.DeleteUnusedAsync(db, ct);
+        var versions = await VersionService.TrimAllAsync(db, ct);
         var runs = await db.AiRuns.Where(r => r.StartDate < now.AddDays(-180)).ExecuteDeleteAsync(ct);
-        return new CleanUpResult(sessions, projects, runs);
+        return new CleanUpResult(sessions, projects, files, comments, images, versions, runs);
     }
 }

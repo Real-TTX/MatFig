@@ -1,0 +1,22 @@
+@model (FileRow File, string Meta, bool ShowProject)
+@*
+    A design file in a gallery with its actions under the tile: open in the editor (the tile itself does that too), the overview, the link, duplicate, and – after a space – delete.
+    The page that shows it has the handlers Duplicate and Delete (parameter "file").
+*@
+@{
+    var f = Model.File;
+}
+<div class="mf-file-card">
+    <partial name="_FileTile" model="(f, Model.Meta, Model.ShowProject)" />
+    <div class="mf-file-card__actions">
+        <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Design/@f.Id" aria-label="@L["Files.OpenNamed", f.Name]" data-tip="@L["Files.Open"]">@Ui.Icon("pen-tool")</a>
+        <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Files/@f.Id" aria-label="@L["Files.DetailsNamed", f.Name]" data-tip="@L["FileTabs.Overview"]">@Ui.Icon("info")</a>
+        <a class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" href="/Files/@f.Id/Share" aria-label="@L["Files.ShareNamed", f.Name]" data-tip="@L["FileTabs.Share"]">@Ui.Icon("share")</a>
+        <form method="post" asp-page-handler="Duplicate" asp-route-file="@f.Id">
+            <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm" aria-label="@L["Files.DuplicateNamed", f.Name]" data-tip="@L["Files.Duplicate"]">@Ui.Icon("copy")</button>
+        </form>
+        <form method="post" asp-page-handler="Delete" asp-route-file="@f.Id" class="mf-file-card__delete">
+            <button type="submit" class="mat-btn mat-btn--ghost mat-btn--icon mat-btn--sm mat-btn--danger" aria-label="@L["Files.DeleteNamed", f.Name]" data-tip="@L["Common.Delete"]" data-confirm="@L["Files.DeleteConfirm", f.Name]" data-confirm-ok="@L["Common.Delete"]">@Ui.Icon("trash")</button>
+        </form>
+    </div>
+</div>

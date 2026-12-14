@@ -1,6 +1,5 @@
 using System.Text;
 using MatFig.Data;
-using MatFig.Services.Plans;
 
 namespace MatFig.Services.Ai;
 
@@ -9,20 +8,21 @@ namespace MatFig.Services.Ai;
 /// <list type="number">
 /// <item>the operator's (the variable <c>MATFIG_AI_OPERATOR</c>, e.g. set by a cloud) and the addition per action (<see cref="AiSettings.ActionInstruction"/>),</item>
 /// <item>the instruction of the site (<see cref="AiSettings.Instruction"/>; empty = <see cref="DefaultSite"/>),</item>
-/// <item>the fixed part nobody edits: the format of a plan, the catalog, the rules, the shape of the answer (<see cref="Fixed"/>),</item>
-/// <item>the situation: the floor, the plan as JSON, the room, the request (the user message, <see cref="PlanAssistant"/>).</item>
+/// <item>the fixed part nobody edits: the format of a design document, the rules, the shape of the answer (<see cref="Fixed"/>),</item>
+/// <item>the situation: the page, the selection, the styles and components, the request (the user message, written by <see cref="DesignAssistant"/>).</item>
 /// </list>
-/// "Show the full instruction" shows exactly what goes to the model. The boundary is the code, never this text: every answer is checked by <see cref="PlanContent"/>.
+/// "Show the full instruction" shows exactly what goes to the model. The boundary is the code, never this text: every answer is merged by
+/// <see cref="DesignAssistant"/> (only the layers of the scope, fresh ids) and checked by <c>Services.Designs.FileContent.Normalize</c> before it is stored.
 /// </summary>
 public static class AiInstructions
 {
     public const string OperatorVariable = "MATFIG_AI_OPERATOR";
 
     public const string DefaultSite = """
-        You are the interior and floor-plan assistant of MatFig, a calm, precise room planner. Plan homes that are realistic to build and pleasant to live in:
-        sensible circulation (at least 90 cm free in front of furniture you walk along, 80 cm doors, 120 cm in front of a kitchen counter), furniture against walls where it belongs,
-        beds with access from both sides when there is room, no furniture in front of doors or windows, rugs under seating groups, plants and lamps to finish a room.
-        Prefer a tidy, harmonious result with a consistent colour palette over many objects.
+        You are the design assistant of MatFig, a calm, precise interface design tool. Design screens that a real product team would ship:
+        a clear hierarchy (one primary action per screen), an 8-point spacing system, generous white space, aligned edges, readable type (body 16 px, at least 12 px),
+        WCAG AA contrast for text, touch targets of at least 44 px on phones, consistent corner radii and a restrained palette. Reuse the colour, text and effect styles
+        and the components of the file before you invent new ones, and use auto layout for stacks, rows, buttons, cards and lists.
         """;
 
     /// <summary>The system message: operator, site and fixed part, in that order.</summary>
@@ -52,64 +52,75 @@ public static class AiInstructions
         return sb.ToString();
     }
 
-    /// <summary>The fixed part: format, catalog, rules and the shape of the answer of this action.</summary>
+    /// <summary>The fields one of which the answer of an action must have (<see cref="AiService.Call.RequiredField"/>: alternatives separated by <c>|</c>).</summary>
+    public static string RequiredField(AiAction action) => action switch
+    {
+        AiAction.Generate or AiAction.FromImage => "nodes|frame|node",
+        AiAction.Edit => "changes|add|remove",
+        _ => "message",
+    };
+
+    /// <summary>The fixed part: the format, the rules and the shape of the answer of this action.</summary>
     public static string Fixed(AiAction action, string language)
     {
         var sb = new StringBuilder("## Format (fixed)\n");
-        sb.Append(Format);
-        sb.Append("\n\n## Catalog of furniture (kind, group, usual width x depth x height)\n").Append(Catalog.ForInstruction());
-        sb.Append("\n\nRoom types: ").Append(string.Join(", ", Catalog.RoomTypes));
-        sb.Append("\nFloorings: ").Append(string.Join(", ", Catalog.Floorings.Select(f => f.Id)));
-        sb.Append("\nOpening types: ").Append(string.Join(", ", Catalog.OpeningTypes));
-        sb.Append("\nWall finishes (with their usual colour): ").Append(Catalog.FinishesForInstruction());
-        sb.Append("\n\n## Your task and the answer (fixed)\n").Append(action switch
+        sb.Append(Format.Trim());
+        sb.Append("\n\n## Your task and the answer (fixed)\n").Append((action switch
         {
-            AiAction.Sketch => Sketch,
-            AiAction.Furnish => Furnish,
+            AiAction.Generate => Generate,
+            AiAction.FromImage => FromImage,
             AiAction.Edit => Edit,
             _ => "Answer with one JSON object {\"message\": \"...\"}.",
-        });
-        sb.Append("\n\nRules: answer with exactly ONE JSON object, no Markdown, no text around it. Only kinds, types and floorings from the lists above. Colours as #rrggbb. ")
-          .Append("Write \"message\" (one to three friendly sentences about what you did, no lists) in ").Append(language == "de" ? "German (du-form)" : "English").Append('.');
+        }).Trim());
+        sb.Append("\n\nRules: answer with exactly ONE JSON object, no Markdown, no text around it. Only the node types, fields and values of the format. Colours as #rrggbb. ")
+          .Append("Write the texts of the design in the language of the request (or of the design when the request asks for none). Write \"message\" (one to three friendly sentences about what you did, no lists) in ")
+          .Append(language == "de" ? "German (informal \"du\")" : "English").Append('.');
         return sb.ToString();
     }
 
     private const string Format = """
-        Units are centimetres. Coordinates are seen from above: x to the right, y DOWN (like a screen). A floor plan is
-        {"walls":[{"id","a":[x,y],"b":[x,y],"t":thickness}], "openings":[{"id","wall":"<wall id>","type","at":distance from wall.a to the CENTRE of the opening,"w","h","sill","flip":bool,"side":bool}],
-         "rooms":[{"id","name","type","pts":[[x,y],...],"floor":"<flooring>","wall":"#rrggbb","finish":"<wall finish>"}], "items":[{"id","kind","x","y","r","w","d","h","color"}]}
-        - A room's "finish" and "wall" colour dress all its walls; a single wall face can differ: walls[].sides = {"n": {"finish","color"} | null, "o": {...} | null}
-          ("n" is the side the door with flip = false swings to, "o" the other one). Keep the "sides" of walls you do not change.
-        - Walls are centre lines. Outer walls 30 cm thick (24 – 36), inner walls 12 cm (10 – 17). Walls meet exactly at their ends (same coordinates), so corners close.
-        - Doors: door 88 x 210, doubleDoor 150 x 210, slidingDoor 120 x 210, opening 100 x 210 (sill 0). Windows: window 120 x 130 with sill 90; windowFloor 120 x 220 with sill 0.
-          "flip": false = the door leaf swings to the RIGHT side when you walk along the wall from a to b on the screen (y down), i.e. towards (-dy, dx); true = to the left side. "side": false = hinge near wall.a.
-        - Rooms trace the INNER faces of their walls (half a wall thickness inside the centre lines), corners in order.
-        - Items: x, y = centre; r = rotation in degrees, clockwise seen from above; at r = 0 the BACK of a piece is towards -y (top) and its FRONT faces +y (down).
-          So a sofa against the top wall has r = 0, against the bottom wall r = 180, against the left wall r = 270 (front facing +x), against the right wall r = 90.
-          w = width along x before rotating, d = depth along y before rotating. Keep the usual sizes of the catalog unless the room asks for another.
-        - Ids: letters, digits, _ . - (at most 40); give new objects ids like "ai_w1", "ai_r1", "ai_i1".
+        Units are pixels; x to the right, y DOWN. A node is {"id","type","name","x","y","width","height", ...}; x and y are relative to the top-left of its parent
+        (a top-level frame: relative to the page). Types: frame, group, rect, ellipse, line, polygon, star, path, text, component, instance.
+        - Common fields: "rotation" (degrees, clockwise), "visible", "opacity" 0..1, "fills" and "strokes" (lists of paints, bottom to top), "strokeWidth", "strokeAlign" (inside|center|outside),
+          "cornerRadius" (a number or [tl, tr, br, bl]; rect, frame, component, instance), "effects", "constraints" {"horizontal": left|right|center|stretch|scale, "vertical": top|bottom|center|stretch|scale},
+          "sizing" {"horizontal": fixed|hug|fill, "vertical": ...} (hug only for auto-layout frames and texts, fill only inside an auto-layout parent),
+          "fillStyleId", "strokeStyleId", "textStyleId", "effectStyleId" (ids of styles of the file; a node with a style also carries its values).
+        - Paint: {"type":"solid","color":"#rrggbb","opacity":1} or {"type":"linear"|"radial","angle":0..360,"stops":[{"pos":0..1,"color":"#rrggbb","opacity":1}, ...]} (angle as in CSS: 180 = top to bottom).
+        - Effect: {"type":"dropShadow"|"innerShadow"|"layerBlur"|"backgroundBlur","color":"#rrggbb","opacity","x","y","blur","spread"}.
+        - frame / component: "children", "clipContent", "layout" {"mode": none|horizontal|vertical, "gap", "padding": [top, right, bottom, left], "align": start|center|end|space-between,
+          "crossAlign": start|center|end|stretch}. With auto layout give every child the x, y, width and height the layout gives it (the editor measures again).
+        - group: "children" only, no fills; its box fits its children.
+        - text: "characters", "text" {"fontFamily": "Inter", "fontSize", "fontWeight" 100..900, "lineHeight" (px or null = 1.2 x size), "letterSpacing", "align": left|center|right|justify},
+          "autoResize": none|height|width (width: one line as wide as the words; height: wraps at the width). The colour of a text is its fill. Fonts: Inter, system-ui, Arial, Helvetica, Georgia, Roboto.
+        - instance: "componentId" (a component of the file) and "overrides" {"<id of a layer inside the component>": {"characters"?, "fills"?, "visible"?, "text"?, "opacity"?}};
+          an instance has no "children" of its own (it shows its component) and takes the fills, strokes, corners and effects of its component unless you give them.
+        - line: from (0,0) to (width, 0), "height" 0. path: "path" {"d": "SVG path data", "w", "h"} drawn scaled to width x height.
+        - Ids: letters, digits, _ and - (at most 40). Give new nodes ids like "ai_1", "ai_2" (the app makes them unique).
         """;
 
-    private const string Sketch = """
-        You get a picture of a floor plan: a hand drawing, a photo of a plan, a scan or an estate agent's plan. Turn it into a clean floor plan.
-        - Read the dimensions written on it (m, cm, "3,40" = 340 cm). When none are written, estimate from typical sizes (a door 88 cm, a bed 180 x 200, a bathtub 170 x 75).
-        - Straighten: walls at right angles where the drawing means right angles; snap lengths to 5 cm. Put the top-left outer corner at [0, 0].
-        - Every room gets a polygon, a type and a name in the language of the request (as written on the plan when it says one). Add doors and windows where they are drawn.
-        - Add furniture only when it is drawn on the plan (with the right kind and orientation).
-        - Also tell where the outer walls are in the picture: "outline": [left, top, right, bottom] as fractions 0..1 of the picture's width and height.
-        Answer: {"message": "...", "walls": [...], "openings": [...], "rooms": [...], "items": [...], "outline": [l, t, r, b]}
+    private const string Generate = """
+        Design what the request asks for as ONE new screen (or a few screens when it asks for several): a top-level frame with everything inside it. Unless the request names
+        a size, a phone screen is 393 x 852, a tablet 834 x 1194, a desktop 1440 x 1024. Give a top-level frame x 0 and y 0: the app places it to the right of the existing screens.
+        Use the colour and text styles and the components of the file (they are in the situation) and match the look of the existing screens.
+        Answer: {"message": "...", "nodes": [ the new top-level frame(s), each with its children ]}
         """;
 
-    private const string Furnish = """
-        Furnish ONE room of the plan (its id and outline are in the situation). Place furniture from the catalog INSIDE that room's polygon, against walls where it belongs,
-        clear of doors (keep the swing of a door free: a square of the door's width in front of it) and of windows for tall pieces, with real walking space.
-        Choose colours that fit the style asked for and each other (item.color). Use rugs, plants and lamps to finish it. 4 to 20 items are usual.
-        Answer: {"message": "...", "items": [...], "wall": "#rrggbb" (a fitting colour for the walls of this room, optional), "finish": "<wall finish>" (optional), "floor": "<flooring>" (optional)}
+    private const string FromImage = """
+        You get a picture of an interface: a screenshot, a wireframe, a sketch on paper or a photo of a whiteboard. Rebuild it as an editable screen: a top-level frame of the size
+        of the screen in the picture (a phone screenshot: the phone's width in points, e.g. 393), with frames, auto layout, texts, shapes and the colours you read (a sketch gets a clean,
+        modern look). Read the texts as they are written. Icons and photos become simple shapes (a rounded rect or an ellipse) with a fitting name.
+        Use the styles and components of the file where they fit. Give the top-level frame x 0 and y 0: the app places it.
+        Answer: {"message": "...", "nodes": [ the new top-level frame with its children ]}
         """;
 
     private const string Edit = """
-        Change the plan as the request says and keep everything else exactly as it is (same ids, same coordinates). When walls move, move the rooms, openings and furniture
-        that belong to them along, so that nothing hangs in the air. When the request asks for a new room or wall, connect it to the existing walls.
-        Answer: {"message": "...", "plan": {"walls": [...], "openings": [...], "rooms": [...], "items": [...]}} with the WHOLE new plan.
+        Change the layers of the scope (the selection, or the page when nothing is selected) as the request says; everything you do not name stays exactly as it is.
+        Answer: {"message": "...", "changes": [ {"id": "<id>", "set": { only the fields that change }} ], "add": [ {"parentId": "<id of a frame, group or component, or of the page>",
+        "index": <position among its children, 0 = at the bottom; leave it out = on top>, "node": { a new node with its children }} ], "remove": [ "<id>" ]}
+        - "changes" is always there (it may be empty); "add" and "remove" only when needed.
+        - In "set" the objects "text", "layout", "constraints" and "sizing" are merged field by field; lists ("fills", "strokes", "effects", "cornerRadius" as four numbers) replace the old ones.
+          "id", "type" and "children" cannot be set: add and remove layers instead. Setting "fills" without "fillStyleId" detaches the style (the same for strokes, text, effects).
+        - A layer an instance shows has the id "<instance id>/<id inside the component>"; for it "set" takes only "characters", "fills", "strokes", "visible", "text" and "opacity".
+        - Only ids of the situation. Keep auto layout working: change a frame's layout rather than moving its children one by one.
         """;
 }

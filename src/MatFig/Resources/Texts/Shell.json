@@ -1,6 +1,6 @@
 {
   "Shell.SkipToContent": { "en": "Skip to the content", "de": "Zum Inhalt springen" },
-  "Shell.HomeLabel": { "en": "MatFig, your polls", "de": "MatFig, deine Abstimmungen" },
+  "Shell.HomeLabel": { "en": "MatFig, your designs", "de": "MatFig, deine Designs" },
   "Shell.CloseMenu": { "en": "Close the menu", "de": "Menü schließen" },
   "Shell.OpenMenu": { "en": "Open the menu", "de": "Menü öffnen" },
   "Shell.Breadcrumb": { "en": "Breadcrumb", "de": "Brotkrumen" },
@@ -9,10 +9,8 @@
   "Shell.Theme": { "en": "Theme", "de": "Design" },
   "Shell.SignOut": { "en": "Sign out", "de": "Abmelden" },
   "Shell.Install": { "en": "Install the app", "de": "App installieren" },
-  "Shell.Area.Projects": { "en": "Projects", "de": "Projekte" },
-
+  "Shell.Area.Projects": { "en": "Designs", "de": "Designs" },
   "Menu.Recent": { "en": "Recent", "de": "Zuletzt" },
-
   "Settings.Title": { "en": "Settings", "de": "Einstellungen" },
   "Settings.Profile": { "en": "Profile", "de": "Profil" },
   "Settings.Email.Hint": { "en": "The address you sign in with; an administrator can change it.", "de": "Die Adresse zum Anmelden; ein Administrator kann sie ändern." },
@@ -24,7 +22,6 @@
   "Settings.Scheme.Paper": { "en": "Paper (warm)", "de": "Papier (warm)" },
   "Settings.Scheme.Contrast": { "en": "High contrast", "de": "Hoher Kontrast" },
   "Settings.Scheme.Oled": { "en": "Black (OLED, dark only)", "de": "Schwarz (OLED, nur dunkel)" },
-
   "Password.Title": { "en": "Password", "de": "Passwort" },
   "Password.Change": { "en": "Change password", "de": "Passwort ändern" },
   "Password.Current": { "en": "Current password", "de": "Aktuelles Passwort" },
@@ -36,6 +33,5 @@
   "Password.Repeat.Required": { "en": "Please repeat the new password.", "de": "Bitte das neue Passwort wiederholen." },
   "Password.Mismatch": { "en": "The two passwords are not the same.", "de": "Die beiden Passwörter sind nicht gleich." },
   "Password.Changed": { "en": "Password changed. All other devices are signed out.", "de": "Passwort geändert. Alle anderen Geräte sind abgemeldet." },
-
   "Admin.Title": { "en": "Administration", "de": "Administration" }
 }

@@ -6,7 +6,7 @@
 
   var doc = document;
   var $ = function (sel, scope) { return (scope || doc).querySelector(sel); };
-  var texts = (function () { try { return JSON.parse(doc.getElementById('mr-texts').textContent); } catch (e) { return {}; } })();
+  var texts = (function () { try { return JSON.parse(doc.getElementById('mf-texts').textContent); } catch (e) { return {}; } })();
   var t = function (key) { var s = texts[key] || key; for (var i = 1; i < arguments.length; i++) { s = s.replace('{' + (i - 1) + '}', arguments[i]); } return s; };
   var toast = function (message, tone) { if (window.MatUi && window.MatUi.toast) { window.MatUi.toast(message, { tone: tone || 'danger' }); } };
 
@@ -50,7 +50,7 @@
         var li = doc.createElement('li');
         var b = doc.createElement('button');
         b.type = 'button';
-        b.className = 'mr-model' + (m.id === model.value ? ' is-current' : '');
+        b.className = 'mf-model' + (m.id === model.value ? ' is-current' : '');
         var name = doc.createElement('span');
         name.className = 'mat-mono';
         name.textContent = m.id;
@@ -77,7 +77,11 @@
         var query = '?provider=' + encodeURIComponent(provider()) + (id ? '&id=' + encodeURIComponent(id) : '') + (url && url.value && provider() === 'OpenAiCompatible' ? '&baseUrl=' + encodeURIComponent(url.value) : '');
         load.disabled = true;
         info.textContent = t('Js.Ai.ModelsAsking');
-        fetch('/live/ai/models' + query, { credentials: 'same-origin', cache: 'no-store', headers: key && key.value ? { 'X-Ai-Key': key.value } : {} })
+        var headers = {};
+        var verification = $('input[name="__RequestVerificationToken"]', form);
+        if (verification) { headers.RequestVerificationToken = verification.value; }
+        if (key && key.value) { headers['X-Ai-Key'] = key.value; }
+        fetch('/live/ai/models' + query, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: headers })
           .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
           .then(function (data) {
             if (data.error) { info.textContent = data.error; toast(data.error); return; }

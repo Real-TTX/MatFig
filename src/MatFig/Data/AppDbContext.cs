@@ -1,6 +1,7 @@
 using MatFig.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace MatFig.Data;
 
@@ -16,11 +17,15 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, Current
 
     public DbSet<Project> Projects => Set<Project>();
 
-    public DbSet<Floor> Floors => Set<Floor>();
+    public DbSet<DesignFile> Files => Set<DesignFile>();
 
-    public DbSet<ProjectImage> ProjectImages => Set<ProjectImage>();
+    public DbSet<DesignImage> Images => Set<DesignImage>();
 
-    public DbSet<PlanJournal> PlanJournals => Set<PlanJournal>();
+    public DbSet<DesignVersion> Versions => Set<DesignVersion>();
+
+    public DbSet<DesignComment> Comments => Set<DesignComment>();
+
+    public DbSet<DesignJournal> Journals => Set<DesignJournal>();
 
     public DbSet<AiProfile> AiProfiles => Set<AiProfile>();
 
@@ -29,6 +34,13 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, Current
     public DbSet<AiRunStep> AiRunSteps => Set<AiRunStep>();
 
     public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
+
+    /// <summary>
+    /// The records below a soft-deleted user or file (sessions, images, versions, journal) are never read on their own: every query reaches them through
+    /// their owner (<c>Services.Designs.DesignAccess</c>), so the hint of EF Core about required ends with a query filter says nothing here.
+    /// </summary>
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        => optionsBuilder.ConfigureWarnings(w => w.Ignore(CoreEventId.PossibleIncorrectRequiredNavigationWithQueryFilterInteractionWarning));
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -62,39 +74,65 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, Current
         b.Entity<Project>(e =>
         {
             e.ToTable("Project");
-            e.HasIndex(x => x.OwnerId);
-            e.HasIndex(x => x.Token).IsUnique();
+            e.HasIndex(x => new { x.OwnerId, x.UpdateDate });
             e.HasOne(x => x.Owner).WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
-            e.Property(x => x.Name).HasMaxLength(120);
+            e.Property(x => x.Name).HasMaxLength(200);
             e.Property(x => x.Description).HasMaxLength(2000);
-            e.Property(x => x.Address).HasMaxLength(300);
+            e.Property(x => x.Color).HasMaxLength(7);
             e.HasQueryFilter(x => x.UpdateState != SoftEntity.Deleted);
         });
 
-        b.Entity<Floor>(e =>
+        b.Entity<DesignFile>(e =>
         {
-            e.ToTable("Floor");
-            e.HasIndex(x => new { x.ProjectId, x.Level });
-            e.HasOne(x => x.Project).WithMany(x => x.Floors).HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.Cascade);
-            e.Property(x => x.Name).HasMaxLength(80);
+            e.ToTable("DesignFile");
+            e.HasIndex(x => new { x.ProjectId, x.UpdateDate });
+            e.HasIndex(x => x.Token).IsUnique();
+            e.HasOne(x => x.Project).WithMany(x => x.Files).HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.Name).HasMaxLength(200);
             e.Property(x => x.Content).HasColumnType("jsonb");
+            e.HasQueryFilter(x => x.UpdateState != SoftEntity.Deleted);
         });
 
-        b.Entity<ProjectImage>(e =>
+        b.Entity<DesignImage>(e =>
         {
-            e.ToTable("ProjectImage");
-            e.HasIndex(x => new { x.ProjectId, x.Kind });
-            e.HasOne(x => x.Project).WithMany().HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.Cascade);
-            e.Property(x => x.Name).HasMaxLength(120);
+            e.ToTable("DesignImage");
+            e.HasIndex(x => x.FileId);
+            e.HasOne(x => x.File).WithMany().HasForeignKey(x => x.FileId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.Name).HasMaxLength(200);
             e.Property(x => x.ContentType).HasMaxLength(32);
         });
 
-        b.Entity<PlanJournal>(e =>
+        b.Entity<DesignVersion>(e =>
         {
-            e.ToTable("PlanJournal");
-            e.HasIndex(x => new { x.FloorId, x.Id });
-            e.HasOne<Floor>().WithMany().HasForeignKey(x => x.FloorId).OnDelete(DeleteBehavior.Cascade);
-            e.Property(x => x.Title).HasMaxLength(200);
+            e.ToTable("DesignVersion");
+            e.HasIndex(x => new { x.FileId, x.IsAuto, x.Id });
+            e.HasOne(x => x.File).WithMany().HasForeignKey(x => x.FileId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.Name).HasMaxLength(200);
+            e.Property(x => x.Description).HasMaxLength(2000);
+            e.Property(x => x.Content).HasColumnType("jsonb");
+        });
+
+        b.Entity<DesignComment>(e =>
+        {
+            e.ToTable("DesignComment");
+            e.HasIndex(x => new { x.FileId, x.ParentId });
+            e.HasOne(x => x.File).WithMany().HasForeignKey(x => x.FileId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<DesignComment>().WithMany().HasForeignKey(x => x.ParentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(x => x.AuthorUserId);
+            e.Property(x => x.PageId).HasMaxLength(40);
+            e.Property(x => x.NodeId).HasMaxLength(40);
+            e.Property(x => x.Text).HasMaxLength(5000);
+            e.Property(x => x.GuestName).HasMaxLength(80);
+            e.Property(x => x.GuestHash).HasMaxLength(64);
+            e.HasQueryFilter(x => x.UpdateState != SoftEntity.Deleted);
+        });
+
+        b.Entity<DesignJournal>(e =>
+        {
+            e.ToTable("DesignJournal");
+            e.HasIndex(x => new { x.FileId, x.Id });
+            e.HasOne(x => x.File).WithMany().HasForeignKey(x => x.FileId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.Label).HasMaxLength(200);
             e.Property(x => x.Before).HasColumnType("jsonb");
             e.Property(x => x.After).HasColumnType("jsonb");
         });
@@ -116,6 +154,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, Current
             e.ToTable("AiRun");
             e.HasIndex(x => x.StartDate);
             e.HasIndex(x => new { x.UserId, x.StartDate });
+            e.HasIndex(x => x.FileId);
             e.Property(x => x.ProfileName).HasMaxLength(80);
             e.Property(x => x.Model).HasMaxLength(120);
             e.Property(x => x.AddressHash).HasMaxLength(64);

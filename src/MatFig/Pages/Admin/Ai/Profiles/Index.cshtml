@@ -17,7 +17,7 @@
     }
     else
     {
-        <mr-table caption="@L["Ai.Tab.Profiles"]">
+        <mf-table caption="@L["Ai.Tab.Profiles"]">
             <thead>
                 <tr>
                     <th scope="col">@L["Common.Name"]</th>
@@ -32,7 +32,7 @@
                 {
                     var p = row.Profile;
                     <tr>
-                        <td data-label="@L["Common.Name"]"><a class="mr-name" href="/Admin/Ai/Profiles/Edit?id=@p.Id">@Ui.Icon(p.Provider == AiProvider.ChatGpt ? "message-square" : "sparkles")<span>@p.Name</span></a></td>
+                        <td data-label="@L["Common.Name"]"><a class="mf-name" href="/Admin/Ai/Profiles/Edit?id=@p.Id">@Ui.Icon(p.Provider == AiProvider.ChatGpt ? "message-square" : "sparkles")<span>@p.Name</span></a></td>
                         <td data-label="@L["Ai.Profile.Provider"]" class="mat-hide-sm">@(p.Provider == AiProvider.ChatGpt ? L["Ai.Provider.ChatGpt"].Value : AiPresets.Find(p.Preset)?.Label ?? L["Ai.Provider.OpenAiCompatible"].Value)</td>
                         <td data-label="@L["Ai.Profile.Model"]" class="mat-mono mat-hide-md">@p.Model</td>
                         <td data-label="@L["Common.Status"]">
@@ -57,7 +57,7 @@
                     </tr>
                 }
             </tbody>
-        </mr-table>
+        </mf-table>
     }
 
     <div class="mat-actions">

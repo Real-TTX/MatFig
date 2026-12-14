@@ -1,47 +1,72 @@
-/* MatFig without a network – small on purpose.
-   - A page of the app shows "Offline" in the top bar while the device has no network (a click tries again).
-   - The offline page (offline.html, shown by the service worker when a page cannot be loaded) tries again by itself as soon as the network is back, and by a button.
-   - The planner works offline by itself (editor.js: the changes wait on this device until the network is back). */
+/* MatFig without a network – small on purpose (a classic script: it also runs on the offline page, which the service worker serves from its cache).
+   - A page of the app shows "Offline" in the top bar (#mf-offline, in _Layout and _LayoutPublic) while the device has no network; a click tries again.
+   - The offline page (offline.html, shown by the service worker when a page cannot be loaded) shows the language the person used last, tries again
+     by itself as soon as the network is back, and by its button.
+   - The editor works offline by itself (store.js keeps the changes on this device and saves them when the network is back). */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-  var TEXTS = (function () { try { return JSON.parse(document.getElementById('mr-texts').textContent); } catch (e) { return {}; } })();
+  var LANG_KEY = 'mf-lang';
+  var TEXTS = (function () { try { return JSON.parse(document.getElementById('mf-texts').textContent); } catch (e) { return {}; } })();
   function t(key) { return TEXTS[key] || key; }
 
-  // the top bar of an app page
-  var mark = document.getElementById('mr-offline');
+  // ---- the badge in the top bar of an app page
+  var mark = document.getElementById('mf-offline');
   function badge() {
     if (!mark) { return; }
     var off = navigator.onLine === false;
     mark.hidden = !off;
-    if (off) { mark.querySelector('[data-offline-text]').textContent = t('Js.Offline.Badge'); mark.title = t('Js.Offline.Now'); }
+    if (off) {
+      var text = mark.querySelector('[data-offline-text]');
+      if (text) { text.textContent = t('Js.Offline.Badge'); }
+      mark.title = t('Js.Offline.Now');
+    }
   }
   if (mark) {
     mark.addEventListener('click', function () { if (navigator.onLine === false) { badge(); } else { location.reload(); } });
-    window.addEventListener('online', function () { badge(); });
+    window.addEventListener('online', badge);
     window.addEventListener('offline', badge);
     badge();
   }
 
-  // the offline page
-  var page = document.getElementById('mr-offline-page');
+  // ---- the offline page
+  var page = document.getElementById('mf-offline-page');
   if (page) {
-    var lang = (root.getAttribute('lang') || '').slice(0, 2);
+    // The page cannot ask the server for the language: it takes the one the app had (remembered below), else the browser's.
     var stored = '';
-    try { stored = localStorage.getItem('mr-lang') || ''; } catch (e) { stored = ''; }
-    root.lang = stored || ((navigator.language || 'en').slice(0, 2) === 'de' ? 'de' : lang || 'en');
-    var retry = document.getElementById('mr-retry');
-    var status = document.getElementById('mr-retry-status');
-    var go = function () { location.assign(document.referrer && document.referrer.indexOf(location.origin) === 0 ? document.referrer : '/Polls'); };
-    retry.addEventListener('click', function () {
-      status.hidden = false;
-      fetch('/health', { cache: 'no-store' }).then(function (r) { if (r.ok) { go(); } else { status.hidden = false; } }).catch(function () { status.hidden = false; });
-    });
-    window.addEventListener('online', go);
+    try { stored = localStorage.getItem(LANG_KEY) || ''; } catch (e) { stored = ''; }
+    var lang = stored === 'de' || stored === 'en' ? stored : ((navigator.language || 'en').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en');
+    root.lang = lang;
+    // Every text is there in English and German; the other language is hidden (without this script only the English one shows).
+    var parts = page.querySelectorAll('[lang]');
+    for (var i = 0; i < parts.length; i++) { parts[i].hidden = parts[i].getAttribute('lang') !== lang; }
+
+    var retry = document.getElementById('mf-retry');
+    var status = document.getElementById('mf-retry-status');
+    var busy = false;
+    // Back to the page that could not be loaded (the service worker answered its address with this page), else to the recent files.
+    var back = function () {
+      var here = location.pathname + location.search;
+      location.replace(here !== '/offline.html' ? here : (document.referrer.indexOf(location.origin + '/') === 0 ? document.referrer : '/Files'));
+    };
+    var attempt = function () {
+      if (busy) { return; }
+      busy = true;
+      retry.disabled = true;
+      status.hidden = true;
+      fetch('/health', { cache: 'no-store' })
+        .then(function (r) { if (r.ok) { back(); } else { throw new Error(String(r.status)); } })
+        .catch(function () { status.hidden = false; })
+        .then(function () { busy = false; retry.disabled = false; });
+    };
+    retry.addEventListener('click', attempt);
+    window.addEventListener('online', attempt);
   }
 
-  // remember the language of the person for the offline page (it cannot ask the server)
-  var lang2 = root.getAttribute('lang');
-  if (lang2 && document.getElementById('mr-texts')) { try { localStorage.setItem('mr-lang', lang2.slice(0, 2)); } catch (e) { /* private mode */ } }
+  // ---- remember the language of the person for the offline page (an app page carries #mf-texts and the language on <html>)
+  var current = root.getAttribute('lang');
+  if (current && !page && document.getElementById('mf-texts')) {
+    try { localStorage.setItem(LANG_KEY, current.slice(0, 2).toLowerCase()); } catch (e) { /* private mode */ }
+  }
 })();

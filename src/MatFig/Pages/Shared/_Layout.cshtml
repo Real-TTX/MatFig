@@ -3,7 +3,7 @@
 @inject MenuService Menus
 @{
     // A page fills these in: Title, PageSub (one line under it), Crumbs (the breadcrumb: a list of (Text, Url?)), Width ("narrow" or "wide"),
-    // OwnHead (the page draws its own head), ActiveNav (the item of the menu), ActiveProject (the id of a project). The menu (projects, settings, admin) follows the address.
+    // OwnHead (the page draws its own head), ActiveNav (the item of the menu), ActiveProject (the id of a project), ActiveFile (the id of a file). The menu (designs, settings, admin) follows the address.
     var user = Me.Snapshot!;
     var title = ViewData["Title"] as string ?? Ui.AppName;
     var sub = ViewData["PageSub"] as string;
@@ -22,8 +22,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e8e6f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16131c" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="noindex" />
     <title>@title · @Ui.AppName</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
@@ -45,10 +45,10 @@
     <div class="mat-app">
         <aside class="mat-nav" id="mat-nav">
             <div class="mat-nav__brand">
-                <a href="/Projects" aria-label="@L["Shell.HomeLabel"]">
+                <a href="/Files" aria-label="@L["Shell.HomeLabel"]">
                     @* the word mark: one image for light and one for dark surfaces, app.css shows the one of the theme *@
-                    <img class="mr-brandmark mr-brandmark--light" src="~/img/logo/matfig-logo.svg" alt="@Ui.AppName" width="170" height="40" />
-                    <img class="mr-brandmark mr-brandmark--dark" src="~/img/logo/matfig-logo-dark.svg" alt="@Ui.AppName" width="170" height="40" />
+                    <img class="mf-brandmark mf-brandmark--light" src="~/img/logo/matfig-logo.svg" alt="@Ui.AppName" width="170" height="40" />
+                    <img class="mf-brandmark mf-brandmark--dark" src="~/img/logo/matfig-logo-dark.svg" alt="@Ui.AppName" width="170" height="40" />
                 </a>
                 <button type="button" class="mat-btn mat-btn--ghost mat-btn--icon mat-nav__close" data-nav-close aria-label="@L["Shell.CloseMenu"]">@Ui.Icon("x")</button>
             </div>
@@ -112,11 +112,11 @@
                 </nav>
                 <div class="mat-topbar__actions">
                     @* the network: shown only while the device is offline (offline.js); a click tries again *@
-                    <button type="button" class="mr-offline" id="mr-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
+                    <button type="button" class="mf-offline" id="mf-offline" hidden>@Ui.Icon("cloud")<span data-offline-text></span></button>
                     @await RenderSectionAsync("TopActions", required: false)
                     @if (ViewData["NoNewButton"] is not true)
                     {
-                        <a class="mat-btn mat-btn--primary mat-btn--icon" href="/Projects/New" aria-label="@L["Projects.New"]" data-tip="@L["Projects.New"]">@Ui.Icon("plus")</a>
+                        <a class="mat-btn mat-btn--primary mat-btn--icon" href="/Files/New" aria-label="@L["Files.New"]" data-tip="@L["Files.New"]">@Ui.Icon("plus")</a>
                     }
                 </div>
             </header>
@@ -140,7 +140,7 @@
         </div>
     </div>
 
-    @* the switcher of the menus (SHELL-15): the projects, the settings and – for an administrator – the administration *@
+    @* the switcher of the menus (SHELL-15): the designs, the settings and – for an administrator – the administration *@
     <div class="mat-menu" id="nav-switch-menu" role="menu" aria-label="@L["Shell.Menus"]" data-nav-scope="mat-nav" hidden>
         @foreach (var a in areas)
         {

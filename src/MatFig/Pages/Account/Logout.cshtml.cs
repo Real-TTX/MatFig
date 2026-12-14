@@ -12,7 +12,7 @@ namespace MatFig.Pages.Account;
 /// </summary>
 public sealed class LogoutModel(SessionService sessions, MatPlatformSettings platform) : PageModel
 {
-    public IActionResult OnGet() => LocalRedirect("/Projects");
+    public IActionResult OnGet() => LocalRedirect("/Files");
 
     public async Task<IActionResult> OnPostAsync()
     {

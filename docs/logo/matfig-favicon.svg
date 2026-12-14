@@ -1,9 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MatFig">
-  <!-- the favicon: only what reads at 16 and 32 px – the walls with the door gap, the inner wall and the open door -->
-  <rect width="64" height="64" rx="14" fill="#8B5E3C"/>
-  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 50H16a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2h32a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2h-7" stroke-width="5.5"/>
-    <path d="M34 14v16h16" stroke-width="4"/>
-    <path d="M41 50V37" stroke-width="3"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- MatFig: eine ausgewählte Zeichenfläche mit vier Anfassern, darauf ein Vektorpfad: Ankerpunkt mit Griff und Bézierkurve. Icon system (Matthix.Apps proposals/icon-system): main colour #8F3FBF. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#AF74EF"/>
+      <stop offset="1" stop-color="#7E28AD"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6EBFF"/>
+    </linearGradient>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#34024D" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#tile)"/>
+  <rect x="48" y="52" width="160" height="152" rx="26" fill="url(#paper)" filter="url(#lift)"/>
+  <path d="M88 162C88 112 128 90 178 90" fill="none" stroke="#6F099E" stroke-width="22" stroke-linecap="round"/>
+  <rect x="66" y="140" width="44" height="44" rx="10" fill="#6F099E"/>
 </svg>

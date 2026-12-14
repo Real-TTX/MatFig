@@ -1,25 +1,19 @@
 @model (ProjectHeader Head, string Tab)
 @*
-    The head of every page of a project: the tabs (Overview, General, Floors, Gallery, Link: pages of their own) and the bar with the main action, the planner.
+    The head of every page of a project: the tabs (Files, General: pages of their own) and the bar with the main action, a new file.
 *@
 @{
     var h = Model.Head;
 }
-<mr-tabs label="@L["Projects.One"]">
-    <mr-tab href="/Projects/Overview?id=@h.Id" active="@(Model.Tab == "overview")">@Ui.Icon("layout")<span>@L["Projects.Tab.Overview"]</span></mr-tab>
-    <mr-tab href="/Projects/Edit?id=@h.Id" active="@(Model.Tab == "general")">@Ui.Icon("settings")<span>@L["Projects.Tab.General"]</span></mr-tab>
-    <mr-tab href="/Projects/Floors?id=@h.Id" active="@(Model.Tab == "floors")">@Ui.Icon("layers")<span>@L["Projects.Tab.Floors"]</span><span class="mr-tab-count">@h.Floors</span></mr-tab>
-    <mr-tab href="/Projects/Gallery?id=@h.Id" active="@(Model.Tab == "gallery")">@Ui.Icon("image")<span>@L["Projects.Tab.Gallery"]</span><span class="mr-tab-count">@h.Renders</span></mr-tab>
-    <mr-tab href="/Projects/Share?id=@h.Id" active="@(Model.Tab == "share")">@Ui.Icon("share")<span>@L["Projects.Tab.Share"]</span></mr-tab>
-</mr-tabs>
+<mf-tabs label="@L["Projects.One"]">
+    <mf-tab href="/Projects/@h.Id/Files" active="@(Model.Tab == "files")">@Ui.Icon("layout")<span>@L["Projects.Tab.Files"]</span><span class="mf-tab-count">@h.Files</span></mf-tab>
+    <mf-tab href="/Projects/Edit/@h.Id" active="@(Model.Tab == "general")">@Ui.Icon("settings")<span>@L["Projects.Tab.General"]</span></mf-tab>
+</mf-tabs>
 
-<div class="mr-statebar">
-    @if (h.ShareEnabled)
-    {
-        <span class="mat-pill mat-pill--info">@Ui.Icon("share")@L["Projects.Shared"]</span>
-    }
-    <span class="mr-statebar__text">@L["Projects.PlanHint"]</span>
-    <div class="mr-statebar__action">
-        <a class="mat-btn mat-btn--primary mat-btn--sm" href="/Plan/@h.Id">@Ui.Icon("pen-tool")<span>@L["Projects.OpenPlanner"]</span></a>
+<div class="mf-statebar">
+    <span class="mat-dot" data-colour="@h.Color"></span>
+    <span class="mf-statebar__text">@L["Projects.Head.Hint"]</span>
+    <div class="mf-statebar__action">
+        <a class="mat-btn mat-btn--primary mat-btn--sm" href="/Files/New?project=@h.Id">@Ui.Icon("plus")<span>@L["Files.New"]</span></a>
     </div>
 </div>

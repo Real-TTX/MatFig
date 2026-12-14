@@ -4,48 +4,138 @@
     Layout = "_LayoutAuth";
     ViewData["Title"] = Ui.AppName;
     ViewData["Index"] = true;
-    ViewData["AuthClass"] = "mr-landing";
+    ViewData["AuthClass"] = "mf-landing";
 }
+@*
+    The start page for a visitor: what MatFig is, the starter design as a picture made on the server (FileSvg, /landing/sample.svg), how a design is handed to a
+    client (an illustration of the inspect view: a selected button, red distance lines, its CSS) and the features. No external asset: the pictures are SVG of this app.
+*@
 
-<section class="mr-hero">
-    @Ui.Logo("lg")
+<section class="mf-hero">
+    <span class="mf-hero__kicker">@Ui.Logo("md")<span>@L["Landing.Kicker"]</span></span>
     <h1>@L["Landing.Title"]</h1>
-    <p class="mr-hero__lead">@Html.Raw(L["Landing.Lead"].Value)</p>
-    <div class="mat-btn-row mat-btn-row--plain mr-hero__actions">
+    <p class="mf-hero__lead">@L["Landing.Lead"]</p>
+    <div class="mat-btn-row mat-btn-row--plain mf-hero__actions">
         @if (Model.RegistrationOpen)
         {
             <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Account/Register">@Ui.Icon("rocket")<span>@L["Landing.Register"]</span></a>
+            <a class="mat-btn mat-btn--secondary mat-btn--lg" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Login.Title"]</span></a>
         }
-        <a class="mat-btn mat-btn--secondary mat-btn--lg" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Login.Title"]</span></a>
+        else
+        {
+            <a class="mat-btn mat-btn--primary mat-btn--lg" href="/Account/Login">@Ui.Icon("login")<span>@L["Account.Login.Title"]</span></a>
+        }
     </div>
-    <figure class="mr-hero__plan">
-        <img src="/landing/plan.svg" alt="@L["Landing.PlanAlt"]" width="960" height="768" />
+    <ul class="mf-hero__chips" aria-label="@L["Landing.Features"]">
+        <li>@Ui.Icon("component")<span>@L["Landing.Chip.Components"]</span></li>
+        <li>@Ui.Icon("auto-layout")<span>@L["Landing.Chip.AutoLayout"]</span></li>
+        <li>@Ui.Icon("monitor-play")<span>@L["Landing.Chip.Prototype"]</span></li>
+        <li>@Ui.Icon("ruler-dimension-line")<span>@L["Landing.Chip.Inspect"]</span></li>
+        <li>@Ui.Icon("braces")<span>@L["Landing.Chip.Tokens"]</span></li>
+    </ul>
+    <figure class="mf-hero__sample">
+        <img src="/landing/sample.svg" alt="@L["Landing.SampleAlt"]" width="1026" height="972" />
     </figure>
 </section>
 
-<section class="mr-features" aria-label="@L["Landing.Features"]">
+<section class="mf-handoff" aria-labelledby="handoff-title">
+    <div class="mf-handoff__text">
+        <h2 id="handoff-title">@L["Landing.Handoff.Heading"]</h2>
+        <p class="mf-muted">@L["Landing.Handoff.Lead"]</p>
+        <ol class="mf-steps">
+            <li><span class="mf-steps__n">1</span><div><strong>@L["Landing.Step.Design"]</strong><span>@L["Landing.Step.Design.Text"]</span></div></li>
+            <li><span class="mf-steps__n">2</span><div><strong>@L["Landing.Step.Share"]</strong><span>@L["Landing.Step.Share.Text"]</span></div></li>
+            <li><span class="mf-steps__n">3</span><div><strong>@L["Landing.Step.Inspect"]</strong><span>@L["Landing.Step.Inspect.Text"]</span></div></li>
+        </ol>
+    </div>
+    @* the inspect view as a drawing: a card with its button selected, the red distances to the card, the size and the CSS of the button *@
+    <figure class="mf-handoff__picture">
+        <svg viewBox="0 0 560 400" role="img" aria-label="@L["Landing.InspectAlt"]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="lp-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1d1640" flood-opacity="0.12" /></filter>
+                <linearGradient id="lp-progress" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b47e0" /><stop offset="1" stop-color="#8b7cf6" /></linearGradient>
+            </defs>
+            <rect width="560" height="400" rx="22" fill="#f4f2fa" />
+            <g filter="url(#lp-shadow)"><rect x="40" y="44" width="300" height="312" rx="20" fill="#ffffff" /></g>
+            <rect x="64" y="68" width="252" height="92" rx="16" fill="url(#lp-progress)" />
+            <rect x="84" y="88" width="90" height="8" rx="4" fill="#ffffff" fill-opacity="0.6" />
+            <rect x="84" y="104" width="140" height="14" rx="7" fill="#ffffff" />
+            <rect x="84" y="136" width="212" height="6" rx="3" fill="#ffffff" fill-opacity="0.35" />
+            <rect x="84" y="136" width="128" height="6" rx="3" fill="#ffffff" />
+            <rect x="64" y="180" width="252" height="44" rx="12" fill="#f6f5fa" />
+            <circle cx="88" cy="202" r="10" fill="#ece9fd" />
+            <rect x="108" y="196" width="110" height="10" rx="5" fill="#17161c" fill-opacity="0.75" />
+            <rect x="64" y="234" width="252" height="44" rx="12" fill="#f6f5fa" />
+            <circle cx="88" cy="256" r="10" fill="#ffe8e0" />
+            <rect x="108" y="250" width="86" height="10" rx="5" fill="#17161c" fill-opacity="0.75" />
+            @* the selected button *@
+            <rect x="64" y="296" width="252" height="40" rx="12" fill="#5b47e0" />
+            <rect x="152" y="312" width="76" height="8" rx="4" fill="#ffffff" />
+            <rect x="63" y="295" width="254" height="42" rx="13" fill="none" stroke="#2f80ed" stroke-width="2" />
+            @* the distances in red *@
+            <g stroke="#f24822" stroke-width="1.5">
+                <line x1="40" y1="316" x2="63" y2="316" /><line x1="40" y1="311" x2="40" y2="321" /><line x1="63" y1="311" x2="63" y2="321" />
+                <line x1="317" y1="316" x2="340" y2="316" /><line x1="317" y1="311" x2="317" y2="321" /><line x1="340" y1="311" x2="340" y2="321" />
+                <line x1="190" y1="279" x2="190" y2="295" /><line x1="185" y1="279" x2="195" y2="279" /><line x1="185" y1="295" x2="195" y2="295" />
+                <line x1="190" y1="337" x2="190" y2="356" /><line x1="185" y1="337" x2="195" y2="337" /><line x1="185" y1="356" x2="195" y2="356" />
+            </g>
+            <g font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#ffffff">
+                <rect x="38" y="326" width="26" height="17" rx="4" fill="#f24822" /><text x="51" y="338" text-anchor="middle">24</text>
+                <rect x="316" y="326" width="26" height="17" rx="4" fill="#f24822" /><text x="329" y="338" text-anchor="middle">24</text>
+                <rect x="198" y="278" width="26" height="17" rx="4" fill="#f24822" /><text x="211" y="290" text-anchor="middle">18</text>
+                <rect x="198" y="339" width="26" height="17" rx="4" fill="#f24822" /><text x="211" y="351" text-anchor="middle">20</text>
+                <rect x="146" y="364" width="88" height="20" rx="5" fill="#2f80ed" /><text x="190" y="378" text-anchor="middle">252 × 40</text>
+            </g>
+            @* the code panel *@
+            <g filter="url(#lp-shadow)"><rect x="350" y="116" width="192" height="196" rx="16" fill="#1b1825" /></g>
+            <g font-family="ui-monospace, Consolas, monospace" font-size="11.5">
+                <text x="368" y="146" fill="#8d86a6">.button {</text>
+                <text x="380" y="168" fill="#c4b5fd">width<tspan fill="#8d86a6">:</tspan> <tspan fill="#f5d0a9">252px</tspan><tspan fill="#8d86a6">;</tspan></text>
+                <text x="380" y="188" fill="#c4b5fd">height<tspan fill="#8d86a6">:</tspan> <tspan fill="#f5d0a9">40px</tspan><tspan fill="#8d86a6">;</tspan></text>
+                <text x="380" y="208" fill="#c4b5fd">border-radius<tspan fill="#8d86a6">:</tspan> <tspan fill="#f5d0a9">12px</tspan><tspan fill="#8d86a6">;</tspan></text>
+                <text x="380" y="228" fill="#c4b5fd">background<tspan fill="#8d86a6">:</tspan></text>
+                <text x="392" y="248" fill="#86efac">var(--color-</text>
+                <text x="392" y="266" fill="#86efac">brand-primary)<tspan fill="#8d86a6">;</tspan></text>
+                <text x="368" y="292" fill="#8d86a6">}</text>
+            </g>
+            <rect x="350" y="70" width="192" height="32" rx="10" fill="#ffffff" />
+            <circle cx="368" cy="86" r="7" fill="#5b47e0" />
+            <text x="382" y="90" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#17161c">#5b47e0</text>
+        </svg>
+    </figure>
+</section>
+
+<section class="mf-features" aria-label="@L["Landing.Features"]">
     <div class="mat-card"><div class="mat-card__body">
-        <h2>@Ui.Icon("pen-tool")@L["Landing.Draw.Title"]</h2>
-        <p>@L["Landing.Draw.Text"]</p>
+        <h2>@Ui.Icon("pen-tool")@L["Landing.Design.Title"]</h2>
+        <p>@L["Landing.Design.Text"]</p>
     </div></div>
     <div class="mat-card"><div class="mat-card__body">
-        <h2>@Ui.Icon("cube")@L["Landing.ThreeD.Title"]</h2>
-        <p>@L["Landing.ThreeD.Text"]</p>
+        <h2>@Ui.Icon("component")@L["Landing.System.Title"]</h2>
+        <p>@L["Landing.System.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("monitor-play")@L["Landing.Prototype.Title"]</h2>
+        <p>@L["Landing.Prototype.Text"]</p>
+    </div></div>
+    <div class="mat-card"><div class="mat-card__body">
+        <h2>@Ui.Icon("ruler-dimension-line")@L["Landing.Handoff.Title"]</h2>
+        <p>@L["Landing.Handoff.Text"]</p>
     </div></div>
     <div class="mat-card"><div class="mat-card__body">
         <h2>@Ui.Icon("sparkles")@L["Landing.Ai.Title"]</h2>
         <p>@L["Landing.Ai.Text"]</p>
     </div></div>
     <div class="mat-card"><div class="mat-card__body">
-        <h2>@Ui.Icon("sofa")@L["Landing.Furnish.Title"]</h2>
-        <p>@L["Landing.Furnish.Text"]</p>
+        <h2>@Ui.Icon("server")@L["Landing.Own.Title"]</h2>
+        <p>@L["Landing.Own.Text"]</p>
     </div></div>
-    <div class="mat-card"><div class="mat-card__body">
-        <h2>@Ui.Icon("camera")@L["Landing.Show.Title"]</h2>
-        <p>@L["Landing.Show.Text"]</p>
-    </div></div>
-    <div class="mat-card"><div class="mat-card__body">
-        <h2>@Ui.Icon("smartphone")@L["Landing.Pwa.Title"]</h2>
-        <p>@L["Landing.Pwa.Text"]</p>
-    </div></div>
+</section>
+
+<section class="mf-cta">
+    <h2>@L["Landing.Cta"]</h2>
+    <p class="mf-muted">@L["Landing.Cta.Text"]</p>
+    <div class="mat-btn-row mat-btn-row--plain mf-hero__actions">
+        <a class="mat-btn mat-btn--primary mat-btn--lg" href="@(Model.RegistrationOpen ? "/Account/Register" : "/Account/Login")">@Ui.Icon(Model.RegistrationOpen ? "rocket" : "login")<span>@(Model.RegistrationOpen ? L["Landing.Register"] : L["Account.Login.Title"])</span></a>
+    </div>
 </section>

@@ -11,7 +11,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="@Ui.Accent" />
+    <meta name="theme-color" content="#e8e6f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16131c" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="@description" />
     <meta name="robots" content="@(index ? "index,follow" : "noindex")" />
     <title>@(title == Ui.AppName ? Ui.AppName : $"{title} · {Ui.AppName}")</title>
@@ -32,7 +33,7 @@
     @Html.Raw(Toolkit.Sprite)
     <main class="mat-auth @(ViewData["AuthClass"])" id="main">
         @RenderBody()
-        <footer class="mat-footer mat-footer--plain mr-auth-foot">
+        <footer class="mat-footer mat-footer--plain mf-auth-foot">
             <partial name="_Prefs" />
             <p class="mat-footer__text">@Ui.AppName · @AppInfo.Version</p>
         </footer>
@@ -40,6 +41,11 @@
     @if (TempData["Flash"] is string flash)
     {
         <div data-toast="@flash" data-tone="success" hidden></div>
+    }
+    @if (TempData["ClearDevice"] is not null)
+    {
+        @* the account was erased: pwa.js clears what this device kept of it *@
+        <div data-mf-clear-device hidden></div>
     }
     <script src="~/matui/matui.js" asp-append-version="true"></script>
     <script src="~/js/pwa.js" asp-append-version="true"></script>

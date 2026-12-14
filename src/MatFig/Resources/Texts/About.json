@@ -1,13 +1,12 @@
 {
   "About.Title": { "en": "About MatFig", "de": "Über MatFig" },
-  "About.Tagline": { "en": "The room planner in 2D and 3D – draw, furnish, from sketches with AI.", "de": "Der Raumplaner in 2D und 3D – zeichnen, einrichten, aus Skizzen mit KI." },
+  "About.Tagline": { "en": "Interface design in the browser – screens, components, prototypes and a hand-off link with inspect and code.", "de": "Interface-Design im Browser – Screens, Komponenten, Prototypen und ein Übergabe-Link mit Inspect und Code." },
   "About.Version": { "en": "Version", "de": "Version" },
   "About.Channel": { "en": "Build", "de": "Build" },
   "About.Channel.Release": { "en": "Release", "de": "Release" },
   "About.Channel.Nightly": { "en": "Development (nightly)", "de": "Entwicklung (nightly)" },
   "About.Channel.Local": { "en": "Local build", "de": "Lokaler Build" },
   "About.Features": { "en": "What MatFig does", "de": "Was MatFig kann" },
-  "About.Catalog": { "en": "{0} pieces of furniture in 8 groups, floorings and wall colours; near a wall a piece stands against it.", "de": "{0} Möbelstücke in 8 Gruppen, Bodenbeläge und Wandfarben; in Wandnähe stellt sich ein Möbel an die Wand." },
   "About.Family": { "en": "Part of the Mat family of apps. Sign-in through MatIdentity, mail through MatSMTP and the AI through MatAi when Mattiverse connects them – MatFig works without them, too.", "de": "Teil der Mat-App-Familie. Anmeldung über MatIdentity, E-Mail über MatSMTP und die KI über MatAi, wenn Mattiverse sie verbindet – MatFig funktioniert auch ohne sie." },
   "About.Author": { "en": "Made by Matthias Schmoldt.", "de": "Entwickelt von Matthias Schmoldt." }
 }

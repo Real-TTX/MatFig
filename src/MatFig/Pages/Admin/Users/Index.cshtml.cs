@@ -5,7 +5,7 @@ using MatFig.Services.Accounts;
 
 namespace MatFig.Pages.Admin.Users;
 
-/// <summary>The accounts of the installation. An administrator sees how many polls a person owns, never what they ask or what was answered.</summary>
+/// <summary>The accounts of the installation. An administrator sees how many projects a person owns, never their designs (an administrator has no access to the projects of others).</summary>
 public sealed class IndexModel(AppDbContext db) : AppPageModel
 {
     private const int PageSize = 25;

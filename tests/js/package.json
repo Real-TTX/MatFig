@@ -1,0 +1,7 @@
+{
+  "name": "matfig-js-tests",
+  "private": true,
+  "type": "module",
+  "main": "all.mjs",
+  "description": "The unit tests of the editor core: node --test tests/js (runs all.mjs) or node --test \"tests/js/*.test.mjs\"."
+}

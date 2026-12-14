@@ -1,6 +1,10 @@
+using System.Net;
+using System.Net.Sockets;
+using IPNetwork = System.Net.IPNetwork;
 using System.Text.RegularExpressions;
 using MatFig.Data;
 using MatFig.Services;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 
 namespace MatFig;
@@ -30,6 +34,62 @@ public static partial class HealthCheck
         {
             return 1;
         }
+    }
+}
+
+/// <summary>
+/// Which senders may set the forwarded headers (<c>X-Forwarded-For</c>, <c>-Proto</c>, <c>-Host</c>). Without the variable: this machine and the private networks
+/// (where Docker puts its containers and a proxy in front of the app sits), and only address and scheme; a visitor from the internet can never set them. With the
+/// variable: exactly the addresses and networks it names (comma-separated, e.g. <c>10.0.0.5, 172.18.0.0/16</c>), and the host as well.
+/// </summary>
+public static class TrustedProxies
+{
+    public const string Variable = "MATFIG_TRUSTED_PROXIES";
+
+    private static readonly string[] DockerDefaults = ["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"];
+
+    public static void Configure(ForwardedHeadersOptions options, string? configured)
+    {
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        var entries = string.IsNullOrWhiteSpace(configured) ? DockerDefaults : configured.Split([',', ';', ' '], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (!string.IsNullOrWhiteSpace(configured))
+        {
+            options.ForwardedHeaders |= ForwardedHeaders.XForwardedHost;
+        }
+
+        foreach (var entry in entries)
+        {
+            if (Parse(entry) is { } network)
+            {
+                options.KnownIPNetworks.Add(network);
+            }
+        }
+    }
+
+    /// <summary>An address (<c>10.0.0.5</c>) or a network (<c>10.0.0.0/8</c>); null for anything else.</summary>
+    public static IPNetwork? Parse(string entry)
+    {
+        if (IPNetwork.TryParse(entry, out var network))
+        {
+            return network;
+        }
+
+        return IPAddress.TryParse(entry, out var address)
+            ? new IPNetwork(address, address.AddressFamily == AddressFamily.InterNetwork ? 32 : 128)
+            : null;
+    }
+}
+
+/// <summary>The addresses below the link of a file (<c>/s/{token}/…</c>).</summary>
+public static class SharePaths
+{
+    /// <summary>An image of a shared file: <c>/s/{token}/img/{id}</c>.</summary>
+    public static bool IsImage(PathString path)
+    {
+        var segments = (path.Value ?? string.Empty).Split('/', StringSplitOptions.RemoveEmptyEntries);
+        return segments.Length == 4 && segments[0] == "s" && segments[2] == "img";
     }
 }
 
@@ -114,7 +174,7 @@ public sealed class SecurityHeaders(RequestDelegate next)
     }
 }
 
-/// <summary>The housekeeping that runs by itself every six hours: old sessions, projects deleted more than 30 days ago, the AI log older than 180 days.</summary>
+/// <summary>The housekeeping that runs by itself every six hours: old sessions, projects and files deleted more than 30 days ago, unused images, old automatic versions, the AI log older than 180 days.</summary>
 public sealed class MaintenanceService(IServiceScopeFactory scopes, ILogger<MaintenanceService> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -146,7 +206,9 @@ public sealed class MaintenanceService(IServiceScopeFactory scopes, ILogger<Main
     {
         using var scope = scopes.CreateScope();
         var result = await scope.ServiceProvider.GetRequiredService<InstanceService>().CleanUpAsync(ct);
-        logger.LogInformation("Housekeeping: {Sessions} old sessions, {Projects} deleted projects and {Runs} old AI runs removed.", result.Sessions, result.Projects, result.AiRuns);
+        logger.LogInformation(
+            "Housekeeping: {Sessions} old sessions, {Projects} deleted projects, {Files} deleted files, {Comments} deleted comments, {Images} unused images, {Versions} old automatic versions and {Runs} old AI runs removed.",
+            result.Sessions, result.Projects, result.Files, result.Comments, result.Images, result.Versions, result.AiRuns);
     }
 }
 

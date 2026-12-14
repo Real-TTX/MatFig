@@ -2,24 +2,45 @@
   "id": "/",
   "name": "MatFig",
   "short_name": "MatFig",
-  "description": "Room planner in 2D and 3D – draw floor plans, furnish them, turn sketches into plans with AI. Raumplaner in 2D und 3D – Grundrisse zeichnen, einrichten, Skizzen mit KI in Pläne verwandeln.",
-  "start_url": "/Projects",
+  "description": "Design tool in the browser – frames, shapes, text, components, styles, auto layout and prototypes; hand a design to a client by a link with inspect, distances and code. Design-Werkzeug im Browser – Rahmen, Formen, Text, Komponenten, Stile, Auto-Layout und Prototypen; Entwürfe per Link übergeben, mit Maßen, Abständen und Code.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/Files",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#f6f5f2",
-  "theme_color": "#8b5e3c",
-  "categories": ["productivity", "lifestyle", "design"],
+  "background_color": "#e8e6f1",
+  "theme_color": "#8f3fbf",
+  "categories": ["design", "productivity", "graphics"],
+  "prefer_related_applications": false,
   "icons": [
-    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/img/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/img/logo/matfig-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "New project / Neues Projekt", "short_name": "New", "url": "/Projects/New", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
-    { "name": "From a sketch / Aus einer Skizze", "short_name": "Sketch", "url": "/Projects/New?template=sketch", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "New file / Neue Datei",
+      "short_name": "New file",
+      "description": "Start a design from a template / Einen Entwurf aus einer Vorlage beginnen",
+      "url": "/Files/New",
+      "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Recent files / Zuletzt geöffnet",
+      "short_name": "Recent",
+      "description": "The files you opened last / Die zuletzt geöffneten Dateien",
+      "url": "/Files",
+      "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "All projects / Alle Projekte",
+      "short_name": "Projects",
+      "url": "/Projects",
+      "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

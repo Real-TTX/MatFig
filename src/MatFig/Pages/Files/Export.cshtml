@@ -1,0 +1,63 @@
+@page "/Files/{id:long}/Export"
+@model MatFig.Pages.Files.ExportModel
+@{
+    var h = Model.Head;
+    ViewData["Title"] = h.Name;
+    ViewData["Crumbs"] = new List<(string, string?)> { (L["Projects.Title"].Value, "/Projects"), (h.ProjectName, $"/Projects/{h.ProjectId}/Files"), (h.Name, $"/Files/{h.Id}"), (L["FileTabs.Export"].Value, null) };
+    ViewData["ActiveFile"] = h.Id;
+    var formats = new[] { ("css", "CSS", "tokens.css"), ("json", "JSON", "tokens.json"), ("js", "JavaScript", "tokens.js") };
+    var colors = Model.Tokens.Count(t => t.Kind == "color");
+    var texts = Model.Tokens.Count(t => t.Kind == "typography");
+    var effects = Model.Tokens.Count - colors - texts;
+}
+
+<partial name="_FileHead" model='(h, "export")' />
+
+<div class="mat-cols">
+    <div class="mat-col-12 mat-col-lg-8 mf-stack">
+        <div class="mat-card">
+            <div class="mat-card__head">
+                <h2 class="mat-card__title">@Ui.Icon("braces")@L["Export.Tokens"]</h2>
+            </div>
+            <div class="mat-card__body mf-stack">
+                <p class="mf-muted">@L["Export.Tokens.Intro", colors, texts, effects]</p>
+                <nav class="mat-seg mf-formats" aria-label="@L["Export.Format"]">
+                    @foreach (var (value, label, _) in formats)
+                    {
+                        <a class="mat-seg__btn @(Model.Format == value ? "is-active" : "")" href="/Files/@h.Id/Export?format=@value" aria-current="@(Model.Format == value ? "page" : null)">@label</a>
+                    }
+                </nav>
+                @if (Model.Tokens.Count == 0)
+                {
+                    <div class="mat-alert mat-alert--info">
+                        <div class="mat-alert__body">@L["Export.NoStyles"]</div>
+                    </div>
+                }
+                <pre class="mat-code mf-codeblock" id="tokens-code" data-copy="#tokens-code" title="@L["Export.CopyHint"]"><code>@Model.Code</code></pre>
+                <div class="mat-btn-row mat-btn-row--plain">
+                    <button type="button" class="mat-btn mat-btn--primary" data-copy="#tokens-code">@Ui.Icon("copy")<span>@L["Common.Copy"]</span></button>
+                    <a class="mat-btn mat-btn--secondary" href="/Files/@h.Id/Export?handler=Tokens&format=@Model.Format">@Ui.Icon("download")<span>@L["Export.Download", formats.First(f => f.Item1 == Model.Format).Item3]</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mat-col-12 mat-col-lg-4 mf-stack">
+        <div class="mat-card">
+            <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("file-code")@L["Export.File"]</h2></div>
+            <div class="mat-card__body mf-stack">
+                <p class="mf-muted">@L["Export.File.Intro"]</p>
+                <a class="mat-btn mat-btn--primary" href="/Files/@h.Id/Export?handler=File">@Ui.Icon("download")<span>@L["Export.File.Download"]</span></a>
+                <p class="mat-hint">@L["Export.File.Import"]</p>
+            </div>
+        </div>
+        <div class="mat-card">
+            <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("file-image")@L["Export.Picture"]</h2></div>
+            <div class="mat-card__body mf-stack">
+                <div class="mf-share-preview__media"><img src="@h.Thumb.Url" alt="@L["Overview.PreviewOf", h.Name]" /></div>
+                <a class="mat-btn mat-btn--secondary" href="/Files/@h.Id/Export?handler=Preview">@Ui.Icon("download")<span>@L["Export.Picture.Download"]</span></a>
+                <p class="mat-hint">@L["Export.Assets"]</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,7 +1,7 @@
 /* MatFig as an app (PWA): the service worker, the install button and the clean-up when somebody signs out.
-   - The service worker (sw.js) keeps the shell of the app and the last ballot pages for offline use.
+   - The service worker (sw.js) keeps the shell of the app, the editor and its modules, the pages and the documents of the files opened last for offline use.
    - "Install the app": the browser offers it by an event; the button (data-pwa-install, in the user menu) is shown only when the browser can do it.
-   - Signing out clears the copies of pages the service worker kept on this device. */
+   - Signing out clears the copies of pages the service worker kept on this device; erasing the account clears them and the offline copies of the editor. */
 (function () {
   'use strict';
 
@@ -26,10 +26,28 @@
     deferred.userChoice.finally(function () { deferred = null; button.hidden = true; });
   });
 
+  // what this device kept of the account: the pages, pictures and documents of the service worker, and (when the account is gone) the offline
+  // copies of the editor (store.js, localStorage "matfig:file:<id>")
+  function clearDevice(drafts) {
+    if (window.caches) { caches.delete('mf-pages'); caches.delete('mf-docs'); }
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) { navigator.serviceWorker.controller.postMessage('mf-clear'); }
+    if (!drafts) { return; }
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('matfig:file:') === 0) { keys.push(key); }
+      }
+      keys.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (err) { /* no storage */ }
+  }
+
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (!form || !form.matches || !form.matches('[data-logout]')) { return; }
-    if (window.caches) { caches.delete('mr-pages'); }
-    if (navigator.serviceWorker && navigator.serviceWorker.controller) { navigator.serviceWorker.controller.postMessage('mr-clear'); }
+    clearDevice(false);
   });
+
+  // the account was erased (the page after it carries data-mf-clear-device)
+  if (document.querySelector('[data-mf-clear-device]')) { clearDevice(true); }
 })();

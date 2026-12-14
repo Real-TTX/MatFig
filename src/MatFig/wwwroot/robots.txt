@@ -1,10 +1,15 @@
-# MatFig - only the start page is public. Everything else needs an account or the secret link of a shared project (and the pages of a link are never indexed).
+# MatFig - a self-hosted design tool. Only the start page is public: everything else needs an account or the secret link of a shared
+# design file, and the pages of such a link are never to be indexed (they also send noindex).
 User-agent: *
-Allow: /$
-Allow: /llms.txt
-Allow: /favicon.svg
-Allow: /img/
-Allow: /landing/
-Disallow: /
+Disallow: /s/
+Disallow: /Design/
+Disallow: /live/
+Disallow: /api/
+Disallow: /Admin/
+Disallow: /Account/
+Disallow: /Files
+Disallow: /Projects
+Disallow: /thumb/
+Allow: /
 
 # Information for language models: /llms.txt

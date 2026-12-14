@@ -7,15 +7,15 @@
 }
 
 <div class="mat-card">
-    <div class="mat-card__body mr-about">
-        <div class="mr-about__head">
+    <div class="mat-card__body mf-about">
+        <div class="mf-about__head">
             @Ui.Logo("lg")
             <div>
                 <h2>@Ui.AppName</h2>
                 <p>@L["About.Tagline"]</p>
             </div>
         </div>
-        <dl class="mr-dl">
+        <dl class="mf-dl">
             <dt>@L["About.Version"]</dt><dd class="mat-mono">@AppInfo.Version</dd>
             <dt>@L["About.Channel"]</dt><dd>@L["About.Channel." + Model.Channel]</dd>
         </dl>
@@ -25,12 +25,14 @@
 <div class="mat-card">
     <div class="mat-card__head"><h2 class="mat-card__title">@Ui.Icon("sparkles")@L["About.Features"]</h2></div>
     <div class="mat-card__body">
-        <ul class="mr-kinds">
-            <li>@Ui.Icon("pen-tool")<span><strong>@L["Landing.Draw.Title"]</strong> <span class="mr-muted">@L["Landing.Draw.Text"]</span></span></li>
-            <li>@Ui.Icon("cube")<span><strong>@L["Landing.ThreeD.Title"]</strong> <span class="mr-muted">@L["Landing.ThreeD.Text"]</span></span></li>
-            <li>@Ui.Icon("sparkles")<span><strong>@L["Landing.Ai.Title"]</strong> <span class="mr-muted">@L["Landing.Ai.Text"]</span></span></li>
-            <li>@Ui.Icon("sofa")<span><strong>@L["Landing.Furnish.Title"]</strong> <span class="mr-muted">@L["About.Catalog", Catalog.Items.Count]</span></span></li>
-            <li>@Ui.Icon("camera")<span><strong>@L["Landing.Show.Title"]</strong> <span class="mr-muted">@L["Landing.Show.Text"]</span></span></li>
+        <ul class="mf-kinds">
+            <li>@Ui.Icon("pen-tool")<span><strong>@L["Landing.Design.Title"]</strong> <span class="mf-muted">@L["Landing.Design.Text"]</span></span></li>
+            <li>@Ui.Icon("component")<span><strong>@L["Landing.System.Title"]</strong> <span class="mf-muted">@L["Landing.System.Text"]</span></span></li>
+            <li>@Ui.Icon("monitor-play")<span><strong>@L["Landing.Prototype.Title"]</strong> <span class="mf-muted">@L["Landing.Prototype.Text"]</span></span></li>
+            <li>@Ui.Icon("ruler-dimension-line")<span><strong>@L["Landing.Handoff.Title"]</strong> <span class="mf-muted">@L["Landing.Handoff.Text"]</span></span></li>
+            <li>@Ui.Icon("sparkles")<span><strong>@L["Landing.Ai.Title"]</strong> <span class="mf-muted">@L["Landing.Ai.Text"]</span></span></li>
+            <li>@Ui.Icon("smartphone")<span><strong>@L["Landing.Pwa.Title"]</strong> <span class="mf-muted">@L["Landing.Pwa.Text"]</span></span></li>
+            <li>@Ui.Icon("server")<span><strong>@L["Landing.Own.Title"]</strong> <span class="mf-muted">@L["Landing.Own.Text"]</span></span></li>
         </ul>
     </div>
 </div>
@@ -38,6 +40,6 @@
 <div class="mat-card">
     <div class="mat-card__body">
         <p>@L["About.Family"]</p>
-        <p class="mr-muted">@L["About.Author"]</p>
+        <p class="mf-muted">@L["About.Author"]</p>
     </div>
 </div>

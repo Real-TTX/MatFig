@@ -6,7 +6,7 @@
     var current = Languages.Current;
     var back = Context.Request.Path + Context.Request.QueryString;
 }
-<form class="mr-lang" method="post" action="/language">
+<form class="mf-lang" method="post" action="/language">
     @Html.AntiForgeryToken()
     <input type="hidden" name="returnUrl" value="@back" />
     <div class="mat-seg" role="group" aria-label="@L["Common.Language"]">

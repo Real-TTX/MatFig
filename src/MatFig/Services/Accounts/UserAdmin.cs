@@ -31,7 +31,7 @@ public enum UserDeleted
 /// <summary>
 /// The accounts of the installation, for administrators. Every function checks in the first line that the actor is an active administrator,
 /// whatever the page did before. The last active administrator cannot lose the role, be locked or be deleted. An administrator sees how many
-/// projects a person owns, never what they plan (<see cref="MatFig.Services.Projects.ProjectAccess"/> gives administrators no access to the projects of others).
+/// projects a person owns, never what they design (<see cref="MatFig.Services.Designs.DesignAccess"/> gives administrators no access to the projects of others).
 /// </summary>
 public static class UserAdmin
 {
